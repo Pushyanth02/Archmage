@@ -54,7 +54,7 @@ export default function Page() {
         <h1>ARCHMAGE: RIFTBOUND — dark-fantasy pixel-art action roguelite</h1>
         <p>
           A top-down 3/4 perspective 2D pixel-art action roguelite rendered in one
-          unified "Rift Night" art direction. A live pixel-art arena backs the Title
+          moonlit grove art direction. An illustrated courtyard backs the Title
           &amp; Loadout Hub: enter Play to dive into a run, or open Vault, Runes,
           Codex and Settings — every screen shares the same panels, palette and
           pixel icons.
@@ -68,10 +68,9 @@ export default function Page() {
         </ul>
         <h2>How is it built?</h2>
         <p>
-          The hub backdrop is a 2D canvas drawing the validated v3.1 tileset atlases
-          (nearest-neighbor pixel rendering). Runs render through a Three.js engine
-          driving the same v3.1 sprite sheets with 4-directional facing and cast
-          ground shadows. Everything runs locally in the browser; no accounts, no
+          The title illustration, animated combat sprites, portraits and spell icons share
+          one illustrated cast. Three.js renders the seeded arenas, terrain props
+          and elemental effects. Everything runs locally in the browser; no accounts, no
           tracking.
         </p>
       </div>

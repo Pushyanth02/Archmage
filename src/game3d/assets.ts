@@ -84,36 +84,12 @@ const MANIFEST_URL = "/assets/manifests/assets.json"; // routed through assetPat
  * v3.0: terrain decor only — the bestiary is pixel sprites now. */
 const KNOWN_MODELS: readonly ModelKind[] = ["terrain-tomb", "terrain-tomb-round", "terrain-tomb-broken", "terrain-cross", "terrain-tree", "terrain-fence", "terrain-crypt", "terrain-sarcophagus", "terrain-pillar", "terrain-lantern"];
 export const FALLBACK_PACKS: PackCredits[] = [{
-  id: "kronbits-particles",
-  pack: "Kronbits – Particle Pack",
-  author: "Kronbits",
-  sourceUrl: "https://kronbits.itch.io/particle-pack",
-  licenseId: "CC0",
-  attributionRequired: false,
-  licenseStatus: "verified"
-}, {
-  id: "kenney-graveyard",
-  pack: "Kenney – Graveyard Kit",
-  author: "Kenney",
-  sourceUrl: "https://kenney.nl/assets/graveyard-kit",
-  licenseId: "CC0",
-  attributionRequired: false,
-  licenseStatus: "verified"
-}, {
-  id: "kenney-particles",
-  pack: "Kenney – Particle Pack",
-  author: "Kenney",
-  sourceUrl: "https://kenney.nl/assets/particle-pack",
-  licenseId: "CC0",
-  attributionRequired: false,
-  licenseStatus: "verified"
-}, {
-  id: "archmage-v31-sheets",
-  pack: "ARCHMAGE originals — v3.1 validated sprite sheets",
+  id: "archmage-grove",
+  pack: "Archmage · Moonlit Grove (original AI-assisted art)",
   author: "Archmage contributors",
   sourceUrl: "https://github.com/Pushyanth02/Archmage",
   licenseId: "MIT",
-  attributionRequired: false,
+  attributionRequired: true,
   licenseStatus: "verified"
 }];
 /** Hardcoded mirror of the shipped manifest — the game still runs (procedural
@@ -122,22 +98,12 @@ const FALLBACK: AssetManifest = {
   generator: "fallback (manifest unreachable)",
   version: "0",
   packs: FALLBACK_PACKS,
-  assets: [...KNOWN_MODELS.filter(k => k.startsWith("terrain-")).map((k): ManifestEntry => ({
-    id: `model.${k}`,
-    kind: "model",
-    uri: `models/${k}.glb`,
-    format: "glb"
-  })), ...["glow", "glow-soft", "flare", "ring", "streak", "muzzle", "lightrays", "smoke", "star", "star-hard", "spiral", "kenney-ripple", "kenney-crescent"].map((n): ManifestEntry => ({
+  assets: ["glow", "glow-soft", "flare", "ring", "streak", "muzzle", "lightrays", "smoke", "star", "star-hard", "spiral", "kenney-ripple", "kenney-crescent"].map((n): ManifestEntry => ({
     id: `sprite.${n}`,
     kind: "sprite",
     uri: `particles/${n}.png`,
     format: "png"
-  })), {
-    id: "sprite.player",
-    kind: "sprite",
-    uri: "sprites/player.png",
-    format: "png"
-  }]
+  }))
 };
 
 /** Normalize manifest packs[] rows into PackCredits; malformed rows are

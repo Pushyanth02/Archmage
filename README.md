@@ -15,7 +15,7 @@ The whole game is client-side. No accounts, no ads, no analytics; saves live in 
 ## Technology
 
 - Next.js 16 (App Router), React 19, TypeScript 5
-- Three.js r186: fixed-timestep 3D arena over a pixel-art presentation layer — the chibi bestiary is canvas-drawn sprite billboards (idle/walk/attack/hurt/death frames), the floor is a generated cobblestone plaza with a breathing gold summoning circle, and pooled VFX run through a quality governor that eases resolution toward 60 fps
+- Three.js r186: fixed-timestep 3D arena over a pixel-art presentation layer — the illustrated chibi bestiary uses animated sprite atlases, ten painted arena floors share a gold summoning seal, and pooled VFX run through a quality governor that eases resolution toward 60 fps
 - Tailwind CSS 4, framer-motion, Radix primitives
 - 100% synthesized WebAudio (4 buses, 3 music moods, per-act ambience) with zero audio files
 - Zero-backend: simulation, seeded RNG, saves, all client-side; the site is a static export
@@ -57,4 +57,4 @@ The complete art overhaul to the v3 concept boards: enchanted purple-and-gold pa
 
 ## Credits and licenses
 
-Code, design and pixel art: the Archmage contributors, [MIT](./LICENSE). Third-party art still shipping: Kenney (Graveyard Kit terrain decor, CC0; particle pack, CC0) and Kronbits (particles, CC0). The v3.1 sprite-sheet library (mages, bestiary, tyrants, icons, relics, portraits, tilesets) is project-made. The GLTF bestiary and dunpixel icon packs are retired from the deploy. Per-pack status lives in [docs/AUDITS.md](./docs/AUDITS.md) and renders live in the Codex credits. Key art conjured by AI. Everything else, music, sound and engine, is synthesized in code.
+The Moonlit Grove overhaul uses original AI-assisted illustrations processed into animated sprite atlases, terrain textures, equipment, portraits and spell effects. The artwork and code ship under the repository’s [MIT license](./LICENSE). The runtime credits are generated from the [asset manifest](./public/assets/manifests/assets.json). Music and sound are synthesized in code.

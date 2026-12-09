@@ -16,7 +16,7 @@ import { BookOpen, Copy, Dices, DoorOpen, Gamepad2, House, Infinity as InfinityI
 import { PxPanel, PxDiamond, PxFiligree, PxHeader, PxHexButton, PxStarInArch } from "@/components/game3d/pixel";
 import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/components/game3d/RiftScreen";
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
-import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW, BIOME_TILE, BIOME_FAMILY, ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
+import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
 import { useRiftStore, peekSlots } from "@/game3d/store";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
@@ -316,7 +316,7 @@ function MenuContent() {
       exit={{ opacity: 0, transition: { duration: 0.45 } }}
       transition={{ duration: 0.5 }}
     >
-      {/* THE backdrop: the live pixel-art arena (same atlases as runs) */}
+      {/* Moonlit courtyard title illustration */}
       <PixelArenaBackdrop />
       {/* readability veil + corner brackets + letterbox */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(23,19,33,0.25) 30%, rgba(23,19,33,0.88) 100%)" }} />
@@ -1138,8 +1138,7 @@ function CodexContent() {
         <div className="rn-scroll">
           <div className="grid grid-cols-1 gap-3 pb-2 sm:grid-cols-2 xl:grid-cols-3">
             {TERRAINS.filter(t => match(t.name, t.desc)).map(t => {
-              const tile = BIOME_TILE[BIOME_FAMILY[t.id] ?? "cursed_grove"]();
-              const stat = t.id === "graveyard" || t.id === "glacial" ? { kills: "—" } : { kills: "—" };
+              const tile = assetPath(`/assets/v31/preview/biome_${t.id}.png`);
               return (
                 <div key={t.id} className="rn-tile" style={{ cursor: "default" }}>
                   {/* tiled biome swatch — the exact ground art runs draw */}
@@ -1148,7 +1147,7 @@ function CodexContent() {
                     <h3 className="font-display text-base font-bold text-[#EFEAF7]">{t.name}</h3>
                     {t.isNew && <span className="shrink-0 rounded-full border border-[#A991F7]/40 bg-[#A991F7]/10 px-2 py-px text-[8px] font-black uppercase tracking-widest text-[#E8D6FF]">New</span>}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-white/50">{t.desc}. Drawn from the same tileset atlas the rift floor renders — the Codex tile IS the ground you fight on.{stat.kills}</p>
+                  <p className="text-[11px] leading-relaxed text-white/50">{t.desc}</p>
                 </div>
               );
             })}

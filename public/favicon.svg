@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- ARCHMAGE: RIFTBOUND sigil — a gold rift-diamond over the dark gate.
-       Vector, ~1 KB (replaces the 651 KB base64-raster wrapper of v2.1.1). -->
-  <rect width="64" height="64" rx="14" fill="#0a0812"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#f5c96b" stroke-opacity="0.35" stroke-width="1.5"/>
-  <path d="M32 9 L50 32 L32 55 L14 32 Z" fill="none" stroke="#f5c96b" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 18 L43 32 L32 46 L21 32 Z" fill="#f5c96b" fill-opacity="0.9"/>
-  <path d="M32 25 L37.5 32 L32 39 L26.5 32 Z" fill="#0a0812"/>
-  <circle cx="32" cy="32" r="2.2" fill="#f5e3b3"/>
-  <path d="M32 55 L32 61 M32 3 L32 9" stroke="#9a7bff" stroke-width="2" stroke-linecap="round"/>
+  <path fill="#181022" stroke="#eebe66" stroke-width="2" d="m16 2 32 0 14 14v32L48 62H16L2 48V16z"/>
+  <path fill="#30233f" d="M9 42q20-12 46-4l-3 8-11 3-21-1z"/>
+  <path fill="#8c43b0" stroke="#160d24" stroke-width="2" d="M13 38 23 14l18-5 10 11-14-3 8 20z"/>
+  <path fill="#4d2868" d="m15 36 7-14 3 12 11-6 9 9z"/>
+  <path fill="#e3a544" d="m17 32 26-3 2 6-30 4z"/>
+  <path fill="#ffc85b" stroke="#4c2759" stroke-width="2" d="m30 30 5-5 5 5-5 6z"/>
+  <path fill="#ffdfa8" d="m21 42 23-1-4 9-9 5-9-6z"/><path fill="#282038" d="M23 42h4v5h-4zm12-1h4v5h-4z"/>
 </svg>

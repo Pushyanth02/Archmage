@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { SpellArt } from "./spell-art";
 
 /* ARCHMAGE: RIFTBOUND (3D Edition) — 3D visual effects system.
    Self-contained: imports `three` only. Consumed by engine.ts + spells.ts +
@@ -383,6 +384,7 @@ interface CrescentState {
 /* ================================ system ================================ */
 
 export class VfxSystem {
+  private readonly spellArt: SpellArt;
   private readonly scene: THREE.Scene;
   private readonly camera: THREE.PerspectiveCamera;
 
@@ -485,6 +487,7 @@ export class VfxSystem {
   constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
     this.scene = scene;
     this.camera = camera;
+    this.spellArt = new SpellArt(scene);
     /* --- particle buffers --- */
     this.posArr = new Float32Array(PARTICLE_POOL * 3);
     this.colArr = new Float32Array(PARTICLE_POOL * 3);
@@ -975,6 +978,7 @@ export class VfxSystem {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.spellArt.dispose();
     this.scene.remove(this.points);
     this.geo.dispose();
     this.mat.dispose();
@@ -1123,12 +1127,17 @@ export class VfxSystem {
   }
   /* ------------------------------ per-frame ----------------------------- */
 
+  spellAccent(element: string, x: number, z: number, size: number): void {
+    this.spellArt.show(element, x, z, size, this.quality);
+  }
+
   /** Advance all pools. Call once per frame with the frame delta (seconds). */
   update(dt: number): void {
     if (this.disposed) return;
     this.refreshScale();
     const d = Math.min(Math.max(dt, 0), 0.05); // suspend/latency spike guard
     if (d <= 0) return;
+    this.spellArt.update(d, this.camera, this.reducedMotion);
     this.updateParticles(d);
     this.updateRings(d);
     this.updateDecals(d);

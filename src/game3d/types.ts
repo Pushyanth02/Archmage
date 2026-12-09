@@ -91,6 +91,7 @@ export interface RunStats {
 
 /** Fast-path HUD snapshot — pushed by engine ~30 Hz, applied to DOM refs. */
 export interface HudSnapshot {
+  mageClass?: string;
   hp: number;
   hpMax: number;
   aether: number;

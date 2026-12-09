@@ -1,8 +1,10 @@
 import * as THREE from "three";
 import type { ActDef, RNG, TerrainId, ArenaLayoutKind } from "./content";
 import type { ModelKind } from "./assets";
-import { v31Sheet, TILESET_FOR_TERRAIN, type V31Sheet } from "./v31sheets";
 import { ARENA_RADIUS, GROUND_RADIUS, FENCE_HEIGHT, FENCE_STUD_COUNT, OBSTACLE_R_MIN, OBSTACLE_R_MAX } from "./arena-config";
+
+import { assetPath } from "../lib/asset-path";
+import { groveScenery } from "./grove-scenery";
 
 /* F-05: legacy-terrain → layout-kind fallback (old callers passing a
    TerrainId get that biome's FIRST allowed kind — same placement family as
@@ -338,6 +340,15 @@ export function planObstacles(rng: RNG, kind: ArenaLayoutKind | TerrainId = "sca
       break;
     }
   }
+  // Dress open approaches to the starting courtyard using the remaining
+  // obstacle budget. These posts participate in the same pushout as the ruins.
+  for (const [x, z] of [[-13,-6], [13,5], [12,-8], [-12,7]]) {
+    if (out.length >= OBST_CLUSTER_CAP) break;
+    const r = 1.45;
+    if (out.every(ob => Math.hypot(x-ob.x, z-ob.z) >= r+ob.r+OBST_CLEAR_GAP)) {
+      out.push({ x, z, r });
+    }
+  }
   return out;
 }
 /* ------------------------------ lighting -------------------------------- */ /** Rec.709 relative luminance of a linear-space color. */
@@ -444,106 +455,6 @@ function bucketGeometry(b: Bucket): THREE.BufferGeometry {
   return g;
 }
 /* ------------------------------ ground ---------------------------------- */
-/* v3.1 tileset floor — the validated environment art as the plaza. Compose
- *  the tileset's floor row (5 variants of 64px flagstones, transparent
- *  margins) over a dark mortar bed; the act ground color tints the mortar
- *  so every act keeps its palette identity while the validated pixel art
- *  carries the stones. Returns null when the tileset hasn't settled (the
- *  procedural cobble stays). */
-/* v3.1 floor composition profiles — per tileset, which sheet columns are
- * calm walking ground (weighted heavily), which are decorated variants
- * (sparse accent), and which are special centerpieces that must NEVER
- * scatter (the cursed grove's golden summoning sigil reads as noise when
- * tiled across the field — it belongs to the arena heart, which the
- * summon-circle decal already owns). */
-const TILESET_FLOOR_PROFILE: Record<string, { ground: number[]; decor: number[] }> = {
-  tileset_cursed_grove: { ground: [0, 1, 2, 3], decor: [] },
-  tileset_undead_crypt: { ground: [0, 1, 2, 3, 4], decor: [] },
-  tileset_blighted_marsh: { ground: [0, 1, 2], decor: [3, 4] },
-};
-
-function composeTilesetFloor(sheet: V31Sheet, ground: THREE.Color): THREE.Texture | null {
-  if (typeof document === "undefined") return null;
-  const img = sheet.texture.image as HTMLImageElement | HTMLCanvasElement | undefined;
-  if (!img || !(img.width > 0)) return null;
-  const T = sheet.manifest.frameWidth;
-  const N = 4; /* 4×4 flagstones per repeat — calmer than the old 6×6 cobble */
-  const S = T * N;
-  const cvs = document.createElement("canvas");
-  cvs.width = S;
-  cvs.height = S;
-  const ctx = cvs.getContext("2d")!;
-  /* mortar bed — the Rift Night canvas void (#171321 = rgb(23,19,33)) with
-   * the act's ground hue reading through at 35%: every biome keeps its
-   * identity while the whole arena shares one master-palette ground */
-  const gSRGB = ground.clone().convertLinearToSRGB();
-  ctx.fillStyle = `rgb(${Math.round(23 + Math.min(232, gSRGB.r * 255 * 0.35))},${Math.round(19 + Math.min(236, gSRGB.g * 255 * 0.35))},${Math.round(33 + Math.min(222, gSRGB.b * 255 * 0.35))})`;
-  ctx.fillRect(0, 0, S, S);
-  /* composition profile: calm ground weighted 88%, decorated variants 12%,
-   * special tiles (sigils) never scatter. Falls back to "all calm" for
-   * unknown sheets. */
-  const profile = TILESET_FLOOR_PROFILE[sheet.assetId] ?? { ground: sheet.manifest.animations.find(a => a.state === "floor_tiles")?.frameCount ? [0, 1, 2, 3] : [0], decor: [] };
-  const pool: Array<{ col: number; w: number }> = [
-    ...profile.ground.map(col => ({ col, w: 0.88 / Math.max(1, profile.ground.length) })),
-    ...profile.decor.map(col => ({ col, w: 0.12 / Math.max(1, profile.decor.length) })),
-  ];
-  const totalW = pool.reduce((s, p) => s + p.w, 0) || 1;
-  /* deterministic per-tile variant + 1px jitter + quarter-turn rotation +
-   * micro luminance wash so the repeat breathes without breaking the pixel
-   * art's hand-painted shading */
-  let seed = 0x5eed17;
-  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  for (let ty = 0; ty < N; ty++) {
-    for (let tx = 0; tx < N; tx++) {
-      let pick = rnd() * totalW;
-      let col = pool[0]?.col ?? 0;
-      for (const p of pool) {
-        pick -= p.w;
-        if (pick <= 0) {
-          col = p.col;
-          break;
-        }
-      }
-      const jx = Math.round((rnd() - 0.5) * 2);
-      const jy = Math.round((rnd() - 0.5) * 2);
-      /* quarter-turn rotations square tiles survive losslessly and kill
-       * the grid's directional monotony */
-      const rot = Math.floor(rnd() * 4); // 0..3 quarter turns
-      const lum = rnd();
-      ctx.save();
-      ctx.translate(tx * T + jx + T / 2, ty * T + jy + T / 2);
-      ctx.rotate(rot * Math.PI / 2);
-      ctx.drawImage(img as CanvasImageSource, col * T, 0, T, T, -T / 2, -T / 2, T, T);
-      /* micro luminance wash — ±6% per tile, drawn as overlay so the sheet
-       * palette stays intact */
-      if (lum < 0.3) {
-        ctx.fillStyle = `rgba(0,0,0,${0.04 + lum * 0.08})`;
-        ctx.fillRect(-T / 2, -T / 2, T, T);
-      } else if (lum > 0.82) {
-        ctx.fillStyle = "rgba(255,255,255,0.04)";
-        ctx.fillRect(-T / 2, -T / 2, T, T);
-      }
-      ctx.restore();
-    }
-  }
-  const tex = new THREE.CanvasTexture(cvs);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.NearestMipmapLinearFilter;
-  tex.generateMipmaps = true;
-  tex.anisotropy = 8;
-  return tex;
-}
-
-/** v3.0 — pixel-cobble canvas texture (procedural fallback, kept verbatim
- *  for offline/headless and the window before the tilesets settle).
- *  Chunky 8×8 stone grid on a 128px
- *  canvas (16px stones, 1px mortar), nearest-neighbor filtering so the
- *  floor reads as pixel-art from the concept boards. Tinted by the act's
- *  normalized ground albedo + accent stones; the material color stays the
- *  palette driver, the texture carries luminance variation only. */
 function makeCobbleTexture(ground: THREE.Color, accent: THREE.Color): THREE.Texture {
   /* headless (validate-terrain) has no DOM — a neutral 2×2 tile keeps the
    * geometry path testable */
@@ -625,7 +536,7 @@ function makeSummonCircleTexture(): THREE.Texture {
     ctx.stroke();
   };
   // outer double ring
-  ring(234, 246, 9);
+  ring(234, 246, 3);
   ring(222, 228, 4);
   // 8 diamond glyphs on the outer band
   for (let i = 0; i < 8; i++) {
@@ -635,7 +546,8 @@ function makeSummonCircleTexture(): THREE.Texture {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(a + Math.PI / 4);
-    ctx.fillRect(-9, -9, 18, 18);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-8, -8, 16, 16);
     ctx.restore();
   }
   // tick runes (24) between bands
@@ -648,12 +560,12 @@ function makeSummonCircleTexture(): THREE.Texture {
     ctx.stroke();
   }
   // middle ring
-  ring(158, 166, 6);
+  ring(158, 166, 2);
   // inner ring + fine companion
-  ring(112, 120, 8);
+  ring(112, 120, 2);
   ring(102, 106, 3);
   // the center star: four long + four short points
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 2;
   for (let i = 0; i < 4; i++) {
     const a = i / 4 * TAU;
     ctx.beginPath();
@@ -686,17 +598,18 @@ function makeSummonCircleTexture(): THREE.Texture {
 function buildGround(c: ArenaCtx): THREE.Mesh {
   const geo = new THREE.CircleGeometry(GROUND_RADIUS, 96);
   geo.rotateX(-Math.PI / 2);
-  /* v3.1 tileset floor when the biome sheet has settled — 64px flagstones
-   * at ~2.6 world units (calmer, quieter read than the old 8u cobble
-   * repeat); the procedural cobble keeps its 8u planar scale. */
-  const tileset = v31Sheet(TILESET_FOR_TERRAIN[c.terrain] ?? "tileset_cursed_grove", "tilesets");
-  const tilesetTex = tileset ? composeTilesetFloor(tileset, c.groundColor) : null;
-  const tileScale = tilesetTex ? 2.6 : 8;
+  const texture = typeof document === "undefined" ? makeCobbleTexture(c.groundColor, c.colors.accent)
+    : new THREE.TextureLoader().load(assetPath(`/assets/v31/tilesets/floor_${c.terrain}.webp`));
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.magFilter = THREE.NearestFilter;
+  texture.anisotropy = 4;
+  const tileScale = 35;
   const pos = geo.getAttribute("position");
   const uv = geo.getAttribute("uv");
   // planar world-space UVs (tile repeat already world-scaled in the texture)
   for (let i = 0; i < pos.count; i++) {
-    uv.setXY(i, pos.getX(i) / tileScale, pos.getZ(i) / tileScale);
+    uv.setXY(i, 0.5 + pos.getX(i) / tileScale, 0.5 + pos.getZ(i) / tileScale);
   }
   uv.needsUpdate = true;
   const col = new Float32Array(pos.count * 3);
@@ -711,12 +624,11 @@ function buildGround(c: ArenaCtx): THREE.Mesh {
     col[i * 3 + 2] = v;
   }
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    map: tilesetTex ?? makeCobbleTexture(c.groundColor, c.colors.accent),
-    vertexColors: true,
-    roughness: 0.95,
-    metalness: 0
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xe4dbea,
+    toneMapped: false,
+    map: texture,
+    vertexColors: true
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.matrixAutoUpdate = false;
@@ -1415,20 +1327,11 @@ function addFlatRing(b: Bucket, r0: number, r1: number, y: number, seg = 96): vo
 /** All additive rune-glow flat geometry: concentric ground rings, sigil, fence rims.
  *  F-04: every ring radius is a FRACTION of the canonical ARENA_RADIUS
  *  (fractions preserve the legacy r=42 composition at any configured size). */
-function buildGlowRings(c: ArenaCtx, glow: Bucket): void {
+function buildGlowRings(glow: Bucket): void {
   const R = ARENA_RADIUS;
-  addFlatRing(glow, R * 0.2738, R * 0.3024, 0.06); // inner trial ring (was 11.5–12.7 @42)
-  addFlatRing(glow, R * 0.6048, R * 0.6405, 0.07); // mid ring (was 25.4–26.9 @42)
-  addFlatRing(glow, R * 0.9619, R * 0.9857, 0.08); // boundary ring (under the fence)
-  addFlatRing(glow, R * 1.0643, R * 1.0738, 0.06); // outer lip
-  addFlatRing(glow, 2.1, 2.55, 0.07, 48); // center sigil ring
-  addFlatRing(glow, R * 0.9905, R * 1.0095, FENCE_HEIGHT + 0.02); // fence top rim
-  addFlatRing(glow, R * 0.9905, R * 1.0095, 0.04); // fence base rim
-  if (c.act.id % 2 === 0) {
-    // even acts get a doubled rune cadence
-    addFlatRing(glow, R * 0.3119, R * 0.3162, 0.07);
-    addFlatRing(glow, R * 0.5833, R * 0.5871, 0.06);
-  }
+  addFlatRing(glow, R * .97, R * .974, .08);
+  addFlatRing(glow, R * .995, R * 1.005, FENCE_HEIGHT + .02);
+
 }
 export function buildArena(
   act: ActDef,
@@ -1491,21 +1394,25 @@ export function buildArena(
   group.add(ground);
   const rock = newBucket();
   const caps = newBucket();
-  scatterPatches(c, rock, kit.ground);
-  buildStuds(c, rock, caps);
-  /* obstacle clusters INSIDE the arena (plan §7) — merged into the rock/caps
-   buckets (zero extra draw calls); kit geometry drawn from the layout
-   stream AFTER planObstacles froze the layout, so visuals can never move
-   a collision circle. Lanes walls get the per-cluster row orientation. */
-  obstacles.forEach((ob, i) => {
-    kit.cluster(c, rock, caps, layout, ob.x, ob.z, ob.r, kind === "lanes" ? laneWallAngle(obstacles, i, laneAxis) : 0);
-  });
-  const pillarCount = cosmetic.int(12, 14);
-  const a0 = cosmetic.range(0, TAU);
-  for (let i = 0; i < pillarCount; i++) {
-    const ang = a0 + i / pillarCount * TAU + cosmetic.range(-0.12, 0.12);
-    const rad = cosmetic.range(ARENA_RADIUS + 3, ARENA_RADIUS + 7);
-    buildPillar(c, rock, caps, Math.cos(ang) * rad, Math.sin(ang) * rad);
+  if (typeof document !== "undefined") {
+    group.add(groveScenery(terrain, cosmetic, obstacles, quality));
+  } else {
+    scatterPatches(c, rock, kit.ground);
+    buildStuds(c, rock, caps);
+    /* obstacle clusters INSIDE the arena (plan §7) — merged into the rock/caps
+     buckets (zero extra draw calls); kit geometry drawn from the layout
+     stream AFTER planObstacles froze the layout, so visuals can never move
+     a collision circle. Lanes walls get the per-cluster row orientation. */
+    obstacles.forEach((ob, i) => {
+      kit.cluster(c, rock, caps, layout, ob.x, ob.z, ob.r, kind === "lanes" ? laneWallAngle(obstacles, i, laneAxis) : 0);
+    });
+    const pillarCount = cosmetic.int(12, 14);
+    const a0 = cosmetic.range(0, TAU);
+    for (let i = 0; i < pillarCount; i++) {
+      const ang = a0 + i / pillarCount * TAU + cosmetic.range(-0.12, 0.12);
+      const rad = cosmetic.range(ARENA_RADIUS + 3, ARENA_RADIUS + 7);
+      buildPillar(c, rock, caps, Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
   }
   const rockMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -1522,7 +1429,7 @@ export function buildArena(
   group.add(rockMesh);
   /* --- rune glow rings (ground runes + fence rims + center sigil) --- */
   const glow = newBucket();
-  buildGlowRings(c, glow);
+  buildGlowRings(glow);
   const glowMat = new THREE.MeshBasicMaterial({
     color: colors.rune,
     transparent: true,
@@ -1541,14 +1448,15 @@ export function buildArena(
    *  ground runes. Additive + depthWrite:false, drawn under the glow rings. */
   const circleMat = new THREE.MeshBasicMaterial({
     map: makeSummonCircleTexture(),
-    color: colors.rune.clone().multiplyScalar(0.6), // v3.1: eased further — additive over the tileset floor blooms hard
+    color: 0xd49748,
+    toneMapped: false,
     transparent: true,
     opacity: 0.22,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     depthWrite: false,
     side: THREE.DoubleSide
   });
-  const circle = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), circleMat);
+  const circle = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), circleMat);
   circle.rotation.x = -Math.PI / 2;
   circle.position.y = 0.05;
   circle.renderOrder = 2;
@@ -1591,72 +1499,7 @@ export function buildArena(
   capMesh.matrixAutoUpdate = false;
   capMesh.updateMatrix();
   group.add(capMesh);
-  /* --- CENTER LANDMARK — the rift portal (plan §7) ----------------------
-   (a) grounded runic base rings (merged into the glow bucket, 0 draws),
-   (b) two interlocked torus rings tilted ±30°, spinning as one gyroscope
-       (merged into a single mesh, 1 draw),
-   (c) an inner "swirl" of two counter-rotating flat rings (2 draws),
-   (d) a gentle upward wisp column carried by the mote system (first
-       RIFT_WISP_MOTES motes spawn near the center, rune-tinted via vertex
-       colors, and wrap at the landmark's ceiling),
-   (e) a few small orbiting shards for life (capMat, 1 draw).
-   Max visual height ~4.2 (< 6), thin additive profile, depthWrite:false,
-   NO collision — the mage walks straight through the middle. ~2k tris. */
-  addFlatRing(glow, 3.0, 3.42, 0.09, 64); // runic base ring (outer)
-  addFlatRing(glow, 2.42, 2.52, 0.08, 48); // runic base ring (inner)
-  const riftRingMat = new THREE.MeshBasicMaterial({
-    color: colors.rune,
-    transparent: true,
-    opacity: 0.42,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide
-  });
-  /* two tori, tilted ±30° from vertical, merged into one geometry —
-   counter-rotation comes from the whole gyroscope spinning around Y */
-  const ringsBucket = newBucket();
-  for (const side of [1, -1]) {
-    const torus = new THREE.TorusGeometry(2.05, 0.075, 8, 44);
-    torus.rotateX(side * Math.PI / 6);
-    addPart(ringsBucket, torus, 0, 2.35, 0, 0, 0, 0, 1, WHITE, WHITE, 0, 1);
-  }
-  const riftRings = new THREE.Mesh(bucketGeometry(ringsBucket), riftRingMat);
-  riftRings.renderOrder = 6;
-  group.add(riftRings);
-  const riftSwirlMat = new THREE.MeshBasicMaterial({
-    color: colors.rune,
-    transparent: true,
-    opacity: 0.3,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide
-  });
-  /* the swirl is an ARC stack (full rings would spin invisibly): arcs merge
-   into one geometry per layer, and mesh.rotation.y sweeps them around */
-  const swirlBucketA = newBucket();
-  for (let k = 0; k < 3; k++) {
-    addPart(swirlBucketA, new THREE.RingGeometry(0.82, 1.18, 26, 1, k / 3 * TAU, 1.9), 0, 1.02, 0, -Math.PI / 2, 0, 0, 1, WHITE, WHITE, 0, 1);
-  }
-  const riftSwirlA = new THREE.Mesh(bucketGeometry(swirlBucketA), riftSwirlMat);
-  riftSwirlA.renderOrder = 6;
-  group.add(riftSwirlA);
-  const swirlBucketB = newBucket();
-  for (let k = 0; k < 2; k++) {
-    addPart(swirlBucketB, new THREE.RingGeometry(1.34, 1.72, 30, 1, k / 2 * TAU, 2.2), 0, 1.46, 0, -Math.PI / 2, 0, 0, 1, WHITE, WHITE, 0, 1);
-  }
-  const riftSwirlB = new THREE.Mesh(bucketGeometry(swirlBucketB), riftSwirlMat);
-  riftSwirlB.renderOrder = 6;
-  group.add(riftSwirlB);
-  /* small orbiting shards (life; merged, rotate together) */
-  const shardBucket = newBucket();
-  for (let i = 0; i < 4; i++) {
-    const a = i / 4 * TAU + cosmetic.range(-0.15, 0.15);
-    const r = 2.5 + cosmetic.range(-0.2, 0.2);
-    addPart(shardBucket, new THREE.TetrahedronGeometry(0.3), Math.cos(a) * r, 2.3 + cosmetic.range(-0.3, 0.4), Math.sin(a) * r, cosmetic.range(0, 3), cosmetic.range(0, 3), cosmetic.range(0, 3), cosmetic.range(0.8, 1.2), WHITE, WHITE, 0, 1);
-  }
-  const riftShards = new THREE.Mesh(bucketGeometry(shardBucket), capMat);
-  riftShards.renderOrder = 6;
-  group.add(riftShards);
+
   /* --- motes: slow-drifting ambient particles in a torus volume + the
    rift's upward wisp column (first RIFT_WISP_MOTES indices spawn near the
    center, tinted rune-color via per-vertex colors, drifting up faster and
@@ -1742,19 +1585,10 @@ export function buildArena(
     glowMat.opacity = 0.22 + 0.1 * (0.5 + 0.5 * Math.sin(t * 0.8 + 1.6));
     // v3.0: the summoning circle breathes with the runes and drifts a slow
     // quarter-turn per minute — a living seal, never a static decal
-    circleMat.opacity = 0.18 + 0.08 * (0.5 + 0.5 * Math.sin(t * 0.8 + 1.6));
+    circleMat.opacity = 0.48 + 0.10 * (0.5 + 0.5 * Math.sin(t * 0.8 + 1.6));
     circle.rotation.z = t * 0.026;
     // center rune light flicker (normalized base per act)
     runeLight.intensity = runeIntensity * (0.9 + 0.1 * Math.sin(t * 2.1));
-    // rift landmark: gyroscope rings precess, swirl counter-rotates + breathes,
-    // orbiting shards ride the rings
-    riftRings.rotation.y = t * 0.22;
-    riftRings.position.y = Math.sin(t * 0.6) * 0.14;
-    riftSwirlA.rotation.y = t * 0.9;
-    riftSwirlB.rotation.y = -t * 0.55;
-    riftSwirlMat.opacity = 0.24 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.7));
-    riftShards.rotation.y = -t * 0.34;
-    riftShards.position.y = Math.sin(t * 0.85 + 1.2) * 0.2;
     // motes: upward drift + wrap + per-mote bob, plus slow whole-system swirl;
     // rift wisps (first wispN) wrap at the landmark ceiling for a tight column
     for (let i = 0; i < moteN; i++) {
@@ -1779,7 +1613,10 @@ export function buildArena(
       if (geom) geom.dispose();
       const mat = (obj as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
       if (mat) {
-        if (Array.isArray(mat)) mat.forEach(m => m.dispose());else mat.dispose();
+        for (const m of Array.isArray(mat) ? mat : [mat]) {
+          (m as THREE.MeshBasicMaterial).map?.dispose();
+          m.dispose();
+        }
       }
     });
     group.removeFromParent();

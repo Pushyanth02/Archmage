@@ -1,102 +1,47 @@
 {
-  "generator": "ARCHMAGE: RIFT 3D asset pipeline (task 6-a; supersedes public/assets/manifest.json) (v3.2.1: packs reconciled with the Rift Night purge — dunpixel pack dropped, v3.1 library provenance added)",
-  "version": "1.0.0",
+  "generator": "Archmage Moonlit Grove art library",
+  "version": "2.0.0",
   "packs": [
     {
-      "id": "kronbits-particles",
-      "pack": "1000 Free Game Assets (Particles)",
-      "author": "Kronbits",
-      "sourceUrl": "https://kronbits.itch.io/particle-pack",
-      "licenseId": "CC0",
-      "attributionRequired": false,
-      "commercialUseVerified": true,
-      "licenseStatus": "verified",
-      "licenseEvidenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "licenseEvidenceType": "license-page",
-      "licenseReviewer": "8-c agent",
-      "reviewedAt": "2026-10-21",
-      "files": [
-        "particles/glow.png",
-        "particles/glow-soft.png",
-        "particles/flare.png",
-        "particles/ring.png",
-        "particles/streak.png",
-        "particles/muzzle.png",
-        "particles/lightrays.png",
-        "particles/smoke.png",
-        "particles/star.png",
-        "particles/star-hard.png",
-        "particles/spiral.png"
-      ]
-    },
-    {
-      "id": "kenney-graveyard",
-      "pack": "Graveyard Kit",
-      "author": "Kenney",
-      "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-      "licenseId": "CC0",
-      "attributionRequired": false,
-      "commercialUseVerified": true,
-      "licenseStatus": "verified",
-      "licenseEvidenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "licenseEvidenceType": "license-file",
-      "licenseReviewer": "10-c asset agent (Z.ai Code)",
-      "reviewedAt": "2026-10-24",
-      "files": [
-        "models/terrain-tomb.glb",
-        "models/terrain-tomb-round.glb",
-        "models/terrain-tomb-broken.glb",
-        "models/terrain-cross.glb",
-        "models/terrain-tree.glb",
-        "models/terrain-fence.glb",
-        "models/terrain-crypt.glb",
-        "models/terrain-sarcophagus.glb",
-        "models/terrain-pillar.glb",
-        "models/terrain-lantern.glb"
-      ]
-    },
-    {
-      "id": "kenney-particles",
-      "pack": "Particle Pack",
-      "author": "Kenney",
-      "sourceUrl": "https://kenney.nl/assets/particle-pack",
-      "licenseId": "CC0",
-      "attributionRequired": false,
-      "commercialUseVerified": true,
-      "licenseStatus": "verified",
-      "licenseEvidenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "licenseEvidenceType": "license-file",
-      "licenseReviewer": "10-c asset agent (Z.ai Code)",
-      "reviewedAt": "2026-10-24",
-      "files": [
-        "particles/kenney-ripple.png",
-        "particles/kenney-crescent.png"
-      ]
-    },
-    {
-      "id": "archmage-originals",
-      "pack": "ARCHMAGE originals — v3.1 pixel library (UI art)",
+      "id": "archmage-grove",
+      "pack": "Archmage · Moonlit Grove (original AI-assisted art)",
       "author": "Archmage contributors",
       "sourceUrl": "https://github.com/Pushyanth02/Archmage",
       "licenseId": "MIT",
-      "attributionRequired": false,
+      "attributionRequired": true,
       "commercialUseVerified": true,
       "licenseStatus": "verified",
       "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
       "licenseEvidenceType": "license-file",
-      "licenseReviewer": "v3.0 refactor",
-      "reviewedAt": "2026-11-21",
+      "licenseReviewer": "Archmage art integration",
+      "reviewedAt": "2026-12-09",
       "files": [
+        "particles/flare.png",
+        "particles/glow-soft.png",
+        "particles/glow.png",
+        "particles/kenney-crescent.png",
+        "particles/kenney-ripple.png",
+        "particles/lightrays.png",
+        "particles/muzzle.png",
+        "particles/ring.png",
+        "particles/smoke.png",
+        "particles/spiral.png",
+        "particles/star-hard.png",
+        "particles/star.png",
+        "particles/streak.png",
+        "v31/icons/blink.png",
         "v31/icons/campfire.png",
         "v31/icons/chest.png",
         "v31/icons/coins.png",
         "v31/icons/crystal.png",
         "v31/icons/element-arcane.png",
+        "v31/icons/element-blood.png",
         "v31/icons/element-earth.png",
         "v31/icons/element-ember.png",
         "v31/icons/element-frost.png",
         "v31/icons/element-light.png",
         "v31/icons/element-shadow.png",
+        "v31/icons/element-sonic.png",
         "v31/icons/element-time.png",
         "v31/icons/element-vitality.png",
         "v31/icons/element-void.png",
@@ -117,6 +62,66 @@
         "v31/icons/school_radiant.png",
         "v31/icons/school_silver.png",
         "v31/icons/school_vortex.png",
+        "v31/icons/surge.png",
+        "v31/menu-backdrop-clean.webp",
+        "v31/menu-backdrop.webp",
+        "v31/portraits/aethermancer.png",
+        "v31/portraits/blight_colossus.png",
+        "v31/portraits/bone_regent.png",
+        "v31/portraits/chronomancer.png",
+        "v31/portraits/cryomancer.png",
+        "v31/portraits/pyre_behemoth.png",
+        "v31/portraits/pyromancer.png",
+        "v31/portraits/rift_leviathan.png",
+        "v31/portraits/stormcaller.png",
+        "v31/portraits/tyrant_grave.png",
+        "v31/portraits/void_seraph.png",
+        "v31/portraits/voidweaver.png",
+        "v31/preview/biome_astral.png",
+        "v31/preview/biome_blighted_marsh.png",
+        "v31/preview/biome_caldera.png",
+        "v31/preview/biome_chaos.png",
+        "v31/preview/biome_cursed_grove.png",
+        "v31/preview/biome_glacial.png",
+        "v31/preview/biome_graveyard.png",
+        "v31/preview/biome_lanes.png",
+        "v31/preview/biome_plaza.png",
+        "v31/preview/biome_ring.png",
+        "v31/preview/biome_rubble.png",
+        "v31/preview/biome_thornwild.png",
+        "v31/preview/biome_undead_crypt.png",
+        "v31/preview/boss_blight_colossus.png",
+        "v31/preview/boss_bone_regent.png",
+        "v31/preview/boss_pyre_behemoth.png",
+        "v31/preview/boss_rift_leviathan.png",
+        "v31/preview/boss_void_seraph.png",
+        "v31/preview/enemy_bone_archer.png",
+        "v31/preview/enemy_cultist_acolyte.png",
+        "v31/preview/enemy_fire_imp.png",
+        "v31/preview/enemy_flesh_construct.png",
+        "v31/preview/enemy_ghoul.png",
+        "v31/preview/enemy_herald.png",
+        "v31/preview/enemy_lancer.png",
+        "v31/preview/enemy_necromancer.png",
+        "v31/preview/enemy_null_beast.png",
+        "v31/preview/enemy_orb.png",
+        "v31/preview/enemy_plaguebearer.png",
+        "v31/preview/enemy_shade.png",
+        "v31/preview/enemy_shieldbone_knight.png",
+        "v31/preview/enemy_skeleton_warrior.png",
+        "v31/preview/enemy_skitter.png",
+        "v31/preview/enemy_stalker.png",
+        "v31/preview/enemy_swarm.png",
+        "v31/preview/enemy_timewalker.png",
+        "v31/preview/enemy_void_golem.png",
+        "v31/preview/enemy_weaver.png",
+        "v31/preview/enemy_wraith.png",
+        "v31/preview/mage_aethermancer.png",
+        "v31/preview/mage_chronomancer.png",
+        "v31/preview/mage_cryomancer.png",
+        "v31/preview/mage_pyromancer.png",
+        "v31/preview/mage_stormcaller.png",
+        "v31/preview/mage_voidweaver.png",
         "v31/relics/amulet.png",
         "v31/relics/chalice.png",
         "v31/relics/crown.png",
@@ -129,65 +134,31 @@
         "v31/relics/staff_storm.png",
         "v31/relics/staff_void.png",
         "v31/relics/tome.png",
-        "v31/portraits/aethermancer.png",
-        "v31/portraits/blight_colossus.png",
-        "v31/portraits/bone_regent.png",
-        "v31/portraits/chronomancer.png",
-        "v31/portraits/cryomancer.png",
-        "v31/portraits/pyromancer.png",
-        "v31/portraits/rift_leviathan.png",
-        "v31/portraits/stormcaller.png",
-        "v31/portraits/tyrant_grave.png",
-        "v31/portraits/voidweaver.png",
-        "v31/preview/biome_blighted_marsh.png",
-        "v31/preview/biome_cursed_grove.png",
-        "v31/preview/biome_undead_crypt.png",
-        "v31/preview/boss_blight_colossus.png",
-        "v31/preview/boss_bone_regent.png",
-        "v31/preview/boss_rift_leviathan.png",
-        "v31/preview/enemy_bone_archer.png",
-        "v31/preview/enemy_cultist_acolyte.png",
-        "v31/preview/enemy_flesh_construct.png",
-        "v31/preview/enemy_necromancer.png",
-        "v31/preview/enemy_plaguebearer.png",
-        "v31/preview/enemy_shieldbone_knight.png",
-        "v31/preview/enemy_skeleton_warrior.png",
-        "v31/preview/enemy_wraith.png",
-        "v31/preview/mage_aethermancer.png",
-        "v31/preview/mage_chronomancer.png",
-        "v31/preview/mage_cryomancer.png",
-        "v31/preview/mage_pyromancer.png",
-        "v31/preview/mage_stormcaller.png",
-        "v31/preview/mage_voidweaver.png",
-        "v31/tilesets/tileset_blighted_marsh.png",
-        "v31/tilesets/tileset_cursed_grove.png",
-        "v31/tilesets/tileset_undead_crypt.png"
-      ]
-    },
-    {
-      "id": "archmage-v31-sheets",
-      "pack": "ARCHMAGE originals — v3.1 validated sprite sheets",
-      "author": "Archmage contributors",
-      "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-      "licenseId": "MIT",
-      "attributionRequired": false,
-      "commercialUseVerified": true,
-      "licenseStatus": "verified",
-      "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-      "licenseEvidenceType": "license-file",
-      "licenseReviewer": "v3.2.1 manifest reconciliation",
-      "reviewedAt": "2026-11-21",
-      "files": [
         "v31/sprites/boss_blight_colossus.png",
         "v31/sprites/boss_bone_regent.png",
+        "v31/sprites/boss_pyre_behemoth.png",
         "v31/sprites/boss_rift_leviathan.png",
+        "v31/sprites/boss_void_seraph.png",
         "v31/sprites/enemy_bone_archer.png",
         "v31/sprites/enemy_cultist_acolyte.png",
+        "v31/sprites/enemy_fire_imp.png",
         "v31/sprites/enemy_flesh_construct.png",
+        "v31/sprites/enemy_ghoul.png",
+        "v31/sprites/enemy_herald.png",
+        "v31/sprites/enemy_lancer.png",
         "v31/sprites/enemy_necromancer.png",
+        "v31/sprites/enemy_null_beast.png",
+        "v31/sprites/enemy_orb.png",
         "v31/sprites/enemy_plaguebearer.png",
+        "v31/sprites/enemy_shade.png",
         "v31/sprites/enemy_shieldbone_knight.png",
         "v31/sprites/enemy_skeleton_warrior.png",
+        "v31/sprites/enemy_skitter.png",
+        "v31/sprites/enemy_stalker.png",
+        "v31/sprites/enemy_swarm.png",
+        "v31/sprites/enemy_timewalker.png",
+        "v31/sprites/enemy_void_golem.png",
+        "v31/sprites/enemy_weaver.png",
         "v31/sprites/enemy_wraith.png",
         "v31/sprites/icons_pickups_schools.png",
         "v31/sprites/mage_aethermancer.png",
@@ -197,6 +168,7 @@
         "v31/sprites/mage_stormcaller.png",
         "v31/sprites/mage_voidweaver.png",
         "v31/sprites/portraits_classes_tyrants.png",
+        "v31/sprites/spell_impacts.png",
         "v31/sprites/tileset_blighted_marsh.png",
         "v31/sprites/tileset_cursed_grove.png",
         "v31/sprites/tileset_undead_crypt.png",
@@ -207,2399 +179,3405 @@
         "v31/sprites/vfx_lightning.png",
         "v31/sprites/vfx_resonances_arcane.png",
         "v31/sprites/vfx_schools_extended.png",
-        "v31/sprites/vfx_thermal_shatter.png"
+        "v31/sprites/vfx_thermal_shatter.png",
+        "v31/tilesets/floor_astral.webp",
+        "v31/tilesets/floor_caldera.webp",
+        "v31/tilesets/floor_chaos.webp",
+        "v31/tilesets/floor_glacial.webp",
+        "v31/tilesets/floor_graveyard.webp",
+        "v31/tilesets/floor_lanes.webp",
+        "v31/tilesets/floor_plaza.webp",
+        "v31/tilesets/floor_ring.webp",
+        "v31/tilesets/floor_rubble.webp",
+        "v31/tilesets/floor_thornwild.webp",
+        "v31/tilesets/scenery.png",
+        "v31/tilesets/tileset_blighted_marsh.png",
+        "v31/tilesets/tileset_cursed_grove.png",
+        "v31/tilesets/tileset_undead_crypt.png"
       ]
     }
   ],
   "assets": [
     {
-      "id": "sprite.glow",
+      "id": "sprite.flare",
+      "uri": "particles/flare.png",
       "kind": "sprite",
-      "uri": "particles/glow.png",
       "format": "png",
-      "byteSize": 14756,
+      "byteSize": 490,
       "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
         "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
       "id": "sprite.glow-soft",
-      "kind": "sprite",
       "uri": "particles/glow-soft.png",
+      "kind": "sprite",
       "format": "png",
-      "byteSize": 20247,
+      "byteSize": 464,
       "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
         "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "sprite.flare",
+      "id": "sprite.glow",
+      "uri": "particles/glow.png",
       "kind": "sprite",
-      "uri": "particles/flare.png",
       "format": "png",
-      "byteSize": 23128,
+      "byteSize": 490,
       "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
         "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.ring",
-      "kind": "sprite",
-      "uri": "particles/ring.png",
-      "format": "png",
-      "byteSize": 52476,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.streak",
-      "kind": "sprite",
-      "uri": "particles/streak.png",
-      "format": "png",
-      "byteSize": 9643,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.muzzle",
-      "kind": "sprite",
-      "uri": "particles/muzzle.png",
-      "format": "png",
-      "byteSize": 12012,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.lightrays",
-      "kind": "sprite",
-      "uri": "particles/lightrays.png",
-      "format": "png",
-      "byteSize": 35503,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.smoke",
-      "kind": "sprite",
-      "uri": "particles/smoke.png",
-      "format": "png",
-      "byteSize": 17888,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.star",
-      "kind": "sprite",
-      "uri": "particles/star.png",
-      "format": "png",
-      "byteSize": 16131,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.star-hard",
-      "kind": "sprite",
-      "uri": "particles/star-hard.png",
-      "format": "png",
-      "byteSize": 2705,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "sprite.spiral",
-      "kind": "sprite",
-      "uri": "particles/spiral.png",
-      "format": "png",
-      "byteSize": 23119,
-      "license": {
-        "author": "Kronbits",
-        "sourceUrl": "https://kronbits.itch.io/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-21"
-      }
-    },
-    {
-      "id": "model.terrain-tomb",
-      "kind": "model",
-      "uri": "models/terrain-tomb.glb",
-      "format": "glb",
-      "byteSize": 26900,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-tomb-round",
-      "kind": "model",
-      "uri": "models/terrain-tomb-round.glb",
-      "format": "glb",
-      "byteSize": 27880,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-tomb-broken",
-      "kind": "model",
-      "uri": "models/terrain-tomb-broken.glb",
-      "format": "glb",
-      "byteSize": 23968,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-cross",
-      "kind": "model",
-      "uri": "models/terrain-cross.glb",
-      "format": "glb",
-      "byteSize": 31632,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-tree",
-      "kind": "model",
-      "uri": "models/terrain-tree.glb",
-      "format": "glb",
-      "byteSize": 41872,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-fence",
-      "kind": "model",
-      "uri": "models/terrain-fence.glb",
-      "format": "glb",
-      "byteSize": 49624,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-crypt",
-      "kind": "model",
-      "uri": "models/terrain-crypt.glb",
-      "format": "glb",
-      "byteSize": 47916,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-sarcophagus",
-      "kind": "model",
-      "uri": "models/terrain-sarcophagus.glb",
-      "format": "glb",
-      "byteSize": 21948,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-pillar",
-      "kind": "model",
-      "uri": "models/terrain-pillar.glb",
-      "format": "glb",
-      "byteSize": 19600,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "model.terrain-lantern",
-      "kind": "model",
-      "uri": "models/terrain-lantern.glb",
-      "format": "glb",
-      "byteSize": 45488,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/graveyard-kit",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
-      },
-      "budget": {
-        "maxMaterials": 1,
-        "lodsRequired": false
-      },
-      "animations": []
-    },
-    {
-      "id": "sprite.kenney-ripple",
-      "kind": "sprite",
-      "uri": "particles/kenney-ripple.png",
-      "format": "png",
-      "byteSize": 51186,
-      "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
       "id": "sprite.kenney-crescent",
-      "kind": "sprite",
       "uri": "particles/kenney-crescent.png",
+      "kind": "sprite",
       "format": "png",
-      "byteSize": 33547,
+      "byteSize": 796,
       "license": {
-        "author": "Kenney",
-        "sourceUrl": "https://kenney.nl/assets/particle-pack",
-        "licenseId": "CC0",
-        "attributionRequired": false,
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
         "commercialUseVerified": true,
-        "reviewedAt": "2026-10-24"
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-campfire",
+      "id": "sprite.kenney-ripple",
+      "uri": "particles/kenney-ripple.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 1441,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.lightrays",
+      "uri": "particles/lightrays.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 708,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.muzzle",
+      "uri": "particles/muzzle.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 266,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.ring",
+      "uri": "particles/ring.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 1441,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.smoke",
+      "uri": "particles/smoke.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 1030,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.spiral",
+      "uri": "particles/spiral.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 904,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.star-hard",
+      "uri": "particles/star-hard.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 490,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.star",
+      "uri": "particles/star.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 490,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sprite.streak",
+      "uri": "particles/streak.png",
+      "kind": "sprite",
+      "format": "png",
+      "byteSize": 266,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.icons.blink",
+      "uri": "v31/icons/blink.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 9800,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.icons.campfire",
       "uri": "v31/icons/campfire.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 983,
+      "byteSize": 11911,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-chest",
-      "kind": "icon",
+      "id": "icon.v31.icons.chest",
       "uri": "v31/icons/chest.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 926,
+      "byteSize": 11362,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-coins",
-      "kind": "icon",
+      "id": "icon.v31.icons.coins",
       "uri": "v31/icons/coins.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 687,
+      "byteSize": 10390,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-crystal",
-      "kind": "icon",
+      "id": "icon.v31.icons.crystal",
       "uri": "v31/icons/crystal.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 839,
+      "byteSize": 9083,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-arcane",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-arcane",
       "uri": "v31/icons/element-arcane.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 825,
+      "byteSize": 9991,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-earth",
+      "id": "icon.v31.icons.element-blood",
+      "uri": "v31/icons/element-blood.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 9954,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.icons.element-earth",
       "uri": "v31/icons/element-earth.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 901,
+      "byteSize": 11099,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-ember",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-ember",
       "uri": "v31/icons/element-ember.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 769,
+      "byteSize": 9888,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-frost",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-frost",
       "uri": "v31/icons/element-frost.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1028,
+      "byteSize": 11305,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-light",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-light",
       "uri": "v31/icons/element-light.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 991,
+      "byteSize": 9759,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-shadow",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-shadow",
       "uri": "v31/icons/element-shadow.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 881,
+      "byteSize": 9228,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-time",
+      "id": "icon.v31.icons.element-sonic",
+      "uri": "v31/icons/element-sonic.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 10802,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.icons.element-time",
       "uri": "v31/icons/element-time.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 927,
+      "byteSize": 9438,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-vitality",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-vitality",
       "uri": "v31/icons/element-vitality.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1011,
+      "byteSize": 11713,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-void",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-void",
       "uri": "v31/icons/element-void.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 930,
+      "byteSize": 11260,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-volt",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-volt",
       "uri": "v31/icons/element-volt.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 928,
+      "byteSize": 9750,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-water",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-water",
       "uri": "v31/icons/element-water.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 957,
+      "byteSize": 11812,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-element-wind",
-      "kind": "icon",
+      "id": "icon.v31.icons.element-wind",
       "uri": "v31/icons/element-wind.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1055,
+      "byteSize": 12696,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-flask",
-      "kind": "icon",
+      "id": "icon.v31.icons.flask",
       "uri": "v31/icons/flask.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 799,
+      "byteSize": 9716,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-heart",
-      "kind": "icon",
+      "id": "icon.v31.icons.heart",
       "uri": "v31/icons/heart.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 914,
+      "byteSize": 11336,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_a",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_a",
       "uri": "v31/icons/school_a.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1055,
+      "byteSize": 9991,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_amber",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_amber",
       "uri": "v31/icons/school_amber.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 927,
+      "byteSize": 11099,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_arcane",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_arcane",
       "uri": "v31/icons/school_arcane.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 928,
+      "byteSize": 9991,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_b",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_b",
       "uri": "v31/icons/school_b.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 957,
+      "byteSize": 9750,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_dark",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_dark",
       "uri": "v31/icons/school_dark.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1011,
+      "byteSize": 9228,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_flame",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_flame",
       "uri": "v31/icons/school_flame.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 930,
+      "byteSize": 9888,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_ice",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_ice",
       "uri": "v31/icons/school_ice.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1028,
+      "byteSize": 11305,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_magenta",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_magenta",
       "uri": "v31/icons/school_magenta.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 881,
+      "byteSize": 9750,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_nature",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_nature",
       "uri": "v31/icons/school_nature.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 825,
+      "byteSize": 11713,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_radiant",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_radiant",
       "uri": "v31/icons/school_radiant.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 991,
+      "byteSize": 9759,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_silver",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_silver",
       "uri": "v31/icons/school_silver.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 901,
+      "byteSize": 12696,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-icons-school_vortex",
-      "kind": "icon",
+      "id": "icon.v31.icons.school_vortex",
       "uri": "v31/icons/school_vortex.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 769,
+      "byteSize": 11260,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-relics-amulet",
+      "id": "icon.v31.icons.surge",
+      "uri": "v31/icons/surge.png",
       "kind": "icon",
-      "uri": "v31/relics/amulet.png",
       "format": "png",
-      "byteSize": 2430,
+      "byteSize": 11389,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-relics-chalice",
+      "id": "icon.v31.menu-backdrop-clean",
+      "uri": "v31/menu-backdrop-clean.webp",
       "kind": "icon",
-      "uri": "v31/relics/chalice.png",
-      "format": "png",
-      "byteSize": 1149,
+      "format": "webp",
+      "byteSize": 229614,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-relics-crown",
+      "id": "icon.v31.menu-backdrop",
+      "uri": "v31/menu-backdrop.webp",
       "kind": "icon",
-      "uri": "v31/relics/crown.png",
-      "format": "png",
-      "byteSize": 2367,
+      "format": "webp",
+      "byteSize": 229614,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-relics-grimoire",
-      "kind": "icon",
-      "uri": "v31/relics/grimoire.png",
-      "format": "png",
-      "byteSize": 2204,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-ring",
-      "kind": "icon",
-      "uri": "v31/relics/ring.png",
-      "format": "png",
-      "byteSize": 2443,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_aether",
-      "kind": "icon",
-      "uri": "v31/relics/staff_aether.png",
-      "format": "png",
-      "byteSize": 1547,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_chrono",
-      "kind": "icon",
-      "uri": "v31/relics/staff_chrono.png",
-      "format": "png",
-      "byteSize": 1487,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_fire",
-      "kind": "icon",
-      "uri": "v31/relics/staff_fire.png",
-      "format": "png",
-      "byteSize": 1679,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_ice",
-      "kind": "icon",
-      "uri": "v31/relics/staff_ice.png",
-      "format": "png",
-      "byteSize": 1330,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_storm",
-      "kind": "icon",
-      "uri": "v31/relics/staff_storm.png",
-      "format": "png",
-      "byteSize": 1462,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-staff_void",
-      "kind": "icon",
-      "uri": "v31/relics/staff_void.png",
-      "format": "png",
-      "byteSize": 1418,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-relics-tome",
-      "kind": "icon",
-      "uri": "v31/relics/tome.png",
-      "format": "png",
-      "byteSize": 1692,
-      "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": false,
-        "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
-      }
-    },
-    {
-      "id": "icon.v31-portraits-aethermancer",
-      "kind": "icon",
+      "id": "icon.v31.portraits.aethermancer",
       "uri": "v31/portraits/aethermancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2384,
+      "byteSize": 28500,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-blight_colossus",
-      "kind": "icon",
+      "id": "icon.v31.portraits.blight_colossus",
       "uri": "v31/portraits/blight_colossus.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 3022,
+      "byteSize": 31467,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-bone_regent",
-      "kind": "icon",
+      "id": "icon.v31.portraits.bone_regent",
       "uri": "v31/portraits/bone_regent.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2501,
+      "byteSize": 27750,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-chronomancer",
-      "kind": "icon",
+      "id": "icon.v31.portraits.chronomancer",
       "uri": "v31/portraits/chronomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2466,
+      "byteSize": 29152,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-cryomancer",
-      "kind": "icon",
+      "id": "icon.v31.portraits.cryomancer",
       "uri": "v31/portraits/cryomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2401,
+      "byteSize": 28093,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-pyromancer",
+      "id": "icon.v31.portraits.pyre_behemoth",
+      "uri": "v31/portraits/pyre_behemoth.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 26022,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.portraits.pyromancer",
       "uri": "v31/portraits/pyromancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2438,
+      "byteSize": 26515,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-rift_leviathan",
-      "kind": "icon",
+      "id": "icon.v31.portraits.rift_leviathan",
       "uri": "v31/portraits/rift_leviathan.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2211,
+      "byteSize": 31123,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-stormcaller",
-      "kind": "icon",
+      "id": "icon.v31.portraits.stormcaller",
       "uri": "v31/portraits/stormcaller.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2175,
+      "byteSize": 26501,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-tyrant_grave",
-      "kind": "icon",
+      "id": "icon.v31.portraits.tyrant_grave",
       "uri": "v31/portraits/tyrant_grave.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2727,
+      "byteSize": 26022,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-portraits-voidweaver",
+      "id": "icon.v31.portraits.void_seraph",
+      "uri": "v31/portraits/void_seraph.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 30634,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.portraits.voidweaver",
       "uri": "v31/portraits/voidweaver.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2425,
+      "byteSize": 28460,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-biome_blighted_marsh",
+      "id": "icon.v31.preview.biome_astral",
+      "uri": "v31/preview/biome_astral.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 63959,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_blighted_marsh",
       "uri": "v31/preview/biome_blighted_marsh.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 3232,
+      "byteSize": 25636,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-biome_cursed_grove",
+      "id": "icon.v31.preview.biome_caldera",
+      "uri": "v31/preview/biome_caldera.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 60992,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_chaos",
+      "uri": "v31/preview/biome_chaos.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 63730,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_cursed_grove",
       "uri": "v31/preview/biome_cursed_grove.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 3748,
+      "byteSize": 25691,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-biome_undead_crypt",
+      "id": "icon.v31.preview.biome_glacial",
+      "uri": "v31/preview/biome_glacial.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 68023,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_graveyard",
+      "uri": "v31/preview/biome_graveyard.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 63436,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_lanes",
+      "uri": "v31/preview/biome_lanes.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 63547,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_plaza",
+      "uri": "v31/preview/biome_plaza.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 65168,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_ring",
+      "uri": "v31/preview/biome_ring.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 65413,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_rubble",
+      "uri": "v31/preview/biome_rubble.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 61794,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_thornwild",
+      "uri": "v31/preview/biome_thornwild.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 63976,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.biome_undead_crypt",
       "uri": "v31/preview/biome_undead_crypt.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 3657,
+      "byteSize": 25649,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-boss_blight_colossus",
-      "kind": "icon",
+      "id": "icon.v31.preview.boss_blight_colossus",
       "uri": "v31/preview/boss_blight_colossus.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 7975,
+      "byteSize": 52162,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-boss_bone_regent",
-      "kind": "icon",
+      "id": "icon.v31.preview.boss_bone_regent",
       "uri": "v31/preview/boss_bone_regent.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 5110,
+      "byteSize": 47591,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-boss_rift_leviathan",
+      "id": "icon.v31.preview.boss_pyre_behemoth",
+      "uri": "v31/preview/boss_pyre_behemoth.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 43356,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.boss_rift_leviathan",
       "uri": "v31/preview/boss_rift_leviathan.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 9181,
+      "byteSize": 48105,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_bone_archer",
+      "id": "icon.v31.preview.boss_void_seraph",
+      "uri": "v31/preview/boss_void_seraph.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 47600,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_bone_archer",
       "uri": "v31/preview/enemy_bone_archer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2066,
+      "byteSize": 39167,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_cultist_acolyte",
-      "kind": "icon",
+      "id": "icon.v31.preview.enemy_cultist_acolyte",
       "uri": "v31/preview/enemy_cultist_acolyte.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1809,
+      "byteSize": 37002,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_flesh_construct",
+      "id": "icon.v31.preview.enemy_fire_imp",
+      "uri": "v31/preview/enemy_fire_imp.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 39995,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_flesh_construct",
       "uri": "v31/preview/enemy_flesh_construct.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1960,
+      "byteSize": 45436,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_necromancer",
+      "id": "icon.v31.preview.enemy_ghoul",
+      "uri": "v31/preview/enemy_ghoul.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 41711,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_herald",
+      "uri": "v31/preview/enemy_herald.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 43468,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_lancer",
+      "uri": "v31/preview/enemy_lancer.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 33077,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_necromancer",
       "uri": "v31/preview/enemy_necromancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1233,
+      "byteSize": 42150,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_plaguebearer",
+      "id": "icon.v31.preview.enemy_null_beast",
+      "uri": "v31/preview/enemy_null_beast.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 43341,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_orb",
+      "uri": "v31/preview/enemy_orb.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 25238,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_plaguebearer",
       "uri": "v31/preview/enemy_plaguebearer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2062,
+      "byteSize": 39449,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_shieldbone_knight",
+      "id": "icon.v31.preview.enemy_shade",
+      "uri": "v31/preview/enemy_shade.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 37838,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_shieldbone_knight",
       "uri": "v31/preview/enemy_shieldbone_knight.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2284,
+      "byteSize": 41042,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_skeleton_warrior",
-      "kind": "icon",
+      "id": "icon.v31.preview.enemy_skeleton_warrior",
       "uri": "v31/preview/enemy_skeleton_warrior.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 2076,
+      "byteSize": 35578,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-enemy_wraith",
+      "id": "icon.v31.preview.enemy_skitter",
+      "uri": "v31/preview/enemy_skitter.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 30352,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_stalker",
+      "uri": "v31/preview/enemy_stalker.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 37647,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_swarm",
+      "uri": "v31/preview/enemy_swarm.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 20195,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_timewalker",
+      "uri": "v31/preview/enemy_timewalker.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 44747,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_void_golem",
+      "uri": "v31/preview/enemy_void_golem.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 47014,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_weaver",
+      "uri": "v31/preview/enemy_weaver.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 50657,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.preview.enemy_wraith",
       "uri": "v31/preview/enemy_wraith.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1672,
+      "byteSize": 32411,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_aethermancer",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_aethermancer",
       "uri": "v31/preview/mage_aethermancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1953,
+      "byteSize": 44412,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_chronomancer",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_chronomancer",
       "uri": "v31/preview/mage_chronomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1764,
+      "byteSize": 43053,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_cryomancer",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_cryomancer",
       "uri": "v31/preview/mage_cryomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1799,
+      "byteSize": 44486,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_pyromancer",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_pyromancer",
       "uri": "v31/preview/mage_pyromancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1815,
+      "byteSize": 40723,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_stormcaller",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_stormcaller",
       "uri": "v31/preview/mage_stormcaller.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1794,
+      "byteSize": 38017,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-preview-mage_voidweaver",
-      "kind": "icon",
+      "id": "icon.v31.preview.mage_voidweaver",
       "uri": "v31/preview/mage_voidweaver.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 1725,
+      "byteSize": 41900,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-tilesets-tileset_blighted_marsh",
+      "id": "icon.v31.relics.amulet",
+      "uri": "v31/relics/amulet.png",
       "kind": "icon",
-      "uri": "v31/tilesets/tileset_blighted_marsh.png",
       "format": "png",
-      "byteSize": 35095,
+      "byteSize": 8698,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-tilesets-tileset_cursed_grove",
+      "id": "icon.v31.relics.chalice",
+      "uri": "v31/relics/chalice.png",
       "kind": "icon",
-      "uri": "v31/tilesets/tileset_cursed_grove.png",
       "format": "png",
-      "byteSize": 39422,
+      "byteSize": 9216,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-tilesets-tileset_undead_crypt",
+      "id": "icon.v31.relics.crown",
+      "uri": "v31/relics/crown.png",
       "kind": "icon",
-      "uri": "v31/tilesets/tileset_undead_crypt.png",
       "format": "png",
-      "byteSize": 39299,
+      "byteSize": 10026,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-boss_blight_colossus",
+      "id": "icon.v31.relics.grimoire",
+      "uri": "v31/relics/grimoire.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 11837,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.ring",
+      "uri": "v31/relics/ring.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 10437,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_aether",
+      "uri": "v31/relics/staff_aether.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 6184,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_chrono",
+      "uri": "v31/relics/staff_chrono.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 5325,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_fire",
+      "uri": "v31/relics/staff_fire.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 5557,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_ice",
+      "uri": "v31/relics/staff_ice.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 5767,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_storm",
+      "uri": "v31/relics/staff_storm.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 6024,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.staff_void",
+      "uri": "v31/relics/staff_void.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 5267,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.relics.tome",
+      "uri": "v31/relics/tome.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 9377,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.boss_blight_colossus",
       "uri": "v31/sprites/boss_blight_colossus.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 406340,
+      "byteSize": 165612,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-boss_bone_regent",
-      "kind": "icon",
+      "id": "icon.v31.sprites.boss_bone_regent",
       "uri": "v31/sprites/boss_bone_regent.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 507696,
+      "byteSize": 157014,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-boss_rift_leviathan",
+      "id": "icon.v31.sprites.boss_pyre_behemoth",
+      "uri": "v31/sprites/boss_pyre_behemoth.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 145247,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.boss_rift_leviathan",
       "uri": "v31/sprites/boss_rift_leviathan.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 488343,
+      "byteSize": 154767,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_bone_archer",
+      "id": "icon.v31.sprites.boss_void_seraph",
+      "uri": "v31/sprites/boss_void_seraph.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 161819,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_bone_archer",
       "uri": "v31/sprites/enemy_bone_archer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 94566,
+      "byteSize": 44401,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_cultist_acolyte",
-      "kind": "icon",
+      "id": "icon.v31.sprites.enemy_cultist_acolyte",
       "uri": "v31/sprites/enemy_cultist_acolyte.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 87857,
+      "byteSize": 44212,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_flesh_construct",
+      "id": "icon.v31.sprites.enemy_fire_imp",
+      "uri": "v31/sprites/enemy_fire_imp.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 56835,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_flesh_construct",
       "uri": "v31/sprites/enemy_flesh_construct.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 99362,
+      "byteSize": 53267,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_necromancer",
+      "id": "icon.v31.sprites.enemy_ghoul",
+      "uri": "v31/sprites/enemy_ghoul.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 59521,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_herald",
+      "uri": "v31/sprites/enemy_herald.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 58401,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_lancer",
+      "uri": "v31/sprites/enemy_lancer.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 50594,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_necromancer",
       "uri": "v31/sprites/enemy_necromancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 94563,
+      "byteSize": 49883,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_plaguebearer",
+      "id": "icon.v31.sprites.enemy_null_beast",
+      "uri": "v31/sprites/enemy_null_beast.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 57947,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_orb",
+      "uri": "v31/sprites/enemy_orb.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 37244,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_plaguebearer",
       "uri": "v31/sprites/enemy_plaguebearer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 111295,
+      "byteSize": 45605,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_shieldbone_knight",
+      "id": "icon.v31.sprites.enemy_shade",
+      "uri": "v31/sprites/enemy_shade.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 60869,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_shieldbone_knight",
       "uri": "v31/sprites/enemy_shieldbone_knight.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 115555,
+      "byteSize": 45626,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_skeleton_warrior",
-      "kind": "icon",
+      "id": "icon.v31.sprites.enemy_skeleton_warrior",
       "uri": "v31/sprites/enemy_skeleton_warrior.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 101981,
+      "byteSize": 43438,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-enemy_wraith",
+      "id": "icon.v31.sprites.enemy_skitter",
+      "uri": "v31/sprites/enemy_skitter.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 49259,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_stalker",
+      "uri": "v31/sprites/enemy_stalker.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 54647,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_swarm",
+      "uri": "v31/sprites/enemy_swarm.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 29451,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_timewalker",
+      "uri": "v31/sprites/enemy_timewalker.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 55947,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_void_golem",
+      "uri": "v31/sprites/enemy_void_golem.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 62917,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_weaver",
+      "uri": "v31/sprites/enemy_weaver.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 62546,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.enemy_wraith",
       "uri": "v31/sprites/enemy_wraith.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 64746,
+      "byteSize": 41299,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-icons_pickups_schools",
-      "kind": "icon",
+      "id": "icon.v31.sprites.icons_pickups_schools",
       "uri": "v31/sprites/icons_pickups_schools.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 8802,
+      "byteSize": 40746,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_aethermancer",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_aethermancer",
       "uri": "v31/sprites/mage_aethermancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 156727,
+      "byteSize": 67692,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_chronomancer",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_chronomancer",
       "uri": "v31/sprites/mage_chronomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 136461,
+      "byteSize": 63175,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_cryomancer",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_cryomancer",
       "uri": "v31/sprites/mage_cryomancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 142100,
+      "byteSize": 65537,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_pyromancer",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_pyromancer",
       "uri": "v31/sprites/mage_pyromancer.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 143021,
+      "byteSize": 62132,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_stormcaller",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_stormcaller",
       "uri": "v31/sprites/mage_stormcaller.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 140251,
+      "byteSize": 59582,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-mage_voidweaver",
-      "kind": "icon",
+      "id": "icon.v31.sprites.mage_voidweaver",
       "uri": "v31/sprites/mage_voidweaver.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 133612,
+      "byteSize": 59655,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-portraits_classes_tyrants",
-      "kind": "icon",
+      "id": "icon.v31.sprites.portraits_classes_tyrants",
       "uri": "v31/sprites/portraits_classes_tyrants.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 14667,
+      "byteSize": 100170,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-tileset_blighted_marsh",
+      "id": "icon.v31.sprites.spell_impacts",
+      "uri": "v31/sprites/spell_impacts.png",
       "kind": "icon",
+      "format": "png",
+      "byteSize": 404966,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.sprites.tileset_blighted_marsh",
       "uri": "v31/sprites/tileset_blighted_marsh.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 35095,
+      "byteSize": 143756,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-tileset_cursed_grove",
-      "kind": "icon",
+      "id": "icon.v31.sprites.tileset_cursed_grove",
       "uri": "v31/sprites/tileset_cursed_grove.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 39422,
+      "byteSize": 143716,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-tileset_undead_crypt",
-      "kind": "icon",
+      "id": "icon.v31.sprites.tileset_undead_crypt",
       "uri": "v31/sprites/tileset_undead_crypt.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 39299,
+      "byteSize": 143741,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-ui_relics_artifacts",
-      "kind": "icon",
+      "id": "icon.v31.sprites.ui_relics_artifacts",
       "uri": "v31/sprites/ui_relics_artifacts.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 12251,
+      "byteSize": 74664,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_arcane_utility",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_arcane_utility",
       "uri": "v31/sprites/vfx_arcane_utility.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 28559,
+      "byteSize": 190168,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_fire",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_fire",
       "uri": "v31/sprites/vfx_fire.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 24608,
+      "byteSize": 162042,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_ice",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_ice",
       "uri": "v31/sprites/vfx_ice.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 22610,
+      "byteSize": 152093,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_lightning",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_lightning",
       "uri": "v31/sprites/vfx_lightning.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 22746,
+      "byteSize": 170484,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_resonances_arcane",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_resonances_arcane",
       "uri": "v31/sprites/vfx_resonances_arcane.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 65526,
+      "byteSize": 399731,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_schools_extended",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_schools_extended",
       "uri": "v31/sprites/vfx_schools_extended.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 57196,
+      "byteSize": 337966,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     },
     {
-      "id": "icon.v31-sheets-vfx_thermal_shatter",
-      "kind": "icon",
+      "id": "icon.v31.sprites.vfx_thermal_shatter",
       "uri": "v31/sprites/vfx_thermal_shatter.png",
+      "kind": "icon",
       "format": "png",
-      "byteSize": 13511,
+      "byteSize": 111857,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
         "licenseId": "MIT",
-        "attributionRequired": false,
+        "attributionRequired": true,
         "commercialUseVerified": true,
         "licenseStatus": "verified",
         "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
         "licenseEvidenceType": "license-file",
-        "licenseReviewer": "v3.2.1 manifest reconciliation",
-        "reviewedAt": "2026-11-21"
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_astral",
+      "uri": "v31/tilesets/floor_astral.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 347100,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_caldera",
+      "uri": "v31/tilesets/floor_caldera.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 338304,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_chaos",
+      "uri": "v31/tilesets/floor_chaos.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 362194,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_glacial",
+      "uri": "v31/tilesets/floor_glacial.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 397316,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_graveyard",
+      "uri": "v31/tilesets/floor_graveyard.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 352986,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_lanes",
+      "uri": "v31/tilesets/floor_lanes.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 348594,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_plaza",
+      "uri": "v31/tilesets/floor_plaza.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 372962,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_ring",
+      "uri": "v31/tilesets/floor_ring.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 344902,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_rubble",
+      "uri": "v31/tilesets/floor_rubble.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 305480,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.floor_thornwild",
+      "uri": "v31/tilesets/floor_thornwild.webp",
+      "kind": "icon",
+      "format": "webp",
+      "byteSize": 365102,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.scenery",
+      "uri": "v31/tilesets/scenery.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 788010,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.tileset_blighted_marsh",
+      "uri": "v31/tilesets/tileset_blighted_marsh.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 143756,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.tileset_cursed_grove",
+      "uri": "v31/tilesets/tileset_cursed_grove.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 143716,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "icon.v31.tilesets.tileset_undead_crypt",
+      "uri": "v31/tilesets/tileset_undead_crypt.png",
+      "kind": "icon",
+      "format": "png",
+      "byteSize": 143741,
+      "license": {
+        "author": "Archmage contributors",
+        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
+        "licenseId": "MIT",
+        "attributionRequired": true,
+        "commercialUseVerified": true,
+        "licenseStatus": "verified",
+        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
+        "licenseEvidenceType": "license-file",
+        "licenseReviewer": "Archmage art integration",
+        "reviewedAt": "2026-12-09"
       }
     }
   ]

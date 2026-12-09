@@ -286,7 +286,7 @@ export const SPELLS: Record<ElementId, SpellDef> = {
     id: "lightning",
     name: "Bolt",
     tagline: "Chain strike",
-    color: "#ffe86b",
+    color: "#c489ff",
     glow: "#fff6c0",
     manaCost: 20,
     cooldown: 1.0,

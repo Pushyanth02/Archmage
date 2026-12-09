@@ -554,6 +554,22 @@ body {
   }
 }
 
+/* On short touch screens the thumb buttons already show blink and surge.
+   Keep the three equipped spells between the sticks and the top corners free. */
+@media (orientation: landscape) and (max-height: 460px) {
+  [data-touch-mode="on"] div[data-hud-optional],
+  [data-touch-mode="on"] [data-hud-keycap],
+  [data-touch-mode="on"] [data-hud-utility] {
+    display: none;
+  }
+  [data-touch-mode="on"] [data-hud-vitals] { width: min(26vw, 250px); }
+  [data-touch-mode="on"] [data-hud-score] { width: min(20vw, 165px); }
+  [data-touch-mode="on"] [data-hud-wave] { top: 0.75rem; width: 33vw; }
+  [data-touch-mode="on"] [data-hud-wave] > .px-panel { min-width: 0; width: 100%; }
+  [data-touch-mode="on"] [data-wave-announcement] { top: 30%; }
+  [data-touch-mode="on"] [data-wave-announcement] > .px-panel { padding: 0.25rem 0.75rem; }
+}
+
 /* (d) Portrait-gate phone rite — the device turns 90° into landscape.
    Two full beats: upright pause → rotate → hold; then it repeats. */
 @keyframes rift-rotate-hint {
@@ -688,9 +704,9 @@ body {
 /* ---- enchanted panel: SINGLE ELEVATION, flat fill, crisp 1px border ---- */
 .px-panel {
   position: relative;
-  background: rgb(var(--px-panel) / 0.92);
-  border: 1px solid rgb(var(--px-gold) / 0.25);
-  border-radius: 8px;
+  background: linear-gradient(155deg, #292036f5, #110e20f5 70%);
+  border: 1px solid rgb(var(--px-gold) / 0.54);
+  border-radius: 3px;
   box-shadow: inset 0 0 0 1px rgb(var(--px-ink) / 0.35);
 }
 .px-panel--violet {

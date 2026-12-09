@@ -104,9 +104,8 @@ export function PxHexButton({
       >
         {tabIcon}
       </span>
-      {/* the notched plaque: gold shell + dark inner (clip-path border trick) */}
+      {/* the notched plaque supplies the accessible button name */}
       <span
-        aria-hidden
         className={cn(
           "px-hex-shell block w-full",
           isGold

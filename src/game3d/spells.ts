@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { elementIcon } from "./palette";
 import { SPELLS, hexNum, comboKey, COMBOS, elementColor, MERCY_ATTACK, type ElementId, type SpellDef } from "./content";
 import type { Enemy, Hazard, Projectile, SimContext } from "./sim";
 
@@ -285,7 +286,6 @@ const R_WELL_RIPPLE = {
 };
 const tmpV = new THREE.Vector3();
 const tmpV2 = new THREE.Vector3();
-const WHITE_C = new THREE.Color(0xffffff);
 export interface ResonanceResult {
   key: string;
   name: string;
@@ -308,6 +308,7 @@ export class SpellSystem {
   /** Pooled per-kind hazard visual skeletons (never disposed mid-run). */
   private hazVis = new Map<string, THREE.Group[]>();
   /** Soft radial sprite texture for projectile halos (client-only). */
+  private readonly missiles = new Map<string, THREE.Texture>();
   private readonly haloTex: THREE.CanvasTexture;
   constructor(scene: THREE.Scene) {
     this.scene = scene;
@@ -334,7 +335,7 @@ export class SpellSystem {
   }
   /* ------------------------------ pooling -------------------------------- */ /* Projectile groups: children[0] = core mesh (shared glowMat, retinted by
                                                                                 ref-swap), children[1] = billboard halo Sprite (per-instance material). */
-  obtainMesh(kind: string, color: number): THREE.Group {
+  obtainMesh(kind: string, color: number, element: string): THREE.Group {
     const pool = this.projPool.get(kind) ?? [];
     let g = pool.pop();
     if (!g) {
@@ -365,8 +366,21 @@ export class SpellSystem {
     const core = g.children[0] as THREE.Mesh;
     const halo = g.children[1] as THREE.Sprite;
     core.material = glowMat(color);
-    (halo.material as THREE.SpriteMaterial).color.setHex(color).lerp(WHITE_C, 0.25);
-    (halo.material as THREE.SpriteMaterial).opacity = 0.55;
+    let art = this.missiles.get(element);
+    if (!art && element !== "enemy") {
+      art = new THREE.TextureLoader().load(elementIcon(element));
+      art.colorSpace = THREE.SRGBColorSpace;
+      art.magFilter = THREE.NearestFilter;
+      this.missiles.set(element, art);
+    }
+    halo.material.map = art ?? this.haloTex;
+    halo.material.color.setHex(art ? 0xffffff : color);
+    halo.material.opacity = art ? 1 : .65;
+    halo.material.blending = art ? THREE.NormalBlending : THREE.AdditiveBlending;
+    halo.material.rotation = 0;
+    halo.material.toneMapped = false;
+    core.visible = !art;
+    halo.userData.base = (HALO_SCALE[kind] ?? 1.8) * (art ? 1.35 : 1);
     halo.scale.setScalar((halo.userData.base as number) ?? 1.8);
     halo.position.set(0, 0, 0);
     g.visible = true;
@@ -446,7 +460,7 @@ export class SpellSystem {
         this.releaseHitIds(oldest.hitIds);
       }
     }
-    const mesh = this.obtainMesh(p.kind, p.color);
+    const mesh = this.obtainMesh(p.kind, p.color, p.fromPlayer === false ? "enemy" : p.element ?? "arcane");
     this.scene.add(mesh);
     const proj = {
       kind: p.kind,
@@ -520,6 +534,7 @@ export class SpellSystem {
     dx /= d;
     dz /= d;
     const dmg = this.power(def, ctx);
+    ctx.vfx.spellAccent(element, p.x + dx*1.5, p.z + dz*1.5, 2.7);
     ctx.vfx.muzzleFlash(new THREE.Vector3(p.x + dx * 1.2, 1.3, p.z + dz * 1.2), color);
     /* cast feedback: ground telegraph at the aim point + player aura pulse */
     ctx.vfx.castGround(tmpV.set(ax, 0, az), color, (def.radius ?? 3) * 0.55);
@@ -599,6 +614,7 @@ export class SpellSystem {
               life: 0.2
             });
             ctx.vfx.impact(tmpV.set(best.x, 1.2, best.z), color, undefined, 0.9);
+            ctx.vfx.spellAccent(element, best.x, best.z, 3.8);
             ctx.damageEnemy(best, curDmg, {
               color,
               isSpell: true
@@ -629,6 +645,7 @@ export class SpellSystem {
           const wx = p.x + dx * 3.4,
             wz = p.z + dz * 3.4;
           this.createWard(wx, wz, dx, dz, ctx);
+          ctx.vfx.spellAccent(element, wx, wz, 4);
           ctx.sfx.play("cast", {
             intensity: 0.6
           });
@@ -712,6 +729,7 @@ export class SpellSystem {
                 isSpell: true
               });
               ctx.vfx.impact(tmpV.set(e.x, 1.2, e.z), color, undefined, 1.3);
+              ctx.vfx.spellAccent(element, e.x, e.z, 4);
               ctx.vfx.glint(tmpV.set(e.x, 1.5, e.z), 0xffffff, 1.1);
             }
           }
@@ -724,6 +742,7 @@ export class SpellSystem {
       case "timenova":
         {
           this.createTimefield(ax, az, def.radius ?? 7, 3.2, ctx);
+          ctx.vfx.spellAccent(element, ax, az, 6);
           /* frozen-hour beacon over the shroud */
           ctx.vfx.lightPillar(tmpV.set(ax, 0, az), color, {
             height: 6.5,
@@ -747,6 +766,7 @@ export class SpellSystem {
       case "well":
         {
           this.createWell(ax, az, def.radius ?? 5, 3.4, dmg * 0.5, ctx);
+          ctx.vfx.spellAccent(element, ax, az, 6);
           ctx.sfx.play("offer", {
             intensity: 0.7
           });
@@ -942,6 +962,11 @@ export class SpellSystem {
     const x = p.aimX,
       z = p.aimZ;
     const radius = 7.5;
+    if (key === comboKey("fire", "ice")) ctx.vfx.spellAccent("thermal", x, z, 7);
+    else {
+      ctx.vfx.spellAccent(a, x - .8, z, 6);
+      ctx.vfx.spellAccent(b, x + .8, z, 5);
+    }
     /* THE SIGNATURE MOMENT — crossed dual-color ring pair + vertical light
     pillar + double ground rings + radial burst + lingering dual scar */
     ctx.vfx.crossRings(tmpV.set(x, 1.5, z), colorA, colorB, 2.6, {
@@ -1487,6 +1512,9 @@ export class SpellSystem {
       breathing on seekers/volleys (children[1] is the billboard sprite) */
       const halo = pr.mesh.children[1];
       if (halo) {
+        if (pr.fromPlayer && pr.element === "fire") {
+          (halo as THREE.Sprite).material.rotation = Math.atan2(-pr.vz, pr.vx) + Math.PI*.75;
+        }
         const base = halo.userData.base ?? 1.8;
         if (pr.kind === "orb" || pr.kind === "pod") {
           halo.scale.setScalar(base * (1 + 0.15 * Math.sin(pr.spinPhase * 2.6) + 0.05 * Math.sin(pr.spinPhase * 9.7)));
@@ -1536,6 +1564,7 @@ export class SpellSystem {
               e.burnColor = pr.color;
             }
             ctx.vfx.impact(tmpV.set(pr.x, pr.y, pr.z), pr.color, tmpV2.set(pr.vx, 0, pr.vz).normalize(), 1);
+            ctx.vfx.spellAccent(pr.element, pr.x, pr.z, 3.6 + pr.radius);
             if (pr.explodeRadius > 0.1) {
               this.explode(pr, ctx);
               this.killProjectile(i, true);
@@ -1908,6 +1937,8 @@ export class SpellSystem {
       });
     }
     this.hazVis.clear();
+    for (const texture of this.missiles.values()) texture.dispose();
+    this.missiles.clear();
     this.haloTex.dispose();
   }
 }

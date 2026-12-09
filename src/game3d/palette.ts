@@ -73,7 +73,7 @@ const V31_ELEMENT: Record<string, string> = {
 };
 /** Elements whose v3.1 file name is the plain element id. */
 const V31_ONE_TO_ONE = new Set([
-  "earth", "shadow", "light", "time", "void", "arcane", "wind",
+  "earth", "shadow", "light", "time", "void", "arcane", "wind", "blood", "sonic",
 ]);
 
 /** The one and only element-icon resolver (HUD + all screens + overlays). */
@@ -89,6 +89,8 @@ export function elementIcon(el: string): string {
 
 /** HUD / Vault / Runes / Codex shared currency & vitals icons. */
 export const ICON = {
+  blink: () => assetPath("/assets/v31/icons/blink.png"),
+  surge: () => assetPath("/assets/v31/icons/surge.png"),
   heart: () => assetPath("/assets/v31/icons/heart.png"),
   flask: () => assetPath("/assets/v31/icons/flask.png"),      // aether vial
   crystal: () => assetPath("/assets/v31/icons/crystal.png"),  // aether glyphs
@@ -108,8 +110,8 @@ export const PORTRAIT = {
  *  (the five act bosses share four busts; mirrors the HUD's rules). */
 const BOSS_PORTRAIT_RULES: [RegExp, string][] = [
   [/bone regent/i, "bone_regent"],
-  [/pyre behemoth/i, "tyrant_grave"],
-  [/void seraph/i, "blight_colossus"],
+  [/pyre behemoth/i, "pyre_behemoth"],
+  [/void seraph/i, "void_seraph"],
   [/rift colossus/i, "blight_colossus"],
   [/frost leviathan/i, "rift_leviathan"],
 ];
@@ -172,32 +174,32 @@ export const BIOME_FAMILY: Record<string, keyof typeof BIOME_TILE> = {
 /** Enemy type → v3.1 preview id (the exact sheet the engine renders in
  *  combat; mirrors v31sheets.V31_ENEMY_BY_TYPE / BY_BODY). */
 export const ENEMY_PREVIEW: Record<string, string | null> = {
-  goblin: "plaguebearer",
+  goblin: "ghoul",
   archer: "bone_archer",
-  swarm: null,        // procedural bat — no sheet
-  imp: "skeleton_warrior",
-  skitter: null,      // procedural
+  swarm: "swarm",
+  imp: "fire_imp",
+  skitter: "skitter",
   knight: "shieldbone_knight",
-  assassin: "wraith",
+  assassin: "stalker",
   bomber: "plaguebearer",
   mage: "cultist_acolyte",
   tank: "flesh_construct",
-  lancer: "skeleton_warrior",
+  lancer: "lancer",
   elemental: "wraith",
   necromancer: "necromancer",
-  warden: "cultist_acolyte",
-  shadow: "wraith",
-  timewalker: "wraith",
-  mender: "necromancer",
-  golem: "flesh_construct",
-  voidbeast: "wraith",
+  warden: "herald",
+  shadow: "shade",
+  timewalker: "timewalker",
+  mender: "weaver",
+  golem: "void_golem",
+  voidbeast: "null_beast",
   boss: "bone_regent",
 };
 /** Boss id (vorrac/korrath/…) → preview id. */
 export const BOSS_PREVIEW: Record<string, string> = {
   vorrac: "bone_regent",
-  korrath: "blight_colossus",
-  solenne: "rift_leviathan",
+  korrath: "pyre_behemoth",
+  solenne: "void_seraph",
   ysed: "blight_colossus",
   maelthar: "rift_leviathan",
 };

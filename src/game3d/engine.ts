@@ -3,7 +3,7 @@ import { TERRAINS, mulberry32, STARTER_SPELLS, hashSeed, streamRng, poolBias, BO
 import { EnemySystem } from "./entities";
 import { AssetSystem } from "./assets";
 import { BillboardSprite, loadPlayerSheet, type SpriteState } from "./pixelsprites";
-import { V31Sprite, preloadV31, preloadV31Tilesets, v31Sheet, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS, type V31Sheet } from "./v31sheets";
+import { V31Sprite, preloadV31, v31Sheet, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS, type V31Sheet } from "./v31sheets";
 import type { EntitySprite } from "./entities";
 import { SpellSystem } from "./spells";
 
@@ -69,8 +69,8 @@ const SURGE_BASE_NEED = 520;
  * that still lands boss slams, minus the per-frame white-noise rattle.
  * 10-a: the rig was lifted (25/15.5 → 26.5/16.5) and FOV became a setting
  * (45..80°, default 62) — a larger, wider view of the field on request. */
-const CAM_HEIGHT = 26.5;
-const CAM_BACK = 16.5;
+const CAM_HEIGHT = 22.5;
+const CAM_BACK = 14.7;
 const SHAKE_GAIN = 0.55;
 const MAX_TRAUMA = 0.8;
 const SHAKE_AMP = 0.62;
@@ -582,6 +582,7 @@ export class RiftEngine {
   playerSprite: EntitySprite | null;
   /** current V3.1 mage asset id ("mage_stormcaller"…) — null while the
    *  procedural fallback renders. */
+  combatArtReady = false;
   playerMageAsset: string | null;
   playerPoseT;
   playerPoseLock: boolean;
@@ -880,11 +881,13 @@ export class RiftEngine {
        moment each settles (procedural painters hold the line until then).
        The three environment tilesets ride along for the arena floors. */
     preloadV31(V31_COMBAT_SHEETS).then(() => {
+      this.combatArtReady = true;
       if (this.disposed) return;
       this.disposePlayerModel();
       this.buildPlayerModel();
+      this.buildAimRing();
     });
-    preloadV31Tilesets();
+
     this.assets.load().then(() => {
       if (this.disposed) return;
       this.applyVfxSprites();
@@ -1696,6 +1699,7 @@ export class RiftEngine {
         const plan = planBlinkLanding(this.player.x, this.player.z, inp.aimX, inp.aimZ, inp.moveX, inp.moveZ, this.obstacles, ARENA_RADIUS);
         if (plan) {
           this.player.blinkCd = BLINK_CD;
+          this.vfx.spellAccent("blink", this.player.x, this.player.z, 3.8);
           const nx = plan.x,
             nz = plan.z;
           const color = 0xf5c96b;
@@ -1729,6 +1733,7 @@ export class RiftEngine {
       inp.surge = false;
       if (this.player.surge >= 1 && this.player.surgeActive <= 0) {
         this.player.surgeActive = SURGE_DURATION;
+        this.vfx.spellAccent("surge", this.player.x, this.player.z, 5);
         this.player.surge = 0;
         this.vfx.ring(_fxPos.set(this.player.x, 0, this.player.z), 0xf5c96b, 10, {
           life: 0.8
@@ -2660,7 +2665,7 @@ export class RiftEngine {
       /* hero readability: a gentle HDR lift (material color > 1) + cool bias
        * so the robe separates from the purple floor without washing out */
       spr.tint(new THREE.Color(1.14, 1.14, 1.26));
-      spr.mesh.rotation.x = -0.1;
+      spr.mesh.rotation.x = -0.78;
       g.add(spr.mesh);
       this.playerSprite = spr;
       this.playerMageAsset = mageAsset;
@@ -2709,7 +2714,9 @@ export class RiftEngine {
         bestN = n;
       }
     }
-    return best ? MAGE_BY_ELEMENT[best] : MAGE_DEFAULT;
+    // A balanced loadout carries the signature violet archmage.
+    const tied = [...counts].some(([el, n]) => el !== best && MAGE_BY_ELEMENT[el] && n === bestN);
+    return best && !tied ? MAGE_BY_ELEMENT[best] : MAGE_DEFAULT;
   }
   /** Hot-swap the mage billboard when the dominant element changes (spell
    *  draft / merge). No-op unless the target sheet has settled. */
@@ -3044,6 +3051,7 @@ export class RiftEngine {
       aetherMax: p.aetherMax,
       surge: p.surge,
       surgeActive: p.surgeActive,
+      mageClass: (this.playerMageAsset ?? MAGE_DEFAULT).slice(5),
       wave: this.wave,
       waveProgress: this.waveActive ? Math.max(0, Math.min(1, 1 - (this.waveQueue.length + this.enemies.countAlive() + (this.pendingBoss ? 1 : 0)) / Math.max(1, this.waveTotalCount))) : 1,
       enemiesLeft: this.enemies.countAlive() + this.waveQueue.length + (this.pendingBoss ? 1 : 0),

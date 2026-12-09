@@ -102,7 +102,7 @@ export function loadV31Sheet(assetId: string, folder: "sprites" | "tilesets" = "
       if (!manifest) throw new Error(`${assetId}: malformed manifest`);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.magFilter = THREE.NearestFilter;
-      tex.minFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.LinearFilter;
       tex.generateMipmaps = false;
       /* body fraction from the first idle — every anim shares pivot+hitbox */
       const probe = manifest.animations.find(a => a.state === "idle") ?? manifest.animations[0];
@@ -149,12 +149,12 @@ export function preloadV31(assetIds: string[]): Promise<void> {
 
 /** The six playable archmage sheets keyed by damage element. */
 export const MAGE_BY_ELEMENT: Record<string, string> = {
-  ember: "mage_pyromancer",
-  frost: "mage_cryomancer",
-  volt: "mage_stormcaller",
+  fire: "mage_pyromancer",
+  ice: "mage_cryomancer",
+  lightning: "mage_stormcaller",
   void: "mage_voidweaver",
   arcane: "mage_aethermancer",
-  vitality: "mage_chronomancer",
+  time: "mage_chronomancer",
 };
 /** The brand default (title-screen mage, no element selected yet). */
 export const MAGE_DEFAULT = "mage_stormcaller";
@@ -165,25 +165,40 @@ export const V31_ENEMY_BY_BODY: Record<string, string | null> = {
   imp: "enemy_skeleton_warrior",
   knight: "enemy_shieldbone_knight",
   wraith: "enemy_wraith",
-  orb: "enemy_flesh_construct",
+  orb: "enemy_orb",
   caster: "enemy_cultist_acolyte",
   brute: "enemy_flesh_construct",
-  swarmlet: null,
+  swarmlet: "enemy_swarm",
 };
 
 /** enemy TYPE overrides (name-flavored picks beat generic body picks). */
 export const V31_ENEMY_BY_TYPE: Record<string, string | null> = {
+  goblin: "enemy_ghoul",
   archer: "enemy_bone_archer",
-  necromancer: "enemy_necromancer",
+  swarm: "enemy_swarm",
+  imp: "enemy_fire_imp",
+  skitter: "enemy_skitter",
+  knight: "enemy_shieldbone_knight",
+  assassin: "enemy_stalker",
   bomber: "enemy_plaguebearer",
-  goblin: "enemy_plaguebearer",
+  mage: "enemy_cultist_acolyte",
+  tank: "enemy_flesh_construct",
+  lancer: "enemy_lancer",
+  elemental: "enemy_wraith",
+  necromancer: "enemy_necromancer",
+  warden: "enemy_herald",
+  shadow: "enemy_shade",
+  timewalker: "enemy_timewalker",
+  mender: "enemy_weaver",
+  golem: "enemy_void_golem",
+  voidbeast: "enemy_null_beast",
 };
 
 /** tyrant brains → boss sheets (128px frames). */
 export const V31_BOSS_BY_BRAIN: Record<string, string> = {
   charger: "boss_bone_regent",
-  juggernaut: "boss_blight_colossus",
-  dancer: "boss_rift_leviathan",
+  juggernaut: "boss_pyre_behemoth",
+  dancer: "boss_void_seraph",
   fortress: "boss_blight_colossus",
   storm: "boss_rift_leviathan",
 };
@@ -231,16 +246,13 @@ const WHITE = new THREE.Color(0xffffff);
 
 export class V31Sprite {
   readonly mesh: THREE.Mesh;
-  /** dark underlay sharing the mesh's geometry — the pixel-art rim that
-   *  separates sprites from same-hue floors (classic outline trick). */
-  private outline: THREE.Mesh;
-  private outlineMat: THREE.MeshBasicMaterial;
   private material: THREE.MeshBasicMaterial;
   private sheet: V31Sheet;
   /** frame grid coordinates currently baked into the geometry UVs */
   private curCol = -1;
   private curRow = -1;
   private animT = 0;
+  private previousState: V31Pose | null = null;
   /** legacy surface (engine drives these directly) */
   state: V31Pose = "idle";
   /** 0..1 white flash (hit reaction) */
@@ -274,28 +286,11 @@ export class V31Sprite {
       map: sheet.texture,
       transparent: true,
       alphaTest: 0.08,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
       fog: true,
+      toneMapped: false,
     });
     this.mesh = new THREE.Mesh(geo, this.material);
-    this.mesh.frustumCulled = false;
-    /* rim/outline underlay — same geometry (shares the live UV writes),
-     * black material, slightly scaled, one frame behind in render order */
-    this.outlineMat = new THREE.MeshBasicMaterial({
-      map: sheet.texture,
-      color: 0x120b1f,
-      transparent: true,
-      opacity: 0.9,
-      alphaTest: 0.02,
-      side: THREE.DoubleSide,
-      fog: true,
-    });
-    this.outline = new THREE.Mesh(geo, this.outlineMat);
-    this.outline.scale.setScalar(1.055);
-    this.outline.position.z = -0.015;
-    this.outline.renderOrder = -1;
-    this.outline.frustumCulled = false;
-    this.mesh.add(this.outline);
     this.baseScaleX = 1;
     this.baseScaleY = 1;
     this.writeFrame(0, this.rowFor("idle"));
@@ -308,22 +303,18 @@ export class V31Sprite {
     this.planeH = opts.planeHeight ?? (opts.bodyHeight ?? 2.4) / sheet.bodyFraction;
     const w = this.planeH;
     const old = this.mesh.geometry as THREE.PlaneGeometry;
-    const oldH = old.parameters.height;
-    const oldW = old.parameters.width;
+
     const m = sheet.manifest;
     const probe = m.animations.find(a => a.state === "idle") ?? m.animations[0];
     const pv = probe ? Math.max(0.2, Math.min(0.95, probe.pivot.y / m.frameHeight)) : 0.85;
     const geo = new THREE.PlaneGeometry(w, this.planeH);
     geo.translate(0, (pv - 0.5) * this.planeH, 0);
     this.mesh.geometry = geo;
-    this.outline.geometry = geo;
     old.dispose();
     this.material.map = sheet.texture;
-    this.outlineMat.map = sheet.texture;
     this.material.needsUpdate = true;
-    this.outlineMat.needsUpdate = true;
-    this.baseScaleX = w / oldW;
-    this.baseScaleY = this.planeH / oldH;
+    this.baseScaleX = 1;
+    this.baseScaleY = 1;
     this.curCol = -1;
     this.writeFrame(0, this.rowFor(this.state));
   }
@@ -380,12 +371,17 @@ export class V31Sprite {
       this.poseT -= dt;
       if (this.poseT <= 0 && this.state !== "death") this.state = "idle";
     }
+    this.mesh.scale.x = this.face * this.baseScaleX;
     const a = this.animFor(this.state);
     if (!a) return;
+    if (this.previousState !== this.state) {
+      this.animT = 0;
+      this.previousState = this.state;
+    }
     this.animT += dt * Math.max(1, a.fps);
     const span = Math.max(1, a.frameCount);
     let col = Math.floor(this.animT) % span;
-    if (this.state === "death") col = Math.min(span - 1, Math.floor(this.animT)); /* play once, hold */
+    if (!a.loop) col = Math.min(span - 1, Math.floor(this.animT)); /* play once, hold */
     this.writeFrame(col, a.row);
     /* tint: base color lerped toward white by the hit flash */
     this.material.color.copy(this.baseColor);
@@ -432,14 +428,12 @@ export class V31Sprite {
   setOpacity(o: number): void {
     this.material.opacity = o;
     this.material.transparent = true;
-    this.outlineMat.opacity = Math.min(1, o * 0.95);
   }
 
   dispose(): void {
     this.disposed = true;
     this.mesh.geometry.dispose();
     this.material.dispose();
-    this.outlineMat.dispose();
   }
 }
 

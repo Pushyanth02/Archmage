@@ -130,7 +130,7 @@ function TraitCallout({ icon, text, color }: { icon: React.ReactNode; text: stri
 export function Banner() {
   const banner = useRiftStore(s => s.banner);
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[10%] z-30 flex justify-center px-4">
+    <div data-wave-announcement className="pointer-events-none fixed inset-x-0 top-[10%] z-30 flex justify-center px-4">
       <AnimatePresence mode="wait">
         {banner && (
           <motion.div

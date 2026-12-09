@@ -109,7 +109,7 @@ function checkEntry(entry: unknown, seenIds: Set<string>, seenUris: Set<string>)
   }
 
   const formatOk =
-    kind === "model" || kind === "clipbank" ? e.format === "glb" : kind === "sprite" || kind === "icon" ? e.format === "png" : false;
+    kind === "model" || kind === "clipbank" ? e.format === "glb" : kind === "sprite" ? e.format === "png" : kind === "icon" && (e.format === "png" || e.format === "webp");
   push("format", formatOk, `expected ${kind === "model" || kind === "clipbank" ? "glb" : "png"}, got ${JSON.stringify(e.format)}`);
 
   checkLicenseFields(e.license, checks);

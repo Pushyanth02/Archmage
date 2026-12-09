@@ -156,9 +156,13 @@ const V31_HEIGHTS: Record<string, number> = {
   enemy_bone_archer: 2.3,
   enemy_plaguebearer: 2.2,
   enemy_flesh_construct: 2.75,
-  boss_bone_regent: 5.4,
-  boss_rift_leviathan: 5.0,
-  boss_blight_colossus: 5.8,
+  enemy_swarm: 1.4,
+  enemy_skitter: 1.5,
+  boss_void_seraph: 6.1,
+  boss_pyre_behemoth: 6.0,
+  boss_bone_regent: 7.6,
+  boss_rift_leviathan: 6.6,
+  boss_blight_colossus: 7.2,
 };
 
 /** Pick the V3.1 asset id for a foe: type overrides first (flavored picks),
@@ -303,7 +307,7 @@ function updateDyingBody(b: DyingBody, dt: number): boolean {
   const fx = groundFx.get(e.group);
   if (fx) {
     (fx.shadow.material as THREE.Material).opacity = 0.34 * fade;
-    (fx.glow.material as THREE.Material).opacity = 0.5 * fade;
+    (fx.glow.material as THREE.Material).opacity = 0.08 * fade;
   }
   /* dying bosses keep their regalia orbiting while it dissolves */
   const spin = spinners.get(e.group);
@@ -526,14 +530,15 @@ export function buildEnemyBody(def: EnemyDef, colorHex: number, elite: EliteAffi
   }
   /* a gentle backward lean toward the fixed follow camera — grounds the
    billboard without a full spherical face (the rig never orbits). */
-  sprite.mesh.rotation.x = -0.1;
+  sprite.mesh.rotation.x = -0.78;
   bodyRoot.add(sprite.mesh);
   foeKinds.set(group, kind);
   /* underglow + shadow + elite ring — the underglow is a wide soft aura that
    reads as a threat marker on the floor even when the body is small/far */
-  const glow = discMesh(colorHex, isBoss ? 0.6 : 0.5, true);
+  const glow = discMesh(colorHex, isBoss ? 0.19 : 0.06, false);
   glow.position.y = 0.04;
-  glow.scale.setScalar(def.radius * 1.9);
+  glow.scale.setScalar(def.radius * 1.43);
+  glow.visible = isBoss || !!elite;
   group.add(glow);
   const shadow = discMesh(0x000000, 0.34, false);
   shadow.position.y = 0.02;
