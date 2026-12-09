@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { elementIcon } from "./palette";
+import { ProjectileTrails } from "./projectile-trails";
 import { SPELLS, hexNum, comboKey, COMBOS, elementColor, MERCY_ATTACK, type ElementId, type SpellDef } from "./content";
 import type { Enemy, Hazard, Projectile, SimContext } from "./sim";
 
@@ -18,12 +18,12 @@ const MAX_HAZ = 40;
 const MAX_BEAM = 24;
 /* ---------------------------- shared resources --------------------------- */
 const projGeos = {
-  orb: new THREE.SphereGeometry(0.34, 10, 8),
-  shard: new THREE.ConeGeometry(0.16, 0.9, 6),
-  seeker: new THREE.SphereGeometry(0.22, 8, 6),
-  javelin: new THREE.ConeGeometry(0.24, 1.5, 6),
-  crescent: new THREE.TorusGeometry(0.5, 0.09, 4, 10, Math.PI * 1.25),
-  pod: new THREE.SphereGeometry(0.32, 10, 8),
+  orb: new THREE.IcosahedronGeometry(.42,1),
+  shard: new THREE.LatheGeometry([new THREE.Vector2(0,-.5),new THREE.Vector2(.19,-.25),new THREE.Vector2(.12,.38),new THREE.Vector2(0,.88)],5).rotateX(Math.PI/2),
+  seeker: new THREE.OctahedronGeometry(.3).scale(.8,.8,1.65),
+  javelin: new THREE.LatheGeometry([new THREE.Vector2(0,-.9),new THREE.Vector2(.11,-.31),new THREE.Vector2(.29,-.24),new THREE.Vector2(0,1.15)],5).rotateX(Math.PI/2),
+  crescent: new THREE.TorusGeometry(.64,.105,4,16,Math.PI*1.35).rotateX(Math.PI/2),
+  pod: new THREE.IcosahedronGeometry(.39,0).scale(.88,1.3,.88),
   volley: new THREE.SphereGeometry(0.18, 8, 6),
   ebolt: new THREE.SphereGeometry(0.26, 8, 6)
 };
@@ -308,11 +308,12 @@ export class SpellSystem {
   /** Pooled per-kind hazard visual skeletons (never disposed mid-run). */
   private hazVis = new Map<string, THREE.Group[]>();
   /** Soft radial sprite texture for projectile halos (client-only). */
-  private readonly missiles = new Map<string, THREE.Texture>();
+  private readonly trails: ProjectileTrails;
   private readonly haloTex: THREE.CanvasTexture;
   constructor(scene: THREE.Scene) {
     this.scene = scene;
     this.haloTex = SpellSystem.makeHaloTexture();
+    this.trails = new ProjectileTrails(scene,MAX_PROJ);
   }
   /** Soft round radial gradient on a 64px canvas (halo sprites). */
   private static makeHaloTexture(): THREE.CanvasTexture {
@@ -335,7 +336,7 @@ export class SpellSystem {
   }
   /* ------------------------------ pooling -------------------------------- */ /* Projectile groups: children[0] = core mesh (shared glowMat, retinted by
                                                                                 ref-swap), children[1] = billboard halo Sprite (per-instance material). */
-  obtainMesh(kind: string, color: number, element: string): THREE.Group {
+  obtainMesh(kind: string, color: number): THREE.Group {
     const pool = this.projPool.get(kind) ?? [];
     let g = pool.pop();
     if (!g) {
@@ -366,21 +367,10 @@ export class SpellSystem {
     const core = g.children[0] as THREE.Mesh;
     const halo = g.children[1] as THREE.Sprite;
     core.material = glowMat(color);
-    let art = this.missiles.get(element);
-    if (!art && element !== "enemy") {
-      art = new THREE.TextureLoader().load(elementIcon(element));
-      art.colorSpace = THREE.SRGBColorSpace;
-      art.magFilter = THREE.NearestFilter;
-      this.missiles.set(element, art);
-    }
-    halo.material.map = art ?? this.haloTex;
-    halo.material.color.setHex(art ? 0xffffff : color);
-    halo.material.opacity = art ? 1 : .65;
-    halo.material.blending = art ? THREE.NormalBlending : THREE.AdditiveBlending;
-    halo.material.rotation = 0;
-    halo.material.toneMapped = false;
-    core.visible = !art;
-    halo.userData.base = (HALO_SCALE[kind] ?? 1.8) * (art ? 1.35 : 1);
+    halo.material.color.setHex(color);
+    halo.material.opacity = .48;
+    halo.userData.base = HALO_SCALE[kind] ?? 1.8;
+    this.trails.reset(g);
     halo.scale.setScalar((halo.userData.base as number) ?? 1.8);
     halo.position.set(0, 0, 0);
     g.visible = true;
@@ -460,7 +450,7 @@ export class SpellSystem {
         this.releaseHitIds(oldest.hitIds);
       }
     }
-    const mesh = this.obtainMesh(p.kind, p.color, p.fromPlayer === false ? "enemy" : p.element ?? "arcane");
+    const mesh = this.obtainMesh(p.kind, p.color);
     this.scene.add(mesh);
     const proj = {
       kind: p.kind,
@@ -534,11 +524,7 @@ export class SpellSystem {
     dx /= d;
     dz /= d;
     const dmg = this.power(def, ctx);
-    ctx.vfx.spellAccent(element, p.x + dx*1.5, p.z + dz*1.5, 2.7);
-    ctx.vfx.muzzleFlash(new THREE.Vector3(p.x + dx * 1.2, 1.3, p.z + dz * 1.2), color);
-    /* cast feedback: ground telegraph at the aim point + player aura pulse */
-    ctx.vfx.castGround(tmpV.set(ax, 0, az), color, (def.radius ?? 3) * 0.55);
-    ctx.vfx.auraPulse(tmpV2.set(p.x, 0, p.z), color, 0.85);
+    ctx.vfx.muzzleFlash(tmpV.set(p.x+dx*.85,1.85,p.z+dz*.85),color);
     switch (def.behavior) {
       case "orb":
         {
@@ -559,7 +545,7 @@ export class SpellSystem {
             burnDps: dmg * 0.16,
             burnT: 2.4
           });
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.55
           });
           break;
@@ -585,7 +571,7 @@ export class SpellSystem {
               slowT: 1.4
             });
           }
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.4
           });
           break;
@@ -632,7 +618,7 @@ export class SpellSystem {
           }
           if (hit.length > 0) {
             ctx.shake(0.12);
-            ctx.sfx.play("cast", {
+            ctx.sfx.play("spell."+element, {
               intensity: 0.8
             });
           } else ctx.sfx.play("deny", {
@@ -646,7 +632,7 @@ export class SpellSystem {
             wz = p.z + dz * 3.4;
           this.createWard(wx, wz, dx, dz, ctx);
           ctx.vfx.spellAccent(element, wx, wz, 4);
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.6
           });
           break;
@@ -663,6 +649,8 @@ export class SpellSystem {
             txp *= (ctx.arenaRadius - 1) / rd;
             tzp *= (ctx.arenaRadius - 1) / rd;
           }
+          ctx.vfx.spellAccent(element, ox, oz, 2.5);
+          ctx.vfx.spellAccent(element, txp, tzp, 4);
           p.x = txp;
           p.z = tzp;
           p.iframe = Math.max(p.iframe, 0.45);
@@ -700,7 +688,7 @@ export class SpellSystem {
               isSpell: true
             });
           }
-          ctx.sfx.play("blink", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.9
           });
           break;
@@ -734,7 +722,7 @@ export class SpellSystem {
             }
           }
           ctx.shake(0.18);
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 1
           });
           break;
@@ -758,7 +746,7 @@ export class SpellSystem {
               });
             }
           }
-          ctx.sfx.play("slowmo", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.8
           });
           break;
@@ -767,7 +755,7 @@ export class SpellSystem {
         {
           this.createWell(ax, az, def.radius ?? 5, 3.4, dmg * 0.5, ctx);
           ctx.vfx.spellAccent(element, ax, az, 6);
-          ctx.sfx.play("offer", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.7
           });
           break;
@@ -793,7 +781,7 @@ export class SpellSystem {
               element
             });
           }
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.5
           });
           break;
@@ -814,7 +802,7 @@ export class SpellSystem {
             life: 1.4,
             element
           });
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.9
           });
           break;
@@ -840,7 +828,7 @@ export class SpellSystem {
             element,
             explodeRadius: 0.01
           });
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.45
           });
           break;
@@ -865,7 +853,7 @@ export class SpellSystem {
               element
             });
           }
-          ctx.sfx.play("cast", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.5
           });
           break;
@@ -873,6 +861,7 @@ export class SpellSystem {
       case "nova":
         {
           const r = def.radius ?? 6;
+          ctx.vfx.spellAccent(element, p.x, p.z, r * 2);
           ctx.vfx.ring(new THREE.Vector3(p.x, 0, p.z), color, r * 1.6);
           ctx.vfx.ring(new THREE.Vector3(p.x, 0, p.z), color, r * 1.15, {
             life: 0.45,
@@ -906,7 +895,7 @@ export class SpellSystem {
             }
           }
           ctx.shake(0.25);
-          ctx.sfx.play("nova", {
+          ctx.sfx.play("spell."+element, {
             intensity: 0.8
           });
           break;
@@ -1426,6 +1415,7 @@ export class SpellSystem {
   /* ------------------------------- update -------------------------------- */
   update(dt: number, ctx: SimContext): void {
     this.updateProjectiles(dt, ctx);
+    this.trails.update(this.projectiles,dt);
     this.updateHazards(dt, ctx);
     this.updateBeams(dt);
   }
@@ -1489,9 +1479,10 @@ export class SpellSystem {
         if (t >= 1) {
           /* lands → blight cloud */this.createCloud(pr.targetX, pr.targetZ, 4.5, 4, pr.dmg * 0.22, ctx);
           ctx.vfx.explosion(new THREE.Vector3(pr.x, 0.5, pr.z), pr.color, 2);
-          ctx.sfx.play("explode", {
+          ctx.sfx.play("impact.nature", {
             intensity: 0.4
           });
+          ctx.vfx.spellAccent("nature",pr.x,pr.z,4.5);
           this.killProjectile(i, false);
           continue;
         }
@@ -1506,15 +1497,14 @@ export class SpellSystem {
       /* visuals */
       pr.mesh.position.set(pr.x, pr.y, pr.z);
       const dirA = Math.atan2(pr.vx, pr.vz);
-      pr.mesh.rotation.set(pr.kind === "crescent" ? Math.PI / 2 : 0, dirA, pr.spinPhase * (pr.kind === "crescent" ? 1 : 0.2));
-      if (pr.kind === "shard" || pr.kind === "javelin") pr.mesh.rotation.x = Math.PI / 2;
+      pr.mesh.rotation.set(0,dirA,0);
+      const core = pr.mesh.children[0];
+      core.rotation.z = pr.kind === "orb" || pr.kind === "pod" ? pr.spinPhase : 0;
+      core.rotation.y = pr.kind === "crescent" ? pr.spinPhase : 0;
       /* layered halo: flicker + heat-shimmer wobble on fat cores, gentle
       breathing on seekers/volleys (children[1] is the billboard sprite) */
       const halo = pr.mesh.children[1];
       if (halo) {
-        if (pr.fromPlayer && pr.element === "fire") {
-          (halo as THREE.Sprite).material.rotation = Math.atan2(-pr.vz, pr.vx) + Math.PI*.75;
-        }
         const base = halo.userData.base ?? 1.8;
         if (pr.kind === "orb" || pr.kind === "pod") {
           halo.scale.setScalar(base * (1 + 0.15 * Math.sin(pr.spinPhase * 2.6) + 0.05 * Math.sin(pr.spinPhase * 9.7)));
@@ -1564,7 +1554,10 @@ export class SpellSystem {
               e.burnColor = pr.color;
             }
             ctx.vfx.impact(tmpV.set(pr.x, pr.y, pr.z), pr.color, tmpV2.set(pr.vx, 0, pr.vz).normalize(), 1);
-            ctx.vfx.spellAccent(pr.element, pr.x, pr.z, 3.6 + pr.radius);
+            if (pr.explodeRadius <= .1) {
+              ctx.vfx.spellAccent(pr.element, pr.x, pr.z, 3.6 + pr.radius);
+              ctx.sfx.play("impact."+pr.element,{intensity:.38});
+            }
             if (pr.explodeRadius > 0.1) {
               this.explode(pr, ctx);
               this.killProjectile(i, true);
@@ -1656,7 +1649,8 @@ export class SpellSystem {
       ctx.vfx.trailPuff(tmpV.set(pr.x, 0.6, pr.z), 0x9ee670, 10, T_POD_SPORES);
     }
     ctx.shake(0.22);
-    ctx.sfx.play("explode", {
+    ctx.vfx.spellAccent(pr.element,pr.x,pr.z,pr.explodeRadius*1.8);
+    ctx.sfx.play("impact."+pr.element, {
       intensity: 0.6
     });
     for (const e of ctx.enemies) {
@@ -1896,6 +1890,7 @@ export class SpellSystem {
     }
   }
   clear(): void {
+    this.trails.update([],0);
     for (const pr of this.projectiles) {
       this.scene.remove(pr.mesh);
       this.releaseMesh(pr.kind, pr.mesh);
@@ -1937,8 +1932,7 @@ export class SpellSystem {
       });
     }
     this.hazVis.clear();
-    for (const texture of this.missiles.values()) texture.dispose();
-    this.missiles.clear();
+    this.trails.dispose();
     this.haloTex.dispose();
   }
 }

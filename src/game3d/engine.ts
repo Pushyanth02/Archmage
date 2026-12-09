@@ -2,9 +2,9 @@ import * as THREE from "three";
 import { TERRAINS, mulberry32, STARTER_SPELLS, hashSeed, streamRng, poolBias, BOSS_DEFS, SPELL_DROP_WAVE_MIN, SPELL_DROP_WAVE_MAX, actForWave, SPELLS, attunement, mercyForRound, RESONANCE_WINDOW, COMBOS, spawnCap, spawnWindow, waveBudget, availableTypes, eliteChance, ELITE_ORDER, VICTORY_WAVE, endlessBossMult, TRIBUTE_INTERVAL, draftGateChoices, SPELL_DROP_NERF, draftSpellOffer, HEART_DROP_HEAL_FRAC, REWARD_DEFS, ELITE_BONUS, hexNum, terrainForAct, layoutForAct, ENEMY_DEFS, MERCY_CAPLIVE, MERCY_SPAWNS, evolvedSpellDef, draftEvolutionOffer, setActiveElementPalette, elementColor, EVOLUTIONS, type ElementId } from "./content";
 import { EnemySystem } from "./entities";
 import { AssetSystem } from "./assets";
-import { BillboardSprite, loadPlayerSheet, type SpriteState } from "./pixelsprites";
-import { V31Sprite, preloadV31, v31Sheet, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS, type V31Sheet } from "./v31sheets";
-import type { EntitySprite } from "./entities";
+import type { SpriteState } from "./pixelsprites";
+import { preloadV31, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS } from "./v31sheets";
+import { Apprentice } from "./apprentice";
 import { SpellSystem } from "./spells";
 
 /** Minimal Battery Status API surface (v2.2) — event-driven only. */
@@ -69,8 +69,8 @@ const SURGE_BASE_NEED = 520;
  * that still lands boss slams, minus the per-frame white-noise rattle.
  * 10-a: the rig was lifted (25/15.5 → 26.5/16.5) and FOV became a setting
  * (45..80°, default 62) — a larger, wider view of the field on request. */
-const CAM_HEIGHT = 22.5;
-const CAM_BACK = 14.7;
+const CAM_HEIGHT = 19.7;
+const CAM_BACK = 17.6;
 const SHAKE_GAIN = 0.55;
 const MAX_TRAUMA = 0.8;
 const SHAKE_AMP = 0.62;
@@ -579,7 +579,7 @@ export class RiftEngine {
   assets;
   /** v3.1: the player's mage billboard (validated sheet when loaded, else
    *  the procedural chibi painter) + pose timer. */
-  playerSprite: EntitySprite | null;
+  playerSprite: Apprentice | null;
   /** current V3.1 mage asset id ("mage_stormcaller"…) — null while the
    *  procedural fallback renders. */
   combatArtReady = false;
@@ -638,6 +638,9 @@ export class RiftEngine {
   /* v2.2: FOV guard — updateProjectionMatrix only when the applied fov
    * actually changed (zoom punch / settings), not every frame. */
   _appliedFov = 62;
+  private cameraFocus = new THREE.Vector3();
+  private cameraLift = 0;
+  private cameraLead = new THREE.Vector2();
   disposed;
   /* adaptive quality + device tier */
   governor;
@@ -853,6 +856,8 @@ export class RiftEngine {
       antialias: !this.lowEnd,
       powerPreference: "high-performance"
     });
+    this.renderer.shadowMap.enabled = !this.lowEnd;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.applyQuality(); // sets pixel ratio + tone-mapping exposure (brightness)
     this.camera = new THREE.PerspectiveCamera(this.opts.settings.fov ?? 62, 1, 0.5, 320);
@@ -863,31 +868,7 @@ export class RiftEngine {
     this.spells = new SpellSystem(this.scene);
     this.buildPlayerModel();
     this.buildAimRing();
-    /* async pack load — the mage + enemy models hot-swap in when ready;
-    until then the procedural bodies carry the game (identical gameplay).
-    v2.2 staged loading: the PLAYER's own models (mage/staff/imp) rebuild
-    the body the moment each arrives (onModel), instead of waiting for the
-    whole manifest; the full-load .then() still re-applies sprites. */
-    /* v3.0: the player body is the pixel sheet — build as soon as it loads
-    (a procedural imp-colored fallback keeps the game playable offline). */
-    loadPlayerSheet().then(() => {
-      if (this.disposed) return;
-      this.disposePlayerModel();
-      this.buildPlayerModel();
-      this.buildAimRing();
-    });
-    /* v3.1: the validated bestiary + the six archmage sheets stream in
-       behind the same veil — enemies + the player hot-swap to them the
-       moment each settles (procedural painters hold the line until then).
-       The three environment tilesets ride along for the arena floors. */
-    preloadV31(V31_COMBAT_SHEETS).then(() => {
-      this.combatArtReady = true;
-      if (this.disposed) return;
-      this.disposePlayerModel();
-      this.buildPlayerModel();
-      this.buildAimRing();
-    });
-
+    preloadV31(V31_COMBAT_SHEETS).then(() => { this.combatArtReady = true; });
     this.assets.load().then(() => {
       if (this.disposed) return;
       this.applyVfxSprites();
@@ -1090,6 +1071,9 @@ export class RiftEngine {
   onGamepadConnected;
   /* ------------------------------ run control ---------------------------- */
   startRun(seed, runOpts) {
+    this.cameraFocus.set(0,0,0);
+    this.cameraLead.set(0,0);
+    this.cameraLift = 0;
     this.runSeed = seed;
     this.rng = mulberry32(hashSeed(seed));
     /* dedicated seeded streams (audit P2-2) — same salt pattern as the act
@@ -1718,7 +1702,7 @@ export class RiftEngine {
           });
           /* v3.1 blink pose — the mage's short teleport flourish, driven by
            * the engine pose timer so locomotion can't stomp it */
-          if (this.playerSprite instanceof V31Sprite) {
+          if (this.playerSprite) {
             this.playerSprite.state = "blink";
             this.playerPoseT = Math.max(this.playerPoseT, 0.3);
           }
@@ -1895,11 +1879,9 @@ export class RiftEngine {
     /* v2.2: evolved spells cast through their EVOLVED def (multipliers,
     radius and identity color); base spells pass no override. */
     this.spells.cast(element, this.ctx, this.evolved[element] ? evolvedSpellDef(element, this.evolved[element]) : undefined);
-    /* cast flourish — throttled so volleys don't spasm the arm (cast does NOT
-    interrupt a hit flinch: priority 2 < 3 — the controller rejects it) */
-    if (this.throwAnimCd <= 0 && this.playerSprite) {
-      this.throwAnimCd = 0.5;
-      this.playerPose("attack", 0.4);
+    if (this.playerSprite && !this.playerPoseLock && this.playerSprite.state !== "hurt") {
+      this.playerSprite.cast(element);
+      this.playerPoseT = .36;
     }
     /* resonance weave window */
     if (this.lastCast && this.lastCast.element !== element && this.time - this.lastCast.t <= RESONANCE_WINDOW) {
@@ -2643,59 +2625,14 @@ export class RiftEngine {
       }
     }
   }
-  /* ------------------------------- visuals ------------------------------- */ /** Acquired KayKit mage (CC0, docs/AUDITS.md): rigged model + staff
-                                                                                *  bound to the right-hand bone + retargeted Rig_Medium clips (idle/run
-                                                                                *  blend, hit flinch, death collapse, throw flourish on casts). */
-  /* ------------------------------- visuals ------------------------------- */
-  /** v3.0: the player is the chibi pixel witch (reference sheet p1, purple
-   *  variant) — a feet-anchored billboard with the frame poses from the
-   *  sheet (idle/windup/run/cast/hurt/ko). A floating additive staff-orb
-   *  keeps the selected-spell color language; aura fx unchanged. */
   buildPlayerModel() {
-    const g = this.playerGroup;
-    g.clear();
-    /* v3.1: the validated archmage sheets first — the element-matched mage
-     *  (stormcaller until a dominant element emerges from the loadout).
-     *  Falls back to the v3.0 chibi painter while the sheet streams in. */
-    const mageAsset = this.mageAssetForLoadout();
-    const v31: V31Sheet | null = v31Sheet(mageAsset);
-    if (v31) {
-      const spr = new V31Sprite(v31, { bodyHeight: 3.3 });
-      spr.preferCast = true; /* mages pose "cast" on spell throws */
-      /* hero readability: a gentle HDR lift (material color > 1) + cool bias
-       * so the robe separates from the purple floor without washing out */
-      spr.tint(new THREE.Color(1.14, 1.14, 1.26));
-      spr.mesh.rotation.x = -0.78;
-      g.add(spr.mesh);
-      this.playerSprite = spr;
-      this.playerMageAsset = mageAsset;
-      this.resetPlayerAnim();
-    } else {
-      loadPlayerSheet().then(sheet => {
-        if (this.disposed) return;
-        const spr = new BillboardSprite(sheet, 3.4);
-        spr.mesh.rotation.x = -0.1;
-        spr.tint("#c9b8ff");
-        g.add(spr.mesh);
-        this.playerSprite = spr;
-        this.playerMageAsset = null;
-        this.resetPlayerAnim();
-      });
-    }
-    /* recolorable staff-orb — floats where the sprite's staff crystal sits */
-    const orbGeo = new THREE.OctahedronGeometry(0.16, 0);
-    orbGeo.scale(1, 1.5, 1);
-    this.staffOrb = new THREE.Mesh(orbGeo, new THREE.MeshBasicMaterial({
-      color: 0xff7847,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-      opacity: 0.95,
-      depthWrite: false
-    }));
-    this.staffOrb.position.set(0.55, 2.25, 0.12);
-    g.add(this.staffOrb);
-    this.addPlayerAuraFx(g);
-    this.scene.add(g);
+    this.playerSprite = new Apprentice();
+    this.playerGroup.add(this.playerSprite.mesh);
+    this.staffOrb = this.playerSprite.crystal;
+    this.refreshPlayerMage();
+    this.resetPlayerAnim();
+    this.addPlayerAuraFx(this.playerGroup);
+    this.scene.add(this.playerGroup);
   }
   /** The archmage identity for the current loadout — the dominant equipped
    *  element picks its mage (ember→pyromancer…), defaulting to the brand
@@ -2723,9 +2660,7 @@ export class RiftEngine {
   refreshPlayerMage() {
     const target = this.mageAssetForLoadout();
     if (target === this.playerMageAsset) return;
-    const sheet = v31Sheet(target);
-    if (!sheet || !(this.playerSprite instanceof V31Sprite)) return;
-    this.playerSprite.setSheet(sheet, { bodyHeight: 3.3 });
+    this.playerSprite?.setClass(target.slice(5));
     this.playerMageAsset = target;
   }
   /** Shared living-detail fx for both player bodies: orbiting rune shards,
@@ -2798,7 +2733,6 @@ export class RiftEngine {
   }
   /** Tear down the player model + aim ring (geometries AND materials). */
   disposePlayerModel() {
-    this.playerSprite?.dispose();
     this.playerSprite = null;
     this.playerMageAsset = null;
     this.scene.remove(this.playerGroup);
@@ -2842,26 +2776,13 @@ export class RiftEngine {
     const p = this.player;
     const bob = Math.sin(this.time * 2.2) * 0.03;
     this.playerGroup.position.set(p.x, bob, p.z);
-    this.playerGroup.rotation.y = 0; // billboards never yaw — the sprite mirrors
+    this.playerGroup.rotation.y = 0; // The rig turns independently of ground effects.
     /* living details: rune shards orbit + breathe, staff crystal spins + pulses */
     this.runeShards.rotation.y += dt * 1.5;
     this.runeShards.position.y = 1.5 + Math.sin(this.time * 2.2 + 0.8) * 0.08;
-    this.staffOrb.rotation.y += dt * 1.1;
-    this.staffOrb.scale.setScalar(1 + Math.sin(this.time * 5.4) * 0.08);
-    /* the sprite mirrors to face the aim and steps through its poses:
-    idle/run from input intent, one-shots (cast/hit/death) overlay */
     const movingNow = !p.dead && (this.input.moveX !== 0 || this.input.moveZ !== 0);
     const spr = this.playerSprite;
-    /* the orb mirrors with the sprite's facing so it always hovers over the
-     * staff hand side */
-    this.staffOrb.position.x = (spr ? spr.face : 1) * 0.55;
     if (spr) {
-      spr.face = p.aimX >= p.x ? 1 : -1;
-      /* v3.1 four-direction art — horizontal intent picks the side rows,
-      vertical intent the down/up rows; idle keeps the last facing. */
-      if (spr instanceof V31Sprite && movingNow) {
-        spr.setMotion(this.input.moveX, this.input.moveZ);
-      }
       if (!this.playerPoseLock) {
         if (this.playerPoseT > 0) {
           this.playerPoseT -= dt;
@@ -2870,7 +2791,7 @@ export class RiftEngine {
           spr.state = movingNow ? "walk" : "idle";
         }
       }
-      spr.update(dt);
+      spr.update(dt, Math.atan2(p.aimX-p.x, p.aimZ-p.z), movingNow);
     }
     if (movingNow) {
       this.stepDustT -= dt;
@@ -2915,21 +2836,25 @@ export class RiftEngine {
   }
   updateCamera(dt) {
     const p = this.player;
-    /* look-ahead toward aim */
-    const leadX = (p.aimX - p.x) * 0.12;
-    const leadZ = (p.aimZ - p.z) * 0.12;
-    const targetX = p.x + leadX;
-    const targetZ = p.z + leadZ;
-    const camX = targetX;
-    const camY = CAM_HEIGHT + this.zoomPunch * -2.5;
-    const camZ = targetZ + CAM_BACK;
-    const k = 1 - Math.exp(-6 * dt);
-    this.camera.position.x += (camX - this.camera.position.x) * k;
-    this.camera.position.y += (camY - this.camera.position.y) * k;
-    this.camera.position.z += (camZ - this.camera.position.z) * k;
+    const reduced = this.vfx.reduced;
+    const focusRate = 1 - Math.exp(-dt * 7);
+    const leadX = reduced ? 0 : THREE.MathUtils.clamp((p.aimX-p.x)*.12 + this.input.moveX*1.45,-3.5,3.5);
+    const leadZ = reduced ? 0 : THREE.MathUtils.clamp((p.aimZ-p.z)*.12 + this.input.moveZ*1.45,-3.5,3.5);
+    this.cameraLead.x += (leadX-this.cameraLead.x)*(1-Math.exp(-dt*3.6));
+    this.cameraLead.y += (leadZ-this.cameraLead.y)*(1-Math.exp(-dt*3.6));
+    this.cameraFocus.x += (p.x+this.cameraLead.x-this.cameraFocus.x)*focusRate;
+    this.cameraFocus.z += (p.z+this.cameraLead.y-this.cameraFocus.z)*focusRate;
+    const orbit = reduced ? 0 : this.cameraLead.x*.045;
+    const targetLift = !reduced && this.enemies.boss ? 1.8 : 0;
+    this.cameraLift += (targetLift - this.cameraLift) * (1 - Math.exp(-dt * 3));
+    const lift = this.cameraLift;
+    const distance = CAM_BACK + lift;
+    this.camera.position.x = this.cameraFocus.x + Math.sin(orbit)*distance;
+    this.camera.position.y += (CAM_HEIGHT+lift-(reduced ? 0 : this.zoomPunch*1.5)-this.camera.position.y)*focusRate;
+    this.camera.position.z = this.cameraFocus.z + Math.cos(orbit)*distance;
     /* trauma shake — smooth layered sines read as a cinematic rumble;
     per-frame white noise read as a rattle and caused motion sickness. */
-    if (this.opts.settings.screenShake && this.trauma > 0) {
+    if (!reduced && this.opts.settings.screenShake && this.trauma > 0) {
       const t2 = this.trauma * this.trauma;
       const t = this.shakeClock * 5.5;
       const sx = Math.sin(t * 6.9) * 0.6 + Math.sin(t * 4.3 + 1.7) * 0.4;
@@ -2939,11 +2864,11 @@ export class RiftEngine {
       this.camera.position.y += sy * t2 * SHAKE_AMP * 0.7;
       this.camera.position.z += sz * t2 * SHAKE_AMP;
     }
-    this.camera.lookAt(targetX, 0.6, targetZ);
+    this.camera.lookAt(this.cameraFocus.x,.75,this.cameraFocus.z);
     /* FOV setting (10-a): 45..80°, default 62 — a larger view than the old
     hardcoded 55; zoom-punch still widens on big hits. Live from settings. */
     const baseFov = THREE.MathUtils.clamp(this.opts.settings.fov ?? 62, 45, 80);
-    const wantFov = baseFov + this.zoomPunch * 3.5;
+    const wantFov = baseFov + (reduced ? 0 : this.zoomPunch * 2.5);
     if (Math.abs(wantFov - this._appliedFov) > 1e-4) {
       this.camera.fov = wantFov;
       this._appliedFov = wantFov;

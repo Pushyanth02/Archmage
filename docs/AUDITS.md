@@ -1,6 +1,6 @@
 # ARCHMAGE: RIFTBOUND — Audits & Licensing
 
-Five audit waves (V1 design fidelity, V2 baseline + remediation, V3 repository, V4 scope conformance, V5 performance / cross-device / UX / copy) led to v2.2.0. This file replaces the seven per-wave reports; `worklog.md` holds the session evidence.
+Five audit waves (V1 design fidelity, V2 baseline + remediation, V3 repository, V4 scope conformance, V5 performance / cross-device / UX / copy) led to v2.2.0. This file replaces the seven per-wave reports. The table below records the historical findings.
 
 ## Verified state at v2.2.0
 
@@ -28,12 +28,11 @@ Five audit waves (V1 design fidelity, V2 baseline + remediation, V3 repository, 
 
 ## Asset licensing
 
-`scripts/validate-assets.ts` checks every manifest row against disk (byte size, license fields) and cross-checks packs against assets[]: **128/128 assets valid, 5/5 packs valid** as of v3.2.1 (the manifest is reconciled with the shipped v3.1 library).
+The v3.3.0 inventory is the Moonlit Grove pack. Its manifest records the original AI-assisted illustration credit and MIT terms for each shipped texture. The playable mage, stonework, spell geometry and synthesis are authored in TypeScript. Run the asset validator to compare recorded byte sizes and pack membership with the checkout.
 
-The permission-pending Augusto Faria rows are gone: the GLTF bestiary (KayKit, Quaternius, Augusto Faria packs) and the shared clip bank were retired from the deploy in v3.0, so no permission-pending rows ship at all. CI still runs the validator with `continue-on-error: true` as a tripwire for NEW regressions while provenance review of the v3.1 library continues in the source archive (`v31_assets/`).
+The browser encounter in the README stages a boss and nearby targets using the game spawners. Rendering uses the production WebGL path. It demonstrates effects and camera movement. Device-specific performance needs a separate measurement with device, resolution and quality recorded.
 
-Cleared packs still shipping: Kenney Graveyard Kit (CC0 dressing), Kronbits particle pack (CC0; 11 sprites curated from 1028), Kenney particle pack (CC0). The dunpixel skill icons retired in v3.2 — the shipped v3.1 element icons are project-made. Procedural fallbacks exist for every asset class, so the game stays playable with zero binary assets. Per-pack provenance (author, source URL, license, used files) lives in `public/assets/manifests/assets.json` and renders in the Codex credits.
-
+[Asset manifest](../public/assets/manifests/assets.json) · [Release checks](OPERATIONS.md)
 
 ---
 

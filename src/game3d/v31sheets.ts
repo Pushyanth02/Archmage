@@ -205,7 +205,6 @@ export const V31_BOSS_BY_BRAIN: Record<string, string> = {
 
 /** Every sheet the combat bestiary can ask for, for preloading. */
 export const V31_COMBAT_SHEETS: string[] = [
-  ...Object.values(MAGE_BY_ELEMENT),
   ...new Set([
     ...Object.values(V31_ENEMY_BY_BODY).filter((v): v is string => !!v),
     ...Object.values(V31_ENEMY_BY_TYPE).filter((v): v is string => !!v),

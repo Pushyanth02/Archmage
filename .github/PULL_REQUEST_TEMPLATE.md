@@ -24,3 +24,7 @@ paste command output here
 ## Screenshots / clips
 
 <!-- For anything visual (HUD, overlays, glyphs, branding). -->
+
+## Player-facing presentation
+
+For spell or camera changes, attach a short capture and identify the seed, controls, browser and motion setting. For version changes, include patch notes and the base path tested.

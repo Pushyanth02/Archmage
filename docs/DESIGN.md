@@ -2,6 +2,20 @@
 
 Distilled from the shipped component code (`src/components/game3d/*`, `src/app/globals.css`). Every metric below exists in the tree; this file replaces the 1,419-line wireframes document.
 
+## Combat presentation in v3.3.0
+
+The rendered mage turns toward the aim point while the legs cycle with movement. The staff arm thrusts for Ice, Light, Lightning and Blood, lifts for Earth, Sonic, Time and Void, and sweeps for other casts. The class color changes with the dominant equipped element.
+
+| Spell | Visible behavior |
+| --- | --- |
+| Fire, Ice, Blood | A burning orb bursts on impact or at range. An ice spread and blood javelin keep their direction through pierced targets. |
+| Lightning, Light | Branches resolve between enemies in the chain. The lance draws a straight beam and lights the enemies it strikes. |
+| Earth, Shadow | The ward stands ahead of the caster. Shadow marks the departure and arrival of the step. |
+| Nature, Arcane, Wind | A pod climbs and falls into its cloud. Seekers bend toward targets. Three crescent blades open across a lane. |
+| Time, Void, Sonic | A slowing field marks the aim point, a gravity well draws fragments inward, and the sound front expands from the mage. |
+
+Keep the floor readable under the effects. Foreground stonework and trees establish scale against distant ruins. Camera look-ahead is bounded so a distant aim point cannot drag the player off screen. Reduced motion suppresses aim orbit, boss pullback and impact zoom.
+
 ## Screen inventory
 
 | Screen | Guard | What is on it |

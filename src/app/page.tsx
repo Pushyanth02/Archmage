@@ -53,8 +53,8 @@ export default function Page() {
       <div className="sr-only" aria-label="About this page">
         <h1>ARCHMAGE: RIFTBOUND — dark-fantasy pixel-art action roguelite</h1>
         <p>
-          A top-down 3/4 perspective 2D pixel-art action roguelite rendered in one
-          moonlit grove art direction. An illustrated courtyard backs the Title
+          Guide a staff-wielding apprentice through a moonlit 3D arena filled with
+          illustrated creatures, rising ruins and elemental magic. An illustrated grove backs the Title
           &amp; Loadout Hub: enter Play to dive into a run, or open Vault, Runes,
           Codex and Settings — every screen shares the same panels, palette and
           pixel icons.

@@ -72,15 +72,11 @@ print("== combatant previews (idle/down frame 0, 2x) ==")
 enemies = ["skeleton_warrior", "cultist_acolyte", "shieldbone_knight", "necromancer",
            "wraith", "bone_archer", "plaguebearer", "flesh_construct"]
 bosses = ["bone_regent", "rift_leviathan", "blight_colossus"]
-mages = ["stormcaller", "pyromancer", "cryomancer", "voidweaver", "aethermancer", "chronomancer"]
 for e in enemies:
     if crop_idle(f"enemy_{e}", SPRITES, f"enemy_{e}"):
         made += 1
 for b in bosses:
     if crop_idle(f"boss_{b}", SPRITES, f"boss_{b}", scale=2):
-        made += 1
-for mg in mages:
-    if crop_idle(f"mage_{mg}", SPRITES, f"mage_{mg}"):
         made += 1
 print("== biome tiles ==")
 for fam in ["cursed_grove", "undead_crypt", "blighted_marsh"]:

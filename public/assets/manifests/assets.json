@@ -450,7 +450,7 @@
       "uri": "v31/icons/blink.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9800,
+      "byteSize": 28847,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -545,7 +545,7 @@
       "uri": "v31/icons/element-arcane.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9991,
+      "byteSize": 29171,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -564,7 +564,7 @@
       "uri": "v31/icons/element-blood.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9954,
+      "byteSize": 18553,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -583,7 +583,7 @@
       "uri": "v31/icons/element-earth.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11099,
+      "byteSize": 28692,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -602,7 +602,7 @@
       "uri": "v31/icons/element-ember.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9888,
+      "byteSize": 24644,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -621,7 +621,7 @@
       "uri": "v31/icons/element-frost.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11305,
+      "byteSize": 25026,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -640,7 +640,7 @@
       "uri": "v31/icons/element-light.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9759,
+      "byteSize": 15728,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -659,7 +659,7 @@
       "uri": "v31/icons/element-shadow.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9228,
+      "byteSize": 18496,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -678,7 +678,7 @@
       "uri": "v31/icons/element-sonic.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 10802,
+      "byteSize": 32162,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -697,7 +697,7 @@
       "uri": "v31/icons/element-time.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9438,
+      "byteSize": 28451,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -716,7 +716,7 @@
       "uri": "v31/icons/element-vitality.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11713,
+      "byteSize": 28977,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -735,7 +735,7 @@
       "uri": "v31/icons/element-void.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11260,
+      "byteSize": 33198,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -754,7 +754,7 @@
       "uri": "v31/icons/element-volt.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 9750,
+      "byteSize": 23594,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -792,7 +792,7 @@
       "uri": "v31/icons/element-wind.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 12696,
+      "byteSize": 29210,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1058,7 +1058,7 @@
       "uri": "v31/icons/school_vortex.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11260,
+      "byteSize": 33198,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1077,7 +1077,7 @@
       "uri": "v31/icons/surge.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 11389,
+      "byteSize": 29157,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1096,7 +1096,7 @@
       "uri": "v31/menu-backdrop-clean.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 229614,
+      "byteSize": 255732,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1115,7 +1115,7 @@
       "uri": "v31/menu-backdrop.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 229614,
+      "byteSize": 255732,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1134,7 +1134,7 @@
       "uri": "v31/portraits/aethermancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 28500,
+      "byteSize": 38525,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1191,7 +1191,7 @@
       "uri": "v31/portraits/chronomancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 29152,
+      "byteSize": 38468,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1210,7 +1210,7 @@
       "uri": "v31/portraits/cryomancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 28093,
+      "byteSize": 38553,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1248,7 +1248,7 @@
       "uri": "v31/portraits/pyromancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 26515,
+      "byteSize": 38472,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1286,7 +1286,7 @@
       "uri": "v31/portraits/stormcaller.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 26501,
+      "byteSize": 38250,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -1343,7 +1343,7 @@
       "uri": "v31/portraits/voidweaver.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 28460,
+      "byteSize": 38245,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2103,7 +2103,7 @@
       "uri": "v31/preview/mage_aethermancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 44412,
+      "byteSize": 32908,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2122,7 +2122,7 @@
       "uri": "v31/preview/mage_chronomancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 43053,
+      "byteSize": 33001,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2141,7 +2141,7 @@
       "uri": "v31/preview/mage_cryomancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 44486,
+      "byteSize": 33151,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2160,7 +2160,7 @@
       "uri": "v31/preview/mage_pyromancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 40723,
+      "byteSize": 33117,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2179,7 +2179,7 @@
       "uri": "v31/preview/mage_stormcaller.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 38017,
+      "byteSize": 32868,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",
@@ -2198,7 +2198,7 @@
       "uri": "v31/preview/mage_voidweaver.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 41900,
+      "byteSize": 32701,
       "license": {
         "author": "Archmage contributors",
         "sourceUrl": "https://github.com/Pushyanth02/Archmage",

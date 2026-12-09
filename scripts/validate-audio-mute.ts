@@ -37,7 +37,7 @@ if (typeof (globalThis as { window?: unknown }).window === "undefined") {
 class FakeParam {
   value = 0;
   targets: number[] = [];
-  setValueAtTime(_v: number, _t: number): void {}
+  setValueAtTime(value: number, _t: number): void { this.value = value; }
   linearRampToValueAtTime(_v: number, _t: number): void {}
   exponentialRampToValueAtTime(_v: number, _t: number): void {}
   setTargetAtTime(v: number, _t: number, _c: number): void {
@@ -278,6 +278,34 @@ async function main() {
   for (const id of [...stats.liveTimers]) {
     realClearInterval(id);
   }
+
+  // Each score must actually start its oscillators and noise burst in the
+  // audio graph. Separate instances keep one cast's voice cap out of the next.
+  const { SPELLS } = await import("../src/game3d/content");
+  const signatures = new Set<string>();
+  for (const element of Object.keys(SPELLS)) {
+    const player = new Sfx();
+    player.resume();
+    const pitches: number[][] = [];
+    for (const cue of ["spell", "impact"]) {
+      const first = stats.sources.length;
+      player.play(cue + "." + element);
+      const voices = stats.sources.slice(first).filter(source => source.started);
+      const notes = voices.flatMap(source =>
+        "frequency" in source && source.frequency instanceof FakeParam ? [source.frequency.value] : []
+      );
+      push(element + " " + cue + " schedules tones and noise", notes.length >= 2 && voices.length === notes.length + 1);
+      pitches.push(notes);
+    }
+    signatures.add(pitches[0].join(","));
+    push(element + " impact has its own pitch envelope", pitches[1][0] < pitches[0][0]);
+    player.setMuted(true);
+    const before = stats.nodes;
+    player.play("spell." + element);
+    player.play("impact." + element);
+    push(element + " remains silent when muted", before === stats.nodes);
+  }
+  push("each element has a distinct cast score", signatures.size === Object.keys(SPELLS).length);
 
   /* report */
   let fail = 0;

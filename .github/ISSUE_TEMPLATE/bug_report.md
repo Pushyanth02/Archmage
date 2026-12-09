@@ -32,3 +32,7 @@ paste errors here
 ```
 
 **Screenshots** (especially for visual issues — glyphs, cooldown text, overlays):
+
+**Combat or camera issue**
+
+Record the release, rift seed, wave, spell and target. For camera movement, include the input device, FOV, reduced-motion setting and whether a tyrant was present. A short capture helps reproduce timing.

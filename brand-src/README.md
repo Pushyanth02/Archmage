@@ -1,17 +1,12 @@
-# Brand source art
+# Brand and character art
 
-Masters for every shipped icon and image. Not part of the deploy (kept out of
-`public/` so visitors never download them).
+The cover master shows the apprentice on a broken causeway above the Moonlit Grove. The menu uses a widescreen WebP export. The share card uses a 1200 × 630 crop with the mage and the rift both in frame.
 
-- `src/keyart.png` — the key art master. Retired from shipping in v3.2: the
-  in-engine pixel arena owns every backdrop now, so no `public/art/keyart.jpg`
-  is produced; kept here for possible future marketing art.
-- `src/cover.png` — 1600×900 menu cover master (shipped as `public/art/cover.png`).
-- `src/logo.png`, `src/poster.jpg` — the sigil raster and poster master.
-- `public/art/og-image.jpg` — the live Open Graph share image (mastered
-  separately; see git history for its origin).
+- [Current illustration master](src/cover.png)
+- [Menu backdrop](../public/assets/v31/menu-backdrop-clean.webp)
+- [Share image](../public/art/og-image.jpg)
+- [Playable model](../src/game3d/apprentice.ts)
 
-Regenerating shipped assets: resize/compress from these masters (the shipped
-JPEGs target < 300 KB each). Icons (`public/favicon-*.png`, `icon-192/512`,
-`maskable-icon.png`, `apple-touch-icon.png`) are resized from `src/logo.png`.
-`public/favicon.svg` and `public/logo.svg` are hand-authored vectors.
+Class portraits and full-body previews are renders of the playable model in each coat color. The launcher icons reuse the stormcaller portrait on a dark background. The SVG favicon uses a simplified hat silhouette at small sizes. The older key art, logo and poster remain in this directory as source history.
+
+The README encounter is captured from gameplay. [Animation](../docs/media/battlefield.gif)

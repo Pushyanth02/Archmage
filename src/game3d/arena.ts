@@ -362,7 +362,7 @@ function luminance(c: THREE.Color): number {
    in every act — hue is preserved, only intensity compensates. */
 const HEMI_SKY_LUM = 0.22; // v3.0: raised — the concept's plaza reads under dusk light
 const HEMI_GND_LUM = 0.05; // bounce ambient on down-facing surfaces
-const KEY_INTENSITY = 0.62; // directional key — identical in every act
+const KEY_INTENSITY = 1.28; // directional key — identical in every act
 const KEY_TINT = 0.25; // how far the key drifts toward the biome rune hue
 const RUNE_LUM = 0.3; // center rune light effective luminance @ 10u
 const GROUND_LUM = 0.115; // v3.0: raised — the concept's cobblestone plaza reads clearly
@@ -624,13 +624,9 @@ function buildGround(c: ArenaCtx): THREE.Mesh {
     col[i * 3 + 2] = v;
   }
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.MeshBasicMaterial({
-    color: 0xe4dbea,
-    toneMapped: false,
-    map: texture,
-    vertexColors: true
-  });
+  const mat = new THREE.MeshStandardMaterial({ color: 0xfff5ff, map: texture, vertexColors: true, roughness: .95 });
   const mesh = new THREE.Mesh(geo, mat);
+  mesh.receiveShadow = true;
   mesh.matrixAutoUpdate = false;
   mesh.updateMatrix();
   return mesh;
@@ -1394,8 +1390,11 @@ export function buildArena(
   group.add(ground);
   const rock = newBucket();
   const caps = newBucket();
+  let flameClock: {value:number} | undefined;
   if (typeof document !== "undefined") {
-    group.add(groveScenery(terrain, cosmetic, obstacles, quality));
+    const scenery = groveScenery(terrain, cosmetic, obstacles, quality);
+    group.add(scenery.group);
+    flameClock = scenery.clock;
   } else {
     scatterPatches(c, rock, kit.ground);
     buildStuds(c, rock, caps);
@@ -1557,8 +1556,13 @@ export function buildArena(
   hemiGround.multiplyScalar(THREE.MathUtils.clamp(HEMI_GND_LUM / Math.max(luminance(hemiGround) * hemiIntensity, 1e-4), 0.2, 4));
   const hemi = new THREE.HemisphereLight(colors.sky, hemiGround, hemiIntensity);
   const dir = new THREE.DirectionalLight(WHITE.clone().lerp(colors.rune, KEY_TINT), KEY_INTENSITY); // biome-tinted key
-  dir.position.set(20, 40, 10);
-  dir.castShadow = false; // engine may add its own shadow light
+  dir.position.set(-28, 45, 20);
+  dir.castShadow = quality >= .7;
+  const extent = ARENA_RADIUS + 7;
+  Object.assign(dir.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 145 });
+  dir.shadow.mapSize.set(1024,1024);
+  dir.shadow.normalBias = .055;
+  dir.shadow.bias = -.0005;
   const runeIntensity = THREE.MathUtils.clamp(RUNE_LUM * 100 / Math.max(luminance(colors.rune), 1e-3), 24, 95);
   const runeLight = new THREE.PointLight(colors.rune, runeIntensity, 90, 2);
   runeLight.position.set(0, 7, 0);
@@ -1577,6 +1581,7 @@ export function buildArena(
   let disposed = false;
   const update = (dt: number, t: number): void => {
     if (disposed) return;
+    if (flameClock) flameClock.value = t;
     // fence breathes
     const pulse = 0.5 + 0.5 * Math.sin(t * 1.35);
     fenceMat.opacity = 0.1 + 0.05 * pulse;
@@ -1604,12 +1609,14 @@ export function buildArena(
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;
+    dir.shadow.dispose();
     /* 10-e: detach shared decor clones FIRST — their geometry/textures belong
     to the AssetSystem templates and must survive this arena's teardown. */
     for (const g of decorClones) g.removeFromParent();
     decorClones.length = 0;
     group.traverse(obj => {
       const geom = (obj as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+      if (obj instanceof THREE.InstancedMesh) obj.dispose();
       if (geom) geom.dispose();
       const mat = (obj as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
       if (mat) {

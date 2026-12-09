@@ -2,6 +2,15 @@
 
 Source of truth: the `CHANGELOG` array in `src/game3d/content.ts`; this file mirrors it, and the in-game Codex renders the same notes.
 
+## Version 3.3.0 — The Living Battlefield (2026-12-09)
+
+- All thirteen elements have illustrated loadout icons and synthesized cast voices. Piercing shards, arcing pods, homing fans and expanding fronts follow their simulation paths. Shattering, scattering and inward-pulling fragments mark actual spell events.
+- The apprentice turns toward his aim, walks in boots and casts with an articulated crystal staff. Six class variants carry through to the HUD and class previews.
+- Stone gateways, braziers and crystals rise above the painted arenas. Movement and aim ease the follow camera ahead of the player. A tyrant encounter pulls the camera back. Reduced motion disables the orbit and impact zoom.
+- The README includes a captured encounter and a still.
+
+[Gameplay capture](docs/media/battlefield.gif)
+
 ## Version 3.2.0 — Rift Night (2026-11-21)
 
 - One art direction, everywhere: the master Rift Night palette (void `#171321`, ink `#140E1D`, gold `#D9BA72`, violet `#A991F7`, teal `#58D6C2`, crimson `#E96578`) governs the arena, the HUD and every menu; panels flattened to a single elevation with crisp 1px gold and violet borders.

@@ -14,7 +14,7 @@ The modes never contaminate each other; Pages is selected purely through environ
 ## CI gates (`.github/workflows/ci.yml`, every push and PR)
 
 1. `bun run lint`, then `bunx tsc --noEmit`.
-2. The 11 validators: saves, terrain, runcommit, enemy-motion, audio-mute, blink, spell-offer, mercy, evolutions, web, assets. Assets runs `continue-on-error: true` for the 3 permission-pending license rows only (see `docs/AUDITS.md`).
+2. The 11 validators: saves, terrain, runcommit, enemy-motion, audio-mute, blink, spell-offer, mercy, evolutions, web, assets. Release builds require the asset validator to pass.
 3. Both production builds: the standalone build and the Pages export under `/Archmage`.
 4. Export smoke gate: `out/index.html`, `out/.nojekyll`, `out/_next`, `out/assets/manifests/assets.json`, and chunk URLs carrying the base path.
 
@@ -38,9 +38,11 @@ bun scripts/validate-spell-offer.ts
 bun scripts/validate-mercy.ts
 bun scripts/validate-evolutions.ts
 bun scripts/validate-web.ts      # version/SEO/llms/robots pinning
-bun scripts/validate-assets.ts   # license gate (3 known pending rows)
+bun scripts/validate-assets.ts   # disk and license inventory
 BUILD_MODE=pages BASE_PATH=/Archmage NEXT_PUBLIC_BASE_PATH=/Archmage bun run build:pages
-bunx serve out -l 4173           # http://localhost:4173/Archmage/
+mkdir -p /tmp/rift-preview
+ln -sfn "$PWD/out" /tmp/rift-preview/Archmage
+python3 -m http.server 4173 --directory /tmp/rift-preview
 ```
 
 `validate-web.ts` is the maintenance contract: it pins version equality across `GAME_VERSION` / `SITE_VERSION` / `CHANGELOG[0].version`, update-name equality, llms.txt version/URLs/stance, the static sitemap, canonical + JSON-LD in the layout, the single prerendered `<h1>`, and changelog-derived labels. Any drift fails CI before it can ship.
@@ -49,11 +51,13 @@ bunx serve out -l 4173           # http://localhost:4173/Archmage/
 
 The default build is Vercel-ready as-is. Do not set `BUILD_MODE` or `BASE_PATH` there (that would force the static export). No environment variables are required; `NEXT_PUBLIC_SITE_URL` is optional for canonical/OG metadata.
 
-## brand-src/ — icon and image masters
+## Version updates
 
-Masters for every shipped icon and image, kept out of `public/` so visitors never download them: `src/keyart.png` (the retired menu-backdrop master; v3.2 no longer ships a keyart JPEG — the pixel arena owns every backdrop), `src/cover.png` (ships as `public/art/cover.png`), `src/logo.png`, `src/poster.jpg`. The live share image is `public/art/og-image.jpg`.
+Build both modes sequentially because Next writes intermediate files under `.next/`. The Pages workflow deploys changes from `main`.
 
-Regenerate shipped assets by resizing and compressing from these masters; shipped JPEGs target < 300 KB each. The icon ladder (`favicon-16/32.png`, `icon-192.png`, `icon-512.png`, `maskable-icon.png`, `apple-touch-icon.png`) resizes from `src/logo.png`; `favicon.svg` and `logo.svg` are hand-authored vectors.
+Update the package version, site identity, game changelog and `public/llms.txt` together. Capture README media from the built game. The still serves readers who prefer reduced motion.
+
+[Art sources](../brand-src/README.md) · [Release notes](../CHANGELOG.md)
 
 ## Debugging
 

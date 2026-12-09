@@ -21,3 +21,7 @@ assignees: ""
 **Accessibility / reduced-motion considerations:**
 
 **Rough scope** (touch on save migration, balance knobs, test matrix if relevant):
+
+**How would a player recognize the ability?**
+
+For a combat idea, describe what happens at cast, in flight and at impact. Include a cue that remains readable with reduced motion or muted audio.

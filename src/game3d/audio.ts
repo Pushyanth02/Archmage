@@ -137,6 +137,32 @@ interface NoiseSpec {
   loop?: boolean; // force loop (auto-loops long voices anyway)
 }
 
+/** Each score uses a pitch gesture, an envelope and a timed noise transient.
+ * Percussive attacks have a short bright front. Fields sustain a quieter tail. */
+interface SpellVoice {
+  wave: OscillatorType;
+  notes: readonly number[];
+  end: number;
+  spacing: number;
+  decay: number;
+  noise: [number, number, number];
+}
+const SPELL_VOICES: Record<string, SpellVoice> = {
+  fire: {wave:"triangle",notes:[175,94],end:.4,spacing:.05,decay:.21,noise:[2400,180,.28]},
+  ice: {wave:"sine",notes:[1740,2280,2860],end:.92,spacing:.025,decay:.13,noise:[6400,2900,.045]},
+  lightning: {wave:"sawtooth",notes:[490,1060,245],end:.16,spacing:.034,decay:.062,noise:[6800,880,.11]},
+  earth: {wave:"triangle",notes:[95,67,48],end:.56,spacing:.09,decay:.18,noise:[990,100,.22]},
+  shadow: {wave:"sine",notes:[410,92,620],end:.43,spacing:.072,decay:.12,noise:[480,3100,.16]},
+  light: {wave:"sine",notes:[680,1360,2040],end:1.34,spacing:.016,decay:.29,noise:[2700,5200,.06]},
+  time: {wave:"square",notes:[580,290,145],end:1,spacing:.115,decay:.041,noise:[3400,1800,.03]},
+  void: {wave:"sine",notes:[138,92,61],end:.31,spacing:.045,decay:.49,noise:[1300,140,.38]},
+  arcane: {wave:"triangle",notes:[540,720,960,1280],end:1.22,spacing:.026,decay:.11,noise:[700,1700,.09]},
+  blood: {wave:"sawtooth",notes:[250,110],end:.34,spacing:.014,decay:.12,noise:[2500,320,.08]},
+  nature: {wave:"sine",notes:[230,355,178],end:1.29,spacing:.063,decay:.095,noise:[840,490,.20]},
+  wind: {wave:"sine",notes:[640,830,1050],end:.55,spacing:.044,decay:.09,noise:[500,3700,.22]},
+  sonic: {wave:"triangle",notes:[310,155,78],end:.77,spacing:.09,decay:.19,noise:[1600,230,.15]},
+};
+
 /* ------------------------------ music types ----------------------------- */
 
 type MusicMood = "menu" | "combat" | "boss";
@@ -550,6 +576,22 @@ export class Sfx {
     const i = clamp01(opts && opts.intensity !== undefined ? opts.intensity : 0.65);
     const t = ctx.currentTime;
     const k = 0.55 + 0.6 * i; // intensity → gain/brightness scalar
+    if (name.startsWith("spell.") || name.startsWith("impact.")) {
+      const hit = name.startsWith("impact.");
+      const voice = SPELL_VOICES[name.slice(name.indexOf(".")+1)];
+      if (!voice) return;
+      const length = hit ? .58 : 1;
+      const gain = hit ? .065 : .105;
+      voice.notes.forEach((pitch,index) => {
+        const start = pitch*(hit ? .64 : 1);
+        this.tone({at:t+index*voice.spacing*length, type:voice.wave, f0:start, f1:start*voice.end,
+          dur:voice.decay*length, a:.004, g:gain*k/(1+index*.4),
+          filter:{type:"lowpass",f0:Math.max(400,start*5),f1:Math.max(250,start*3)}});
+      });
+      this.noise({at:t, dur:voice.noise[2]*length, a:hit?.001:.009, g:(hit?.13:.085)*k,
+        filter:{type:"bandpass", f0:voice.noise[0], f1:voice.noise[1], q:1.1}});
+      return;
+    }
     switch (name) {
       case "cast":
         {

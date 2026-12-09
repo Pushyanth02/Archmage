@@ -82,8 +82,7 @@ export function elementIcon(el: string): string {
   if (V31_ONE_TO_ONE.has(el)) return assetPath(`/assets/v31/icons/element-${el}.png`);
   const renamed = V31_ELEMENT[el];
   if (renamed) return assetPath(`/assets/v31/icons/element-${renamed}.png`);
-  /* blood & sonic have no v3.1 crest — the arcane rune stands in (still
-     pixel art, still the palette; no legacy 64px set is shipped anymore) */
+  /* Unknown element ids use the arcane crest. */
   return assetPath("/assets/v31/icons/element-arcane.png");
 }
 

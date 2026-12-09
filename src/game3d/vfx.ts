@@ -1137,7 +1137,7 @@ export class VfxSystem {
     this.refreshScale();
     const d = Math.min(Math.max(dt, 0), 0.05); // suspend/latency spike guard
     if (d <= 0) return;
-    this.spellArt.update(d, this.camera, this.reducedMotion);
+    this.spellArt.update(d, this.reducedMotion);
     this.updateParticles(d);
     this.updateRings(d);
     this.updateDecals(d);

@@ -2148,8 +2148,17 @@ export function hexNum(css) {
 /** Canonical game version (crash snapshots, save diagnostics, README sync).
     Keep in lockstep with src/lib/site.ts SITE_VERSION and the llms.txt
     copy — machine-checked on every CI run by scripts/validate-web.ts. */
-export const GAME_VERSION = "3.2.0";
+export const GAME_VERSION = "3.3.0";
 export const CHANGELOG = [{
+  version: "3.3.0",
+  name: "The Living Battlefield",
+  date: "2026-12-09",
+  notes: [
+  "Thirteen illustrated spell icons identify the loadout. Casts use elemental sound, staff gestures and world-space effects drawn along the actual spell path.",
+  "The boy apprentice has six class colors, an articulated staff arm, a walking gait and matching portraits in the HUD and Codex.",
+  "Stepped ruins, torch bowls and crystals give the arena height. The follow camera eases toward movement and aim, then pulls back for a tyrant. Reduced motion keeps a steady view."
+]
+}, {
   version: "3.2.0",
   name: "Rift Night",
   date: "2026-11-21",
