@@ -992,18 +992,20 @@ export class EnemySystem {
       stall bookkeeping) */
       const preX = e.x,
         preZ = e.z;
-      if (e.boss) this.updateBoss(e, dt, ctx);else this.updateFoe(e, dt, ctx);
+      const target = ctx.nearestParty?.(e.x,e.z) ?? ctx;
+      if (e.boss) this.updateBoss(e, dt, target);else this.updateFoe(e, dt, target);
       if (e.dead) continue;
       /* F-02 stall recovery: while recovering, bend the brain's intended
       displacement ±90° around the sticky side preference so a blocked
       ground foe routes AROUND rubble instead of grinding into it */
       if (e.recoverT > 0 && !e.flying && !e.boss) this.applyRecoverySteering(e, preX, preZ, dt);
-      this.trackStall(e, preX, preZ, dt, ctx);
+      this.trackStall(e, preX, preZ, dt, target);
     }
     /* ---- Stage B: foe↔foe separation (bosses plow through) ---- */
     this.separateFoes();
     /* ---- Stage C: contact-damage EVENT + foe↔player separation ---- */
     this.resolvePlayerContacts(ctx);
+    if(ctx.allies) for(const ally of ctx.allies)this.resolvePlayerContacts(ally);
     /* ---- Stage D: ward walls push ground foes ---- */
     for (const e of this.enemies) {
       if (!e.dead && !e.flying && !e.boss) this.applyWards(e, ctx.hazards);

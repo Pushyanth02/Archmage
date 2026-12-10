@@ -4,6 +4,8 @@ import { EnemySystem } from "./entities";
 import { AssetSystem } from "./assets";
 import type { SpriteState } from "./pixelsprites";
 import { preloadV31, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS } from "./v31sheets";
+import type { PartyCombat } from "./party-combat";
+import type { PlayerState, SimContext } from "./sim";
 import { Apprentice } from "./apprentice";
 import { SpellSystem } from "./spells";
 
@@ -484,6 +486,8 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
   };
 }
 export class RiftEngine {
+  party?: PartyCombat;
+  partyBlink(p:PlayerState,x:number,z:number){return planBlinkLanding(p.x,p.z,p.aimX,p.aimZ,x,z,this.obstacles,ARENA_RADIUS);}
   canvas;
   opts;
   input;
@@ -903,6 +907,7 @@ export class RiftEngine {
   }
   /* ------------------------------ lifecycle ------------------------------ */
   dispose() {
+    this.party?.clear(); this.party=undefined;
     if (this.disposed) return;
     this.disposed = true;
     this.clearDeathTimer(); // never emit a phase callback from a dead engine (P2-1)
@@ -1138,6 +1143,7 @@ export class RiftEngine {
     this.nextSpellWave = this.rng.int(SPELL_DROP_WAVE_MIN, SPELL_DROP_WAVE_MAX);
     /* re-bind ctx to the fresh player & rng */
     this.ctx.player = this.player;
+    this.party?.reset();
     this.ctx.rng = this.rng;
     this.ctx.time = 0;
     this.time = 0;
@@ -1615,6 +1621,7 @@ export class RiftEngine {
     this.ctx.mercyF = this.mercyF;
     this.processInput(dt);
     this.updatePlayer(dt);
+    this.party?.step(dt);
     this.updateWaveDirector(dt);
     this.enemies.update(dt, this.ctx);
     this.enemies.flushSpawns(this.wave, this.ctx);
@@ -1993,7 +2000,7 @@ export class RiftEngine {
       if (this.enemies.boss === null) this.opts.sfx.musicCombat();
     }
     /* budget & composition */
-    const budget = waveBudget(n) * (isBoss ? 0.4 : 1) * (1 - this.mercyF * MERCY_SPAWNS);
+    const budget = waveBudget(n) * (1 + .55 * (this.party?.allies.size ?? 0)) * (isBoss ? 0.4 : 1) * (1 - this.mercyF * MERCY_SPAWNS);
     this.waveQueue = [];
     const types = availableTypes(n);
     if (types.length > 0) {
@@ -2254,7 +2261,7 @@ export class RiftEngine {
     }
   }
   /* ------------------------------- combat -------------------------------- */
-  makeContext() {
+  makeContext(): SimContext {
     return {
       scene: this.scene,
       arenaRadius: ARENA_RADIUS,

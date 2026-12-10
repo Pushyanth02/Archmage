@@ -334,6 +334,12 @@ export class Sfx {
   /* -- audio graph (created lazily on first resume()) -- */
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  partyAudio(){
+    if(!this.ctx||!this.comp)return;
+    const output=this.ctx.createMediaStreamDestination();
+    const comp=this.comp;comp.connect(output);
+    return {track:output.stream.getAudioTracks()[0],close:()=>comp.disconnect(output)};
+  }
   private comp: DynamicsCompressorNode | null = null;
   private musicBus: GainNode | null = null;
   private sfxBus: GainNode | null = null;

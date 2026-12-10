@@ -1275,3 +1275,5 @@ canvas[data-pixel-canvas],
     transition: none !important;
   }
 }
+
+[data-archmage-game-root]:has([data-party-host]) [data-solo-plate] { display: none; }

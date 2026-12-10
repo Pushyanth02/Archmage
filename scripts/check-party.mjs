@@ -1,0 +1,117 @@
+// Runs against a served build. Each mage gets a separate browser storage context.
+import assert from "node:assert/strict";
+import { chromium, firefox } from "playwright";
+
+const url = process.env.PARTY_TEST_URL ?? "http://localhost:3000/";
+const useFirefox = process.env.PARTY_BROWSER === "firefox";
+const browser = await (useFirefox ? firefox : chromium).launch({
+  headless: process.env.PARTY_HEADED !== "1",
+  executablePath: process.env.PARTY_BROWSER_PATH,
+  ...(useFirefox
+    ? { firefoxUserPrefs: { "webgl.force-enabled": true } }
+    : {
+        args: [
+          "--use-angle=swiftshader",
+          "--enable-unsafe-swiftshader",
+          "--autoplay-policy=no-user-gesture-required",
+        ],
+      }),
+});
+
+async function exercise(capacity) {
+  const contexts = [];
+  const errors = [];
+  async function open(code) {
+    const context = await browser.newContext({
+      viewport: { width: 920, height: 570 },
+    });
+    contexts.push(context);
+    const page = await context.newPage();
+    page.setDefaultTimeout(45000);
+    page.on("pageerror", (error) => errors.push(error.message));
+    const invite = new URL(url);
+    if (code) invite.searchParams.set("room", code);
+    await page.goto(invite.href);
+    await page
+      .locator('[aria-label^="Opening the rift"]')
+      .waitFor({ state: "hidden" });
+    if (!code)
+      await page
+        .getByRole("button", { name: "Online Party", exact: true })
+        .click();
+    await page.getByRole("dialog", { name: "Online party" }).waitFor();
+    return page;
+  }
+  try {
+    const host = await open();
+    await host.getByLabel("Room size").selectOption(String(capacity));
+    await host.getByRole("button", { name: "Host room" }).click();
+    const code = await host.locator("[data-party-code]").innerText();
+    const start = host.getByRole("button", { name: "Start party run" });
+    assert.equal(await start.isDisabled(), true);
+    const guests = [];
+    for (let seat = 2; seat <= capacity; seat++) {
+      const guest = await open(code);
+      await guest.getByLabel("Mage name").fill("Mage " + seat);
+      await guest.getByRole("button", { name: "Join room" }).click();
+      await guest.getByRole("button", { name: "Ready up" }).click();
+      guests.push(guest);
+    }
+    let visitor;
+    if (capacity === 2) {
+      visitor = await open(code);
+      await visitor.getByRole("button", { name: "Join room" }).click();
+      await visitor.getByText("This room is full.", { exact: true }).waitFor();
+    }
+    await start.click();
+    await host.locator("[data-party-host]").waitFor();
+    if (visitor) {
+      await visitor.getByRole("button", { name: "Join room" }).click();
+      await visitor
+        .getByText("The run has already started.", { exact: true })
+        .waitFor();
+    }
+    for (const guest of guests) {
+      await guest.waitForFunction(() => {
+        const video = document.querySelector("video");
+        return video?.videoWidth > 0 && video.readyState >= 2;
+      });
+      await guest.keyboard.down("f");
+      try {
+        await guest.waitForFunction(() => {
+          const text =
+            document.querySelector('[aria-label="Party battlefield"]')
+              ?.textContent ?? "";
+          const mana = text.match(/Aether (\d+)/);
+          return !!mana && Number(mana[1]) < 100;
+        });
+      } finally {
+        await guest.keyboard.up("f");
+      }
+    }
+    await guests.pop().getByRole("button", { name: "Leave room" }).click();
+    await host
+      .locator("[data-party-host]")
+      .getByText(`Party ${capacity - 1}/${capacity}`)
+      .waitFor();
+    if (guests.length) {
+      await host.locator("[data-archmage-game-root]").focus();
+      await host.keyboard.press("p");
+      await guests[0].getByText("Host paused the run").waitFor();
+    }
+    await host.getByRole("button", { name: "End room" }).click();
+    for (const guest of guests)
+      await guest
+        .getByText("The host closed the room or disconnected.")
+        .waitFor();
+    assert.deepEqual(errors, []);
+    console.log(`PASS ${capacity}-player room`);
+  } finally {
+    await Promise.all(contexts.map((context) => context.close()));
+  }
+}
+try {
+  for (const n of [2, 3, 4]) await exercise(n);
+} finally {
+  await browser.close();
+}

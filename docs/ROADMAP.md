@@ -2,6 +2,10 @@
 
 Quality-of-life and new-systems work, kept separate from bugfix scope. Shipped items are struck through with their release; items removed by the approved v2.0 scope decision are struck through as excluded and must not be reintroduced indirectly. Everything unmarked is open. Each new feature needs a short spec first (player problem, interaction loop, data model, seed impact, save migration, balance knobs, a11y/reduced-motion behavior, test matrix, rollback switch).
 
+## Shipped in v3.4.0
+
+Code-based online rooms support two to four players, ready checks and cooperative combat.
+
 ## Shipped in v3.3.0
 
 The Living Battlefield delivers articulated player animation, a dimensional arena and per-element battle effects. Physical-device frame-time profiling and extended GPU soak tests remain in Tier 3.

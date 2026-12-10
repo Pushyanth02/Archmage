@@ -2148,8 +2148,17 @@ export function hexNum(css) {
 /** Canonical game version (crash snapshots, save diagnostics, README sync).
     Keep in lockstep with src/lib/site.ts SITE_VERSION and the llms.txt
     copy — machine-checked on every CI run by scripts/validate-web.ts. */
-export const GAME_VERSION = "3.3.0";
+export const GAME_VERSION = "3.4.0";
 export const CHANGELOG = [{
+  version: "3.4.0",
+  name: "Party at the Rift",
+  date: "2026-12-10",
+  notes: [
+    "Host a two-, three- or four-player room, share its invite, and start once your guests are ready.",
+    "Each guest controls a mage with three spells, personal aether and blink. The party shares vitality, enemies and the host’s camera.",
+    "The host runs waves and chooses upgrades. Guests can leave mid-run, and closing the host ends the room."
+  ]
+}, {
   version: "3.3.0",
   name: "The Living Battlefield",
   date: "2026-12-09",

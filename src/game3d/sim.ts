@@ -210,6 +210,8 @@ export interface DamageOpts {
 }
 
 export interface SimContext {
+  nearestParty?: (x:number,z:number) => SimContext;
+  allies?: SimContext[];
   scene: THREE.Scene;
   arenaRadius: number;
   time: number;

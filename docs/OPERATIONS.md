@@ -11,16 +11,11 @@ Build, verify, deploy. Companions: root README (project layout), `docs/AUDITS.md
 
 The modes never contaminate each other; Pages is selected purely through environment variables. In pages mode `next.config.ts` switches `output` to `"export"`, sets `images.unoptimized`, applies `basePath`/`assetPrefix`, and mirrors `BASE_PATH` into `NEXT_PUBLIC_BASE_PATH`. The `assetPath()` helper (`src/lib/asset-path.ts`) prefixes hand-written public URLs (icons, key art, the GLB manifest), which Next's basePath rewrites do not touch. `public/.nojekyll` rides along so Pages skips Jekyll and keeps `_next/` intact. A user-root site builds by omitting `BASE_PATH`.
 
-## CI gates (`.github/workflows/ci.yml`, every push and PR)
+## CI and Pages deployment
 
-1. `bun run lint`, then `bunx tsc --noEmit`.
-2. The 11 validators: saves, terrain, runcommit, enemy-motion, audio-mute, blink, spell-offer, mercy, evolutions, web, assets. Release builds require the asset validator to pass.
-3. Both production builds: the standalone build and the Pages export under `/Archmage`.
-4. Export smoke gate: `out/index.html`, `out/.nojekyll`, `out/_next`, `out/assets/manifests/assets.json`, and chunk URLs carrying the base path.
+The CI workflow runs on pull requests, pushes to `main`, and manual dispatch. Lint, TypeScript and the eleven validators run before the builds. CI tests each party size with independent Firefox sessions against the standalone server and a local signaling service. The production Pages export uses the public signaling configuration.
 
-## Pages deploy (`.github/workflows/deploy-pages.yml`)
-
-Runs on push to `main` plus manual dispatch. Lint + typecheck, then the static export under `/${{ github.event.repository.name }}`, a deeper smoke gate (the CI checks plus the brand suite: favicon ladder, apple-touch icon, 192/512 + maskable icons, manifest, og art, llms.txt, robots, sitemap, 404.html; source maps deleted and asserted absent), artifact upload, then `actions/deploy-pages@v4`. One-time setup: repository Settings → Pages → Source "GitHub Actions". A concurrency group cancels superseded deploys.
+CI checks the project base path, brand assets and metadata, removes source maps, and uploads the checked export on `main`. The deploy job publishes that same artifact after every verification step passes. To redeploy manually, run **Actions → CI → Run workflow** on `main`. The repository Pages source must be **GitHub Actions**.
 
 ## Local verification
 
@@ -64,3 +59,17 @@ Update the package version, site identity, game changelog and `public/llms.txt` 
 - `F3` toggles the in-engine telemetry overlay (FPS, frame ms, draw calls, quality scale, asset and memory telemetry).
 - The pause screen shows the active rift seed; paste it into the menu seed field to replay the identical world.
 - `dev.log` captures the dev server output.
+
+## Online room connections
+
+The static export supports rooms. The default client connects to PeerJS Cloud for signaling. PeerJS supplies STUN/TURN configuration for WebRTC. A shared room streams the host’s game canvas and synthesized game audio. Hosting works in browsers with WebRTC and canvas capture on HTTPS or localhost. Game code never requests camera or microphone access.
+
+To run with a local signal server, start the following from a separate terminal.
+
+```sh
+bunx peerjs --host 127.0.0.1 --port 9102 --path /
+```
+
+Start the game with `NEXT_PUBLIC_PARTY_SIGNAL_URL=http://127.0.0.1:9102 bun run dev`. For a public self-hosted signal server, set its HTTPS URL during the client build. Peer traffic also needs a working ICE path. Set `NEXT_PUBLIC_PARTY_ICE_SERVERS` to a JSON array of RTCIceServer descriptors to supply your own STUN or TURN service. For GitHub Pages the equivalent repository Actions variables are `PARTY_SIGNAL_URL` and `PARTY_ICE_SERVERS`. Leaving them unset uses PeerJS Cloud. These build-time settings are visible to clients. Use browser-appropriate credentials for your relay.
+
+Check two distinct browser sessions, then three and four. Verify that each guest receives video, moves the correct mage, and spends their own aether. Check a late join, a guest leaving during combat and the host ending the room. A closed room requires a new invite.

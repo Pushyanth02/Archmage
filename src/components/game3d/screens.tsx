@@ -244,13 +244,13 @@ function AssetAttributionList({ className }: { className?: string }) {
 /* ================================================================== */
 /*  THE TITLE & LOADOUT HUB — the ONE title screen                     */
 /* ================================================================== */
-export function MainMenu() {
+export function MainMenu({onParty}:{onParty:()=>void}) {
   const screen = useRiftStore(s => s.screen);
   const phase = useRiftStore(s => s.phase);
   const show = screen === "menu" && phase === "menu";
   return (
     <>
-      <AnimatePresence>{show && <MenuContent key="main-menu" />}</AnimatePresence>
+      <AnimatePresence>{show && <MenuContent key="main-menu" onParty={onParty} />}</AnimatePresence>
       <CodexScreen />
     </>
   );
@@ -275,7 +275,7 @@ function TouchRow({ badge, label }: { badge: string; label: string }) {
   );
 }
 
-function MenuContent() {
+function MenuContent({onParty}:{onParty:()=>void}) {
   const seed = useRiftStore(s => s.seed);
   const meta = useRiftStore(s => s.meta);
   const setSeed = useRiftStore(s => s.setSeed);
@@ -284,7 +284,6 @@ function MenuContent() {
   const openSettings = useRiftStore(s => s.openSettings);
   const [seedCopied, setSeedCopied] = useState(false);
   const [editingSeed, setEditingSeed] = useState(false);
-  const [partyNotice, setPartyNotice] = useState(false);
   const isTouch = useIsTouch();
   const [legal, setLegal] = useState<null | "terms" | "privacy">(null);
   const copySeed = async () => {
@@ -386,26 +385,13 @@ function MenuContent() {
                 glow="violet"
                 className="w-full"
                 tabIcon={<img src={assetPath("/assets/v31/icons/school_vortex.png")} alt="" width={26} height={26} draggable={false} className={cn(PIXELATED, "size-[26px]")} />}
-                onClick={() => { sfx.click(); setPartyNotice(true); window.setTimeout(() => setPartyNotice(false), 3200); }}
+                onClick={() => { sfx.click(); onParty(); }}
                 onMouseEnter={hover}
               >
                 Online Party
               </PxHexButton>
             </motion.div>
           </div>
-          <AnimatePresence>
-            {partyNotice && (
-              <motion.p
-                className="mt-3 rounded-md border border-[#A991F7]/40 bg-[#241C33]/85 px-4 py-1.5 text-[11px] italic text-[#BFB5D4]"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-              >
-                The party channels are still being woven — the rift answers solo calls for now.
-              </motion.p>
-            )}
-          </AnimatePresence>
-
           {/* ---- seed plate ---- */}
           <motion.div className="mt-5 flex flex-wrap items-center justify-center gap-2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.4 }}>
             <PxPanel className="flex items-center gap-2.5 px-4 py-2">
@@ -519,9 +505,9 @@ function LetterboxBars() {
 /* ------------------------------------------------------------------ */
 /*  LEGAL — Terms of Service / Privacy Policy                          */
 /* ------------------------------------------------------------------ */
-const LEGAL_UPDATED = "2026-10-27";
+const LEGAL_UPDATED = "2026-12-10";
 const LEGAL_TERMS: [string, string][] = [["The game", "ARCHMAGE: RIFTBOUND is a free roguelite that runs entirely in your browser. It is provided as-is, for enjoyment, without warranty of any kind."], ["Your progress", "The game has no accounts. Progress, unlocks and settings live in your browser's local storage — they never leave your device, and clearing your browser data erases them. Nothing is backed up anywhere."], ["Seeds and fair play", "Every run is deterministic per seed. Sharing seeds is encouraged; exploiting bugs is between you and the rift."], ["The art and the code", "The game's code and v3.1 pixel art are by The Last Archmage. The terrain decor and particles come from open-source art packs, credited in full in the in-game Codex."], ["Changes", "The game and these terms may change between versions; the in-game Codex carries the changelog."], ["Contact", "File issues at the source repository: github.com/Pushyanth02/Archmage."]];
-const LEGAL_PRIVACY: [string, string][] = [["What we collect", "Nothing. No accounts, no analytics, no advertising, no cookies, no tracking pixels. The game cannot identify you."], ["What stays on your device", "Progress and settings are written to your browser's local storage. They are never transmitted; the game runs entirely on your device. Clearing your browser data deletes them."], ["The crash snapshot", "If the game breaks, it offers to copy a diagnostic snapshot (seed, settings, version) to your clipboard. It is never uploaded anywhere."], ["Third parties", "One kind of request leaves your browser: the page and its files (typefaces included — they are part of the game itself) are fetched from GitHub Pages, which sees standard web-server request logs (IP address, user agent). Nothing else is shared with anyone — there is nothing else to share."], ["Children", "No data is collected from anyone, of any age."], ["Changes", "This policy may change between versions; material changes will be noted in the in-game changelog."], ["Contact", "github.com/Pushyanth02/Archmage — issues."]];
+const LEGAL_PRIVACY: [string, string][] = [["What we collect", "Nothing. No accounts, no analytics, no advertising, no cookies, no tracking pixels. The game cannot identify you."], ["What stays on your device", "Progress and settings are written to your browser's local storage. They stay on your device. Online rooms share your chosen mage name, controls, battlefield video, game audio and party status with the host or invited players. Clearing your browser data deletes them."], ["The crash snapshot", "If the game breaks, it offers to copy a diagnostic snapshot (seed, settings, version) to your clipboard. It is never uploaded anywhere."], ["Third parties", "The site host receives ordinary web requests. Opening a room connects to a PeerJS signaling service and WebRTC connectivity services. Peers and those services may receive network addresses. The room captures only the game canvas and game audio."], ["Children", "No data is collected from anyone, of any age."], ["Changes", "This policy may change between versions; material changes will be noted in the in-game changelog."], ["Contact", "github.com/Pushyanth02/Archmage — issues."]];
 function LegalDialog({ which, onClose, onSwitch }: { which: null | "terms" | "privacy"; onClose: () => void; onSwitch: (w: "terms" | "privacy") => void }) {
   const isTerms = which === "terms";
   const doc = isTerms ? LEGAL_TERMS : LEGAL_PRIVACY;

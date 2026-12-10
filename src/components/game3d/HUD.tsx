@@ -520,7 +520,7 @@ export function HUD({
           The rift answers one call in this build — an honest plate instead of
           a hollow party roster. The slim HP echo doubles as an at-a-glance
           vitals read while the camera is turned away from the frame. */}
-      <div data-hud-optional className="safe-x absolute left-3 top-[148px] hidden w-[228px] sm:left-5 sm:top-[182px] sm:block sm:w-[240px] lg:w-[260px]">
+      <div data-solo-plate data-hud-optional className="safe-x absolute left-3 top-[148px] hidden w-[228px] sm:left-5 sm:top-[182px] sm:block sm:w-[240px] lg:w-[260px]">
         <div className="px-panel px-corners flex items-center gap-2.5 px-2.5 py-1.5">
           <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-md border border-[#a66bf0]/50 bg-[#1e1430]">
             <svg viewBox="0 0 24 24" className="size-4 text-[#c9a0ff]" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="3.2" /><path d="M5.5 20 C5.5 15.8 8.5 13.5 12 13.5 C15.5 13.5 18.5 15.8 18.5 20" /></svg>

@@ -62,6 +62,7 @@ export default function Page() {
         <h2>What can you do on this screen?</h2>
         <ul>
           <li>PLAY starts the run transition — the camera dives into the rift and the playable run begins with the active seed.</li>
+          <li>ONLINE PARTY opens hosting and joining for two to four players with a private room code.</li>
           <li>The seed plate forges shareable seeds in the word-digits format, editable inline.</li>
           <li>VAULT, RUNES, CODEX and SETTINGS open the shared modal screens; settings toggle audio, visuals, accessibility and controls live.</li>
           <li>Aether-glyph and score counters track lifetime meta-progression.</li>
@@ -70,8 +71,7 @@ export default function Page() {
         <p>
           The title illustration, animated combat sprites, portraits and spell icons share
           one illustrated cast. Three.js renders the seeded arenas, terrain props
-          and elemental effects. Everything runs locally in the browser; no accounts, no
-          tracking.
+          and elemental effects. The host simulates online parties and streams the battlefield to guests. Solo runs and saves stay on the device.
         </p>
       </div>
       <noscript>

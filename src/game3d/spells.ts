@@ -1574,7 +1574,8 @@ export class SpellSystem {
         }
         if (hitSomething) continue;
       } else {
-        const d = Math.hypot(p.x - pr.x, p.z - pr.z);
+        const target = ctx.nearestParty?.(pr.x,pr.z)?.player ?? p;
+        const d = Math.hypot(target.x - pr.x, target.z - pr.z);
         if (d < 0.65 + pr.radius && Math.abs(pr.y - 1) < 1.6) {
           ctx.damagePlayer(pr.dmg, pr.x, pr.z, "a hostile bolt");
           ctx.vfx.impact(tmpV.set(pr.x, pr.y, pr.z), pr.color, undefined, 1.2);
@@ -1814,7 +1815,7 @@ export class SpellSystem {
             h.ringR = (h.ringR ?? 1.5) + (h.ringSpeed ?? 9) * dt;
             h.group.scale.setScalar(h.ringR);
             const pd = Math.hypot(p.x - h.x, p.z - h.z);
-            if (!h.hitPlayer && Math.abs(pd - h.ringR) < 1.0) {
+            if (!h.hitPlayer && (Math.abs(pd - h.ringR) < 1.0 || ctx.allies?.some(({player}) => Math.abs(Math.hypot(player.x-h.x,player.z-h.z) - (h.ringR ?? 0)) < 1))) {
               h.hitPlayer = true;
               ctx.damagePlayer(h.dps ?? 10, h.x, h.z, "the tyrant's shockring");
             }
@@ -1837,7 +1838,8 @@ export class SpellSystem {
           }
         case "rift":
           {
-            /* drag the mage toward the heart, then nova */const dx = h.x - p.x,
+            /* Drag the nearest mage toward the heart. */const p = ctx.nearestParty?.(h.x,h.z)?.player ?? ctx.player;
+            const dx = h.x - p.x,
               dz = h.z - p.z;
             const d = Math.hypot(dx, dz) || 1;
             if (d < h.radius * 2.6) {

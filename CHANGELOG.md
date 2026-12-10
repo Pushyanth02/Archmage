@@ -2,6 +2,12 @@
 
 Source of truth: the `CHANGELOG` array in `src/game3d/content.ts`; this file mirrors it, and the in-game Codex renders the same notes.
 
+## Version 3.4.0 — Party at the Rift (2026-12-10)
+
+- Online Party now hosts two-, three- and four-player rooms with invite links, seat assignment and ready checks. The host controls the seed, pause and shared upgrade choices.
+- Guests move, aim, cast three class spells and blink independently. Enemy pursuit and hits account for companions. Wave budgets scale with party size and all mages defend the same vitality bar.
+- The host streams the rendered battlefield and game audio over WebRTC. Guests see wave, vitality, aether and host pause status. Room cleanup releases tracks and removes disconnected mages.
+
 ## Version 3.3.0 — The Living Battlefield (2026-12-09)
 
 - All thirteen elements have illustrated loadout icons and synthesized cast voices. Piercing shards, arcing pods, homing fans and expanding fronts follow their simulation paths. Shattering, scattering and inward-pulling fragments mark actual spell events.

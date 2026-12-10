@@ -11,9 +11,9 @@ export const SITE_URL = "https://pushyanth02.github.io/Archmage";
 
 export const SITE_NAME = "ARCHMAGE: RIFTBOUND";
 
-export const SITE_VERSION = "3.3.0";
+export const SITE_VERSION = "3.4.0";
 
-export const SITE_VERSION_NAME = "The Living Battlefield";
+export const SITE_VERSION_NAME = "Party at the Rift";
 
 /* Earliest CHANGELOG entry date (v1.x, 2026-10-21) — used for
    schema.org datePublished. */

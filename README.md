@@ -9,6 +9,16 @@ Guide a young mage through fifty waves of a seeded, dark-fantasy roguelite. Bind
 
 [Play the Pages build](https://pushyanth02.github.io/Archmage/) · [Patch notes](CHANGELOG.md) · [Still image](docs/media/battlefield.jpg)
 
+## Online party · v3.4.0
+
+1. Open **Online Party**, enter a mage name, choose **2**, **3** or **4 players**, and select **Host room**.
+2. Share the seven-character code or **Copy invite link**. Guests open **Join room** and select **Ready up**.
+3. Select **Start party run** once everyone is ready. Keep the host tab active throughout the run.
+
+Each player controls a separate mage on one shared camera. The host picks upgrades and banks run rewards. Guests move with WASD or arrows, click to aim and cast, press 1–3 to switch spells and Space to blink. Holding F casts with the current aim. Touch players have directional, cast and blink buttons. **Sound on** enables the game mix on a guest’s device.
+
+The party shares vitality. Guests have separate aether and spell cooldowns. A guest can leave during a fight. The host can pause for everyone or end the room. Joining closes once the run starts. [Room connection settings](docs/OPERATIONS.md#online-room-connections)
+
 ## Patch notes · v3.3.0 · The Living Battlefield
 
 December 9, 2026

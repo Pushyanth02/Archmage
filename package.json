@@ -1,8 +1,9 @@
 {
   "name": "archmage-riftbound",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "private": true,
   "scripts": {
+    "test:party": "node scripts/check-party.mjs",
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "build:pages": "BUILD_MODE=pages next build",
@@ -25,6 +26,7 @@
     "framer-motion": "^12.23.2",
     "lucide-react": "^0.525.0",
     "next": "^16.1.1",
+    "peerjs": "1.5.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.3.1",
@@ -38,6 +40,8 @@
     "bun-types": "^1.3.4",
     "eslint": "^9",
     "eslint-config-next": "^16.1.1",
+    "peer": "1.0.2",
+    "playwright": "1.65.2",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"

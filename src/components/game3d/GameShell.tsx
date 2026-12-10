@@ -2,6 +2,7 @@
 
 
 import { useRef, useState, useCallback, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import { RiftEngine } from "@/game3d/engine";
 import { sfx } from "@/game3d/audio";
@@ -17,6 +18,8 @@ import { TouchControls } from "@/components/game3d/TouchControls";
 import { ImmersiveManager } from "@/components/game3d/ImmersiveManager";
 import { CrashSnapshot } from "@/components/game3d/CrashSnapshot";
 import { usePointerCoarse } from "@/game3d/capability";
+
+const PartyPanel = dynamic(() => import("./PartyPanel"), {ssr:false});
 
 /* ARCHMAGE: RIFTBOUND (3D Edition) — the GameShell.
    Owns the canvas, the engine lifecycle, keyboard/mouse input, the 30 Hz HUD
@@ -56,6 +59,20 @@ export interface GameShellProps {
 }
 
 export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps) {
+  const [invite, setInvite] = useState(() => {
+    const code = new URL(window.location.href).searchParams.get("room");
+    return code && /^[A-Z2-9]{7}$/i.test(code) ? code.toUpperCase() : "";
+  });
+  const [partyOpen, setPartyOpen] = useState(Boolean(invite));
+  const closeParty = useCallback(() => {
+    setPartyOpen(false);
+    setInvite("");
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("room")) {
+      url.searchParams.delete("room");
+      history.replaceState(history.state, "", url);
+    }
+  }, []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<RiftEngine | null>(null);
   const damageLayerRef = useRef<HTMLDivElement>(null);
@@ -393,6 +410,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
       e.input.moveZ = z;
     };
     const onKeyDown = (ev: KeyboardEvent) => {
+      if (document.querySelector("[data-party-interface]")) return;
       const e = engineRef.current;
       if (!e) return;
       /* Editable controls own their keys (audit P2-4): bail BEFORE any
@@ -461,6 +479,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
       if (k === "f") e.input.surge = true;
     };
     const onKeyUp = (ev: KeyboardEvent) => {
+      if (document.querySelector("[data-party-interface]")) return;
       /* Always release the key (audit P2-4). Keys typed into an editable
       control were never added to keyState (keydown early-returns for those
       targets), so this delete is a no-op for them — and if focus entered a
@@ -649,7 +668,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     prefers-reduced-motion users while keeping opacity fades; CSS loops were
     already gated in globals.css. */
     <MotionConfig reducedMotion="user">
-    <div data-touch-mode={touchMode ? "on" : "off"} data-hud-density={hudDensity} className="fixed inset-0 overflow-hidden bg-[#171321] text-white" tabIndex={0} data-archmage-game-root aria-label="ARCHMAGE: RIFTBOUND — game view — WASD move, mouse aim, left click cast, right click volley, Space blink, F surge, P pause">{<canvas ref={canvasRef} data-game-surface className="absolute inset-0 h-full w-full touch-none" />}{<div ref={damageLayerRef} className="pointer-events-none absolute inset-0" />}{inRun && <HUD register={registerHud} vignetteScale={vignette} />}{<Banner />}{gateOffer && <TributeGateOverlay choices={gateOffer.choices} wave={gateOffer.wave} onPick={id => engineRef.current?.resolveGate(id)} />}{spellOffer && <SpellOfferOverlay pool={spellOffer.pool} equipped={spellOffer.equipped} onPick={(el, slot) => engineRef.current?.resolveSpellOffer(el as ElementId, slot)} onSkip={() => engineRef.current?.resolveSpellOffer(null, -1)} />}{mergeOffer && <MergeOverlay offer={mergeOffer} onMerge={(a, b) => engineRef.current?.resolveMerge(a, b)} />}{evolveOffer && <EvolveOverlay offer={evolveOffer} onPick={evoId => engineRef.current?.resolveEvolution(evoId)} />}{phase === "paused" && <PauseOverlay hud={hudTick ?? undefined} onResume={() => engineRef.current?.resume()} onAbandon={toMenu} onSettings={() => useRiftStore.getState().openSettings()} />}{touchMode && inRun && phase === "playing" && engineInput && <TouchControls input={engineInput} visible mirrored={leftHanded} tapToCast={tapToCast} surge={hudTick?.surge ?? 0} castCd={hudTick ? 1 - (hudTick.cooldowns[hudTick.selected] ?? 0) : 0} blinkCd={hudTick?.blinkCd ?? 1} />}{<MainMenu />}{<ReliquaryScreen />}{<ArcanumScreen />}{<GameOverScreen />}{<VictoryCredits />}{<SettingsModal />}{<ImmersiveManager engineRef={engineRef} />}{<CrashSnapshot />}{phase === "playing" && !touchMode && (gamepadOn ? <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>Sticks move/aim</span>}{<span>·</span>}{<span>RT cast</span>}{<span>·</span>}{<span>LT volley</span>}{<span>·</span>}{<span>A blink</span>}{<span>·</span>}{<span>X spell</span>}{<span>·</span>}{<span>Y surge</span>}{<span>·</span>}{<span>Start pause</span>}</div> : <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>WASD move</span>}{<span>·</span>}{<span>LMB cast</span>}{<span>·</span>}{<span>RMB volley</span>}{<span>·</span>}{<span>Space blink</span>}{<span>·</span>}{<span>F surge</span>}{<span>·</span>}{<span>P pause</span>}</div>)}</div>
+    <div data-touch-mode={touchMode ? "on" : "off"} data-hud-density={hudDensity} className="fixed inset-0 overflow-hidden bg-[#171321] text-white" tabIndex={0} data-archmage-game-root aria-label="ARCHMAGE: RIFTBOUND — game view — WASD move, mouse aim, left click cast, right click volley, Space blink, F surge, P pause">{<canvas ref={canvasRef} data-game-surface className="absolute inset-0 h-full w-full touch-none" />}{<div ref={damageLayerRef} className="pointer-events-none absolute inset-0" />}{inRun && <HUD register={registerHud} vignetteScale={vignette} />}{<Banner />}{gateOffer && <TributeGateOverlay choices={gateOffer.choices} wave={gateOffer.wave} onPick={id => engineRef.current?.resolveGate(id)} />}{spellOffer && <SpellOfferOverlay pool={spellOffer.pool} equipped={spellOffer.equipped} onPick={(el, slot) => engineRef.current?.resolveSpellOffer(el as ElementId, slot)} onSkip={() => engineRef.current?.resolveSpellOffer(null, -1)} />}{mergeOffer && <MergeOverlay offer={mergeOffer} onMerge={(a, b) => engineRef.current?.resolveMerge(a, b)} />}{evolveOffer && <EvolveOverlay offer={evolveOffer} onPick={evoId => engineRef.current?.resolveEvolution(evoId)} />}{phase === "paused" && <PauseOverlay hud={hudTick ?? undefined} onResume={() => engineRef.current?.resume()} onAbandon={toMenu} onSettings={() => useRiftStore.getState().openSettings()} />}{touchMode && inRun && phase === "playing" && engineInput && <TouchControls input={engineInput} visible mirrored={leftHanded} tapToCast={tapToCast} surge={hudTick?.surge ?? 0} castCd={hudTick ? 1 - (hudTick.cooldowns[hudTick.selected] ?? 0) : 0} blinkCd={hudTick?.blinkCd ?? 1} />}{<MainMenu onParty={()=>setPartyOpen(true)} />}{partyOpen&&<PartyPanel engine={engineRef} initialCode={invite} start={()=>launchRun(useRiftStore.getState().seed)} exit={closeParty} endHost={toMenu}/>}{<ReliquaryScreen />}{<ArcanumScreen />}{<GameOverScreen />}{<VictoryCredits />}{<SettingsModal />}{<ImmersiveManager engineRef={engineRef} />}{<CrashSnapshot />}{phase === "playing" && !touchMode && (gamepadOn ? <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>Sticks move/aim</span>}{<span>·</span>}{<span>RT cast</span>}{<span>·</span>}{<span>LT volley</span>}{<span>·</span>}{<span>A blink</span>}{<span>·</span>}{<span>X spell</span>}{<span>·</span>}{<span>Y surge</span>}{<span>·</span>}{<span>Start pause</span>}</div> : <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>WASD move</span>}{<span>·</span>}{<span>LMB cast</span>}{<span>·</span>}{<span>RMB volley</span>}{<span>·</span>}{<span>Space blink</span>}{<span>·</span>}{<span>F surge</span>}{<span>·</span>}{<span>P pause</span>}</div>)}</div>
     </MotionConfig>
   );
 }

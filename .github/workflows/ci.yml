@@ -11,6 +11,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -72,8 +73,28 @@ jobs:
       - name: Asset/license validator
         run: bun scripts/validate-assets.ts
 
-      - name: Production build (normal / Vercel mode)
+      - name: Standalone build for browser tests
         run: bun run build
+        env:
+          NEXT_PUBLIC_PARTY_SIGNAL_URL: http://127.0.0.1:9102
+          NEXT_PUBLIC_PARTY_ICE_SERVERS: '[]'
+
+      - name: Test rooms with independent browsers
+        timeout-minutes: 12
+        env:
+          PARTY_TEST_URL: http://127.0.0.1:3180/
+          PARTY_BROWSER: firefox
+          PARTY_HEADED: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          bunx playwright install --with-deps firefox
+          node_modules/.bin/peerjs --host 127.0.0.1 --port 9102 --path / > "$RUNNER_TEMP/peer.log" 2>&1 &
+          signal_pid=$!
+          HOSTNAME=127.0.0.1 PORT=3180 node .next/standalone/server.js > "$RUNNER_TEMP/game.log" 2>&1 &
+          game_pid=$!
+          trap 'kill "$signal_pid" "$game_pid" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail -sS "$PARTY_TEST_URL" -o /dev/null
+          xvfb-run -a bun run test:party
 
       - name: Production build (GitHub Pages static export)
         run: bun run build:pages
@@ -81,11 +102,42 @@ jobs:
           BUILD_MODE: pages
           BASE_PATH: /Archmage
           NEXT_PUBLIC_BASE_PATH: /Archmage
+          NEXT_PUBLIC_PARTY_SIGNAL_URL: ${{ vars.PARTY_SIGNAL_URL }}
+          NEXT_PUBLIC_PARTY_ICE_SERVERS: ${{ vars.PARTY_ICE_SERVERS }}
 
-      - name: Pages export smoke gate
+      - name: Smoke-gate the export
         run: |
           test -f out/index.html
           test -f out/.nojekyll
           test -d out/_next
           test -f out/assets/manifests/assets.json
-          grep -q "/Archmage/_next/" out/index.html
+          # chunk URLs must carry the repository base path
+          grep -q "/${{ github.event.repository.name }}/_next/" out/index.html
+          # v3.2: the brand suite must export too (favicon ladder + one shared
+          # OG JPEG + the menu cover). The HD keyart JPEG retired with the
+          # WebGL MenuScene — the pixel arena owns every backdrop now — and the
+          # duplicate twitter card is gone; og-image.jpg serves both cards.
+          for f in favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png maskable-icon.png manifest.webmanifest art/og-image.jpg art/cover.png llms.txt robots.txt sitemap.xml 404.html; do
+            test -f "out/$f" || { echo "::error::out/$f missing"; exit 1; }
+          done
+          # v2.1.1: no production source maps in the artifact. The only
+          # emitted one is the legacy-polyfill map (no project source in
+          # it) — deleted anyway so the guarantee is absolute.
+          find out -name "*.map" -type f -delete
+          test -z "$(find out -name "*.map" -type f)" || { echo "::error::source maps present in export"; exit 1; }
+          echo "✓ static export complete — brand + web-identity suite present"
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
