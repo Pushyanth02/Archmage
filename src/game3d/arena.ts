@@ -3,8 +3,8 @@ import type { ActDef, RNG, TerrainId, ArenaLayoutKind } from "./content";
 import type { ModelKind } from "./assets";
 import { ARENA_RADIUS, GROUND_RADIUS, FENCE_HEIGHT, FENCE_STUD_COUNT, OBSTACLE_R_MIN, OBSTACLE_R_MAX } from "./arena-config";
 
-import { assetPath } from "../lib/asset-path";
 import { groveScenery } from "./grove-scenery";
+import { preloadedFloorTexture } from "./preload";
 
 /* F-05: legacy-terrain → layout-kind fallback (old callers passing a
    TerrainId get that biome's FIRST allowed kind — same placement family as
@@ -598,8 +598,11 @@ function makeSummonCircleTexture(): THREE.Texture {
 function buildGround(c: ArenaCtx): THREE.Mesh {
   const geo = new THREE.CircleGeometry(GROUND_RADIUS, 96);
   geo.rotateX(-Math.PI / 2);
+  /* v3.4.1: the floor comes from the boot preload's shared cache — no
+   * per-arena TextureLoader fetch (an act change used to hit the network).
+   * A miss (preload failed/stalled) keeps the procedural cobble canvas. */
   const texture = typeof document === "undefined" ? makeCobbleTexture(c.groundColor, c.colors.accent)
-    : new THREE.TextureLoader().load(assetPath(`/assets/v31/tilesets/floor_${c.terrain}.webp`));
+    : (preloadedFloorTexture(c.terrain) ?? makeCobbleTexture(c.groundColor, c.colors.accent));
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.magFilter = THREE.NearestFilter;

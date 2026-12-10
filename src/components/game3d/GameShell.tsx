@@ -119,7 +119,10 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     const engine = engineRef.current;
     if (!engine) return null;
     const { ready, progress, essentialsReady, loadedBytes, totalBytes } = engine.assets;
-    return { ready: ready && engine.combatArtReady, progress, essentialsReady, loadedBytes, totalBytes };
+    /* v3.4.1: fully ready now includes the unified preload (floors, scenery,
+     * sheets, UI bitmaps) — the pre-run cover may not lift before it. */
+    const full = ready && engine.combatArtReady && engine.preloadHandle?.done === true;
+    return { ready: full, progress, essentialsReady: full, loadedBytes, totalBytes };
   };
   /* report the gate state upward whenever it moves */
   useEffect(() => {
@@ -260,13 +263,18 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     engineRef.current = engine;
     setEngineInput(engine.input);
     if (damageLayerRef.current) engine.attachDamageLayer(damageLayerRef.current);
-    /* v3.2 BOOT GATE: while the essential tier (sprites + the player's models
-    *  + the clip bank) streams, REPORT booting state upward — the page's ONE
-    *  RiftBootGate holds the reveal (the shell itself never paints a second
-    *  spinner). Falls through at 6s (the game is fully playable procedurally)
-    *  and the tier gate settles in well under a second on warm caches. */
+    /* v3.4.1 BOOT GATE: the ONE loading screen now covers the FULL preload —
+    *  the manifest tiers (particles, decor, clip bank) AND the unified boot
+    *  preload (terrain floors, scenery atlas, every combat sheet, icons and
+    *  Codex previews). The gate releases only when both settled, so nothing
+    *  streams mid-run or behind a menu. Cap stays at 12s: a stalled network
+    *  still reveals the (fully playable procedural) game rather than hang. */
     const gate = (engine as unknown as { assets?: { essentialsReady?: boolean; progress?: number; loadedBytes?: number; totalBytes?: number } }).assets;
-    if (gate && gate.essentialsReady !== true) {
+    const bootDone = (): boolean => {
+      const e = engineRef.current as unknown as { assets?: { essentialsReady?: boolean }; preloadHandle?: { done?: boolean } } | null;
+      return !!e && e.assets?.essentialsReady === true && e.preloadHandle?.done === true;
+    };
+    if (gate && (gate.essentialsReady !== true || engine.preloadHandle?.done !== true)) {
       bootHandle?.({
         phase: "booting",
         progress: typeof gate.progress === "number" ? gate.progress : null,
@@ -274,24 +282,28 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
         totalBytes: gate.totalBytes
       });
       const bootPoll = window.setInterval(() => {
-        const g = (engineRef.current as unknown as { assets?: { essentialsReady?: boolean; progress?: number; loadedBytes?: number; totalBytes?: number } } | null)?.assets;
-        if (!g || g.essentialsReady === true) {
+        if (bootDone()) {
           window.clearInterval(bootPoll);
           window.clearTimeout(bootCap);
           bootHandle?.({ phase: "ready" });
-        } else if (typeof g.progress === "number") {
+        } else {
+          const g = (engineRef.current as unknown as { assets?: { progress?: number; loadedBytes?: number; totalBytes?: number }; preloadHandle?: { progress?: number } } | null);
+          /* blend the two progress tracks: manifest bytes + the unified
+           * preload's settled-jobs share, so the bar moves the whole boot. */
+          const p = g?.assets?.progress ?? 0;
+          const u = g?.preloadHandle?.progress ?? 0;
           bootHandle?.({
             phase: "booting",
-            progress: g.progress,
-            loadedBytes: g.loadedBytes,
-            totalBytes: g.totalBytes
+            progress: Math.min(0.999, Math.max(p, u)),
+            loadedBytes: g?.assets?.loadedBytes,
+            totalBytes: g?.assets?.totalBytes
           });
         }
       }, 120);
       const bootCap = window.setTimeout(() => {
         window.clearInterval(bootPoll);
         bootHandle?.({ phase: "ready" });
-      }, 6000);
+      }, 12000);
       /* the engine-boot effect's cleanup disposes the engine; the two boot
       *  timers are cleaned here so a fast unmount strands nothing. */
       bootTimersRef.current = () => {
@@ -299,7 +311,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
         window.clearTimeout(bootCap);
       };
     } else {
-      /* essentials already settled (warm cache) — the gate releases at once */
+      /* everything already settled (warm cache) — the gate releases at once */
       bootHandle?.({ phase: "ready" });
     }
     /* ui bridge handlers (screens.tsx exports the mutable `ui` object) */

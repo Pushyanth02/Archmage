@@ -48,16 +48,16 @@ export default function PartyPanel({
     audio.current?.close();
     audio.current = undefined;
     if (hostRun.current) {
-      const e = engine.current;
-      e?.party?.clear();
-      if (e) e.party = undefined;
+      engine.current?.detachParty();
       hostRun.current = false;
     }
     held.current.clear();
     input.current = idleInput();
   }
   const cleanupRef = useRef(cleanup);
-  cleanupRef.current = cleanup;
+  useEffect(() => {
+    cleanupRef.current = cleanup;
+  });
   useEffect(() => () => cleanupRef.current(), []);
   const dialog = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -166,10 +166,10 @@ export default function PartyPanel({
       if (audio.current) capture.addTrack(audio.current.track);
       start();
       hostRun.current = true;
-      e.party = new PartyCombat(e);
+      e.attachParty(new PartyCombat(e));
       const members = room.current.start(capture);
       for (const member of members) {
-        if (member.seat > 1) e.party.add(member.seat, member.name);
+        if (member.seat > 1) e.party!.add(member.seat, member.name);
       }
     } catch (err) {
       const wasHost = hostRun.current;

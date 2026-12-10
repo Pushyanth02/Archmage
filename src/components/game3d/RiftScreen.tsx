@@ -21,7 +21,7 @@ import { ICON } from "@/game3d/palette";
 /* ------------------------------------------------------------------ */
 /*  Shared header                                                      */
 /* ------------------------------------------------------------------ */
-export function ScreenHeader({
+function ScreenHeader({
   title,
   subtitle,
   onClose,
@@ -99,7 +99,7 @@ export function TabStrip({
 /* ------------------------------------------------------------------ */
 /*  Shared currency counter — pixel icon + mono tabular-nums           */
 /* ------------------------------------------------------------------ */
-export function CurrencyCount({
+function CurrencyCount({
   icon,
   value,
   label,

@@ -873,7 +873,7 @@ const CLASSES = [
   { id: "aethermancer", name: "Aethermancer", epithet: "the Looming Star", el: "arcane", bio: "Bends raw aether into arcs that seek on their own." },
   { id: "chronomancer", name: "Chronomancer", epithet: "the Hour Thief", el: "time", bio: "Trades seconds for distance — every blink a stolen moment." },
 ];
-export function CodexScreen() {
+function CodexScreen() {
   const screen = useRiftStore(s => s.screen);
   return <AnimatePresence>{screen === "codex" && <CodexContent key="codex" />}</AnimatePresence>;
 }
@@ -1124,7 +1124,7 @@ function CodexContent() {
         <div className="rn-scroll">
           <div className="grid grid-cols-1 gap-3 pb-2 sm:grid-cols-2 xl:grid-cols-3">
             {TERRAINS.filter(t => match(t.name, t.desc)).map(t => {
-              const tile = assetPath(`/assets/v31/preview/biome_${t.id}.png`);
+              const tile = assetPath(`/assets/v31/preview/biome_${t.id}.webp`);
               return (
                 <div key={t.id} className="rn-tile" style={{ cursor: "default" }}>
                   {/* tiled biome swatch — the exact ground art runs draw */}

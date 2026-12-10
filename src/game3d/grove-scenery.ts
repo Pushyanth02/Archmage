@@ -1,8 +1,17 @@
 import * as THREE from "three";
 import { Sculpture } from "./sculpture";
-import { assetPath } from "../lib/asset-path";
 import type { RNG, TerrainId } from "./content";
 import { ARENA_RADIUS } from "./arena-config";
+import { preloadedSceneryTexture } from "./preload";
+
+/** Fallback for a missing scenery atlas: a transparent 1×1 texture —
+ *  the alphaTest material then simply draws nothing for flora quads. */
+function makeBlankTexture(): THREE.Texture {
+  const t = new THREE.Texture();
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = THREE.NearestFilter;
+  return t;
+}
 
 const CELLS = {
   blossom: 5,
@@ -234,9 +243,10 @@ export function groveScenery(
     monument(i % 3 === 0 ? "arch" : "column", x, z, 10 + (i % 3));
     masonry.box(stone, [x, 1.65, z], [9, 3.3, 1.8], [0, -a - Math.PI / 2, 0]);
   }
-  const texture = new THREE.TextureLoader().load(
-    assetPath("/assets/v31/tilesets/scenery.png"),
-  );
+  /* v3.4.1: the atlas comes from the boot preload's shared cache — no
+   * fetch at arena-build time. A miss keeps a transparent 1px texture
+   * (braziers/columns are vertex-colored; only the flora quads go bare). */
+  const texture = preloadedSceneryTexture() ?? makeBlankTexture();
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.magFilter = THREE.NearestFilter;
   const geo = new THREE.BufferGeometry();

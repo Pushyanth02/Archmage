@@ -216,7 +216,6 @@ export const V31_COMBAT_SHEETS: string[] = [
 /*  environment tilesets                                                */
 /* ------------------------------------------------------------------ */
 
-export const V31_TILESETS: string[] = ["tileset_cursed_grove", "tileset_undead_crypt", "tileset_blighted_marsh"];
 
 /** terrain id → tileset family (act palettes still tint on top). */
 export const TILESET_FOR_TERRAIN: Record<string, string> = {
@@ -231,11 +230,6 @@ export const TILESET_FOR_TERRAIN: Record<string, string> = {
   caldera: "tileset_blighted_marsh",
   thornwild: "tileset_blighted_marsh",
 };
-
-/** Preload the three environment tilesets (used by the arena floor). */
-export function preloadV31Tilesets(): Promise<void> {
-  return Promise.all(V31_TILESETS.map(id => loadV31Sheet(id, "tilesets"))).then(() => undefined);
-}
 
 /* ------------------------------------------------------------------ */
 /*  V31Sprite — the entity visual                                      */
@@ -436,11 +430,3 @@ export class V31Sprite {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/*  sheet disposal (context teardown)                                  */
-/* ------------------------------------------------------------------ */
-
-export function disposeV31Sheets(): void {
-  for (const s of sheetCache.values()) s.texture.dispose();
-  sheetCache.clear();
-}

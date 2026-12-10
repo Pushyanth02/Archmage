@@ -42,6 +42,10 @@ python3 -m http.server 4173 --directory /tmp/rift-preview
 
 `validate-web.ts` is the maintenance contract: it pins version equality across `GAME_VERSION` / `SITE_VERSION` / `CHANGELOG[0].version`, update-name equality, llms.txt version/URLs/stance, the static sitemap, canonical + JSON-LD in the layout, the single prerendered `<h1>`, and changelog-derived labels. Any drift fails CI before it can ship.
 
+### The ONE preload (v3.5.0)
+
+`src/game3d/preload.ts` owns the boot-time fetch set: terrain floor textures and the scenery atlas (parked in a shared THREE texture cache that `arena.ts`/`grove-scenery.ts` draw from — an act change never re-fetches), the full combat sheet set (`V31_COMBAT_SHEETS` through the sheet cache in `v31sheets.ts`), and every UI bitmap the menus can render — element icons, currency icons, relics, staves, class and boss portraits, and the 45 Codex previews (derived from the same resolver maps the UI renders with, so the warm list cannot drift). The boot gate in `GameShell.tsx` waits for both the manifest tiers and this handle, blending the two progress tracks, with a 12 s cap. When adding a menu asset, add its URL to `uiBitmapUrls()` (or route it through an existing map) or it will stream on first render.
+
 ## Vercel
 
 The default build is Vercel-ready as-is. Do not set `BUILD_MODE` or `BASE_PATH` there (that would force the static export). No environment variables are required; `NEXT_PUBLIC_SITE_URL` is optional for canonical/OG metadata.
@@ -52,7 +56,7 @@ Build both modes sequentially because Next writes intermediate files under `.nex
 
 Update the package version, site identity, game changelog and `public/llms.txt` together. Capture README media from the built game. The still serves readers who prefer reduced motion.
 
-[Art sources](../brand-src/README.md) · [Release notes](../CHANGELOG.md)
+[Release notes](../CHANGELOG.md) · [Asset licenses](../public/assets/manifests/assets.json)
 
 ## Debugging
 

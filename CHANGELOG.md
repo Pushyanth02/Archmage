@@ -2,6 +2,18 @@
 
 Source of truth: the `CHANGELOG` array in `src/game3d/content.ts`; this file mirrors it, and the in-game Codex renders the same notes.
 
+## Version 3.5.0 — One Loading Screen (2026-12-10)
+
+- The loading screen now prefetches everything a session can ask for: combat sheets, terrain floors, the scenery atlas, every icon, relic, portrait and Codex preview — 149 assets settle behind the single boot gate.
+- Act transitions, the Codex, the class picker and mid-run effects all draw from warm caches afterwards — zero network fetches after the gate lifts (verified by wire-transfer instrumentation).
+- The boot gate waits for the full preload instead of an essentials-only tier, with a 12-second cap that still reveals the fully-playable procedural game on a stalled network.
+
+## Version 3.4.1 — The Tidying (2026-12-10)
+
+- Repository slimming: the unreferenced v31_assets and brand-src source trees, the Vite portability entry and three sandbox-only supervisor scripts are gone — about 12 MB of dead weight with zero runtime references.
+- Dead code removed: five retired pixel UI components, the legacy player-sheet loader, the unused tileset preload/dispose path and the superseded biome tile maps no longer export or exist.
+- The v3.4.1 audit pass also upgraded Next.js to 16.4.6 (2026 security advisories), converted all 45 menu preview images to WebP (76% lighter) and set day-long browser caching on game assets.
+
 ## Version 3.4.0 — Party at the Rift (2026-12-10)
 
 - Online Party now hosts two-, three- and four-player rooms with invite links, seat assignment and ready checks. The host controls the seed, pause and shared upgrade choices.

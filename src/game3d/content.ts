@@ -2148,8 +2148,26 @@ export function hexNum(css) {
 /** Canonical game version (crash snapshots, save diagnostics, README sync).
     Keep in lockstep with src/lib/site.ts SITE_VERSION and the llms.txt
     copy — machine-checked on every CI run by scripts/validate-web.ts. */
-export const GAME_VERSION = "3.4.0";
+export const GAME_VERSION = "3.5.0";
 export const CHANGELOG = [{
+  version: "3.5.0",
+  name: "One Loading Screen",
+  date: "2026-12-10",
+  notes: [
+    "The loading screen now prefetches everything a session can ask for: combat sheets, terrain floors, the scenery atlas, every icon, relic, portrait and Codex preview — 149 assets settle behind the single boot gate.",
+    "Act transitions, the Codex, the class picker and mid-run effects all draw from warm caches afterwards — zero network fetches after the gate lifts (verified by wire-transfer instrumentation).",
+    "The boot gate waits for the full preload instead of an essentials-only tier, with a 12-second cap that still reveals the fully-playable procedural game on a stalled network."
+  ]
+}, {
+  version: "3.4.1",
+  name: "The Tidying",
+  date: "2026-12-10",
+  notes: [
+    "Repository slimming: the unreferenced v31_assets and brand-src source trees, the Vite portability entry and three sandbox-only supervisor scripts are gone — about 12 MB of dead weight with zero runtime references.",
+    "Dead code removed: five retired pixel UI components, the legacy player-sheet loader, the unused tileset preload/dispose path and the superseded biome tile maps no longer export or exist.",
+    "The v3.4.1 audit pass also upgraded Next.js to 16.4.6 (2026 security advisories), converted all 45 menu preview images to WebP (76% lighter) and set day-long browser caching on game assets."
+  ]
+}, {
   version: "3.4.0",
   name: "Party at the Rift",
   date: "2026-12-10",

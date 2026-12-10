@@ -30,6 +30,9 @@ if (PAGES_MODE && BASE_PATH && !process.env.NEXT_PUBLIC_BASE_PATH) {
 }
 
 const nextConfig: NextConfig = {
+  /* v3.4.1 security hardening (audit S-2): stop advertising the framework
+     version in every response header. */
+  poweredByHeader: false,
   ...(PAGES_MODE
     ? {
         output: "export" as const,
@@ -44,6 +47,31 @@ const nextConfig: NextConfig = {
       }
     : {
         output: "standalone" as const,
+        /* v3.4.1 loading fix (audit L-1): the game ships ~180 static asset
+           files (sprites, sheets, manifests, fonts) that Next serves with
+           Cache-Control: max-age=0 — every visit revalidates each one
+           conditionally. They are content-stable between releases (the
+           deploy directory is versioned as a whole), so serve them with a
+           long max-age + ETag: a returning browser gets 304s for a day,
+           and release cadence (weeks) makes one-day staleness a non-issue.
+           HTML/documents must NOT be cached this way, and the /_next/static
+           pipeline already sends immutable — this only covers public/. */
+        async headers() {
+          return [
+            {
+              source: "/assets/:path*",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=86400" },
+              ],
+            },
+            {
+              source: "/particles/:path*",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=86400" },
+              ],
+            },
+          ];
+        },
       }),
   /* Recovery Phase 4: TypeScript build errors are FATAL — the project
      type-checks clean (bunx tsc --noEmit = 0 errors), so the old

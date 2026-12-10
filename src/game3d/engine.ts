@@ -4,6 +4,7 @@ import { EnemySystem } from "./entities";
 import { AssetSystem } from "./assets";
 import type { SpriteState } from "./pixelsprites";
 import { preloadV31, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS } from "./v31sheets";
+import { preloadGameAssets, type PreloadHandle } from "./preload";
 import type { PartyCombat } from "./party-combat";
 import type { PlayerState, SimContext } from "./sim";
 import { Apprentice } from "./apprentice";
@@ -487,6 +488,16 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
 }
 export class RiftEngine {
   party?: PartyCombat;
+  /** v3.4.1 (audit, lint react-hooks/immutability): attach/detach the
+   *  party bridge through methods instead of external field writes —
+   *  PartyPanel no longer mutates the engine object from React land. */
+  attachParty(p: PartyCombat) {
+    this.party = p;
+  }
+  detachParty() {
+    this.party?.clear();
+    this.party = undefined;
+  }
   partyBlink(p:PlayerState,x:number,z:number){return planBlinkLanding(p.x,p.z,p.aimX,p.aimZ,x,z,this.obstacles,ARENA_RADIUS);}
   canvas;
   opts;
@@ -587,6 +598,11 @@ export class RiftEngine {
   /** current V3.1 mage asset id ("mage_stormcaller"…) — null while the
    *  procedural fallback renders. */
   combatArtReady = false;
+  /** v3.4.1: the unified boot preload handle (terrain floors + scenery
+   *  atlas + combat sheets + UI bitmaps). The boot gate polls this so
+   *  the ONE loading screen covers everything a session can request —
+   *  no mid-run or mid-menu fetches afterwards. */
+  preloadHandle: PreloadHandle | null = null;
   playerMageAsset: string | null;
   playerPoseT;
   playerPoseLock: boolean;
@@ -873,6 +889,7 @@ export class RiftEngine {
     this.buildPlayerModel();
     this.buildAimRing();
     preloadV31(V31_COMBAT_SHEETS).then(() => { this.combatArtReady = true; });
+    this.preloadHandle = preloadGameAssets();
     this.assets.load().then(() => {
       if (this.disposed) return;
       this.applyVfxSprites();

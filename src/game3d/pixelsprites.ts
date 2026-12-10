@@ -732,22 +732,3 @@ export class BillboardSprite {
 const WHITE = new THREE.Color(0xffffff);
 
 /* ------------------------------------------------------------------ */
-/*  the player sheet — cropped from the v3 reference board (p1, purple  */
-/*  variant). 8 frames: idle windup runA runB cast castfx hurt ko.       */
-/* ------------------------------------------------------------------ */
-let playerSheet: SpriteSheet | null = null;
-let playerLoading: Promise<SpriteSheet> | null = null;
-
-export function loadPlayerSheet(worldH = 3.4): Promise<SpriteSheet> {
-  if (IS_HEADLESS) return Promise.resolve(headlessSheet());
-  if (playerSheet) return Promise.resolve(playerSheet);
-  if (playerLoading) return playerLoading;
-  playerLoading = new Promise(resolve => {
-    /* v3.2 Rift Night: the legacy player.png is retired — the player is the
-     * v3.1 mage sheet (engine) with the procedural imp painter as the
-     * offline/headless fallback. No mismatched legacy sprite can load. */
-    playerSheet = getSheet("imp");
-    resolve(playerSheet);
-  });
-  return playerLoading;
-}

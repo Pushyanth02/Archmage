@@ -139,11 +139,6 @@ export function PxHexButton({
 /* ------------------------------------------------------------------ */
 /*  Keycap — physical-key chip                                         */
 /* ------------------------------------------------------------------ */
-export function PxKeycap({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={cn("px-keycap", className)}>{children}</span>;
-}
-
-/* ------------------------------------------------------------------ */
 /*  BannerTab — small plaque overlapping a card's top edge             */
 /* ------------------------------------------------------------------ */
 export function PxBannerTab({
@@ -178,67 +173,7 @@ export function PxBannerTab({
 /* ------------------------------------------------------------------ */
 /*  Buttons                                                            */
 /* ------------------------------------------------------------------ */
-export function PxButton({
-  children,
-  variant = "default",
-  className,
-  ...rest
-}: {
-  children: ReactNode;
-  variant?: "default" | "primary" | "purple" | "ghost";
-  className?: string;
-} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <button
-      className={cn(
-        "px-btn",
-        variant === "primary" && "px-btn--primary",
-        variant === "purple" && "px-btn--purple",
-        variant === "ghost" && "px-btn--ghost",
-        className
-      )}
-      {...rest}
-    >
-      {children}
-    </button>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /*  Bar — pill resource bar with an icon socket                        */
-/* ------------------------------------------------------------------ */
-export function PxBar({
-  fillRef,
-  textRef,
-  icon,
-  from,
-  to,
-  label,
-  className,
-}: {
-  fillRef?: React.RefObject<HTMLDivElement | null>;
-  textRef?: React.RefObject<HTMLSpanElement | null>;
-  icon?: ReactNode;
-  from: string;
-  to: string;
-  label?: string;
-  className?: string;
-}) {
-  return (
-    <div className={cn("flex items-center gap-2", className)}>
-      {icon && <span className="px-socket">{icon}</span>}
-      <div className="px-bar relative flex-1">
-        <div ref={fillRef} className="px-bar-fill" style={{ width: "100%", background: `linear-gradient(90deg, ${from}, ${to})` }} />
-        {label && (
-          <span className="absolute inset-0 flex items-center justify-end pr-2 text-[9px] font-extrabold tabular-nums tracking-wider text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
-            <span ref={textRef}>{label}</span>
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /*  StarInArch — the title ornament (four-pointed star in an arch)     */
 /* ------------------------------------------------------------------ */
@@ -261,23 +196,3 @@ export function PxStarInArch({ className }: { className?: string }) {
 
 /* ------------------------------------------------------------------ */
 /*  Tiny pixel-style inline icons (chest, triquetra)                   */
-/* ------------------------------------------------------------------ */
-export function IconChest({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-      <path d="M3 8.5 C3 5.5 5.5 4 8 4 L16 4 C18.5 4 21 5.5 21 8.5 L21 11 L3 11 Z" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="3" y="11" width="18" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="10.4" y="8.6" width="3.2" height="5" rx="0.8" fill="currentColor" />
-      <path d="M12 13.6 L12 15.4" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-export function IconTriquetra({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-      <path d="M12 3 C16.5 6 16.5 12 12 15 C7.5 12 7.5 6 12 3 Z" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M5 16.5 C7 11.5 13 10.5 16 13.5 C14 18.5 8 19.5 5 16.5 Z" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M19 16.5 C17 11.5 11 10.5 8 13.5 C10 18.5 16 19.5 19 16.5 Z" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
