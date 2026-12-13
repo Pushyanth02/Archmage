@@ -19,6 +19,8 @@ CI checks the project base path, brand assets and metadata, removes source maps,
 
 ## Local verification
 
+Run `bun run test:tutorial` against the served build to check the menu widths, lesson progression and HUD geometry. See [the test setup](../scripts/README.md#tutorial-and-layouts) for browser and base path options. This check runs locally and is separate from the party workflow.
+
 ```bash
 bun install
 bun run dev                      # http://localhost:3000

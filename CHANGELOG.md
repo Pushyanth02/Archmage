@@ -2,6 +2,14 @@
 
 Source of truth: the `CHANGELOG` array in `src/game3d/content.ts`; this file mirrors it, and the in-game Codex renders the same notes.
 
+## Version 3.6.0 — Astral Citadel (redesign branch, 2026-12-13)
+
+- A moonlit citadel welcomes the apprentice. The new menu keeps solo play, party rooms and the tutorial within reach.
+- Practice movement, casting, switching spells and blinking against a training knight before entering the first wave.
+- New creature art, five tyrants, ten arena surfaces and animated elemental seals carry the citadel into battle.
+
+[Menu and combat wireframes](docs/WIREFRAMES.md) · [Combat capture](docs/media/battlefield.gif)
+
 ## Version 3.5.0 — One Loading Screen (2026-12-10)
 
 - The loading screen now prefetches everything a session can ask for: combat sheets, terrain floors, the scenery atlas, every icon, relic, portrait and Codex preview — 149 assets settle behind the single boot gate.

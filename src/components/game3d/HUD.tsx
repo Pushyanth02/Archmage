@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useRef, useEffect } from "react";
+import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
 import { BOSS_DEFS, elementColor } from "@/game3d/content";
 import { ICON, PORTRAIT, bossPortrait, elementIcon } from "@/game3d/palette";
@@ -101,7 +101,7 @@ export function HUD({
   /* v2.2: off-screen threat markers — 3 static arrows, driven purely by
    * style writes from the ~30 Hz snapshot stream (zero re-renders) */
   const threatRefs = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)];
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scale = vignetteScale;
     let lastHp = Infinity;
     let vignetteT = 0;

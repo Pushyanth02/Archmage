@@ -2,6 +2,12 @@
 
 Five audit waves (V1 design fidelity, V2 baseline + remediation, V3 repository, V4 scope conformance, V5 performance / cross-device / UX / copy) led to v2.2.0. This file replaces the seven per-wave reports. The table below records the historical findings.
 
+## Astral Citadel branch checks
+
+The static export under `/Archmage/` passed the manifest check for 178 assets. All 45 sheet definitions reference available images and valid row and frame ranges. The browser test completed both tutorial paths and checked menu widths and HUD geometry. The separate Firefox room test covered two, three and four players with local signaling.
+
+The cover illustration, enemy and boss sheets, terrain textures and spell icons use AI-generated source art prepared for this project. Class portraits come from the in-engine apprentice model. The README encounter uses a staged lineup and the real rendering and spell systems. Hardware frame rates and physical touch ergonomics still need device testing.
+
 ## Verified state at v2.2.0
 
 | Pillar | Score at V5 | Where it stands |

@@ -1,18 +1,21 @@
 <div align="center">
 
-<img src="docs/media/battlefield.gif" width="800" alt="A staff-wielding apprentice casts across a ruined grove as the Bone Regent closes in."/>
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="docs/media/battlefield.jpg">
+<img src="docs/media/battlefield.gif" width="800" alt="The apprentice casts spells against the Bone Regent in a staged encounter."/>
+</picture>
 
 # ⚔️ ARCHMAGE: RIFTBOUND
 
 **A dark-fantasy pixel roguelite for the browser — 50 waves, 13 elements, one rift.**
 
 [![Play](https://img.shields.io/badge/%E2%96%B6_Play_the_Game-171321?style=for-the-badge&logo=githubpages&labelColor=%23D9BA72&color=%23171321)](https://pushyanth02.github.io/Archmage/)
-[![Version](https://img.shields.io/badge/version-3.5.0_%22One_Loading_Screen%22-A991F7?style=flat-square&labelColor=%23140E1D)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.6.0_%22Astral_Citadel%22-A991F7?style=flat-square&labelColor=%23140E1D)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-58D6C2?style=flat-square&labelColor=%23140E1D)](LICENSE)
 [![CI](https://github.com/Pushyanth02/Archmage/actions/workflows/ci.yml/badge.svg?style=flat-square&labelColor=%23140E1D)](https://github.com/Pushyanth02/Archmage/actions/workflows/ci.yml)
 [![Runtime](https://img.shields.io/badge/runtime-WebGL%202%20%C2%B7%20no%20install-5B8DB8?style=flat-square&labelColor=%23140E1D)](https://pushyanth02.github.io/Archmage/)
 
-<sub>no backend · no tracking · progress saved on-device</sub>
+<sub>solo play runs locally · no tracking · progress saved on-device</sub>
 
 </div>
 
@@ -20,10 +23,13 @@
 
 Guide a young mage through **fifty waves** of a seeded, dark-fantasy roguelite. Bind three of thirteen elements, fuse them into **78 resonances**, and face a tyrant every tenth wave. Survive the fifth tyrant to enter the **Endless Echo**.
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/battlefield.jpg">
-  <img src="docs/media/battlefield.gif" width="720" alt="The apprentice casts across the ruined grove.">
-</picture>
+## Astral Citadel · branch preview
+
+![The apprentice at the gates of the Astral Citadel](docs/media/citadel.webp)
+
+The Play badge opens the live release on GitHub Pages. To try this redesign, run this branch locally. [See the wireframes and layout rules](docs/WIREFRAMES.md).
+
+**First time playing?** Choose **Tutorial** to practice against a stationary knight. Move while casting. Aim Ember at a group, use Frost to slow a line of attackers, or let Bolt jump between nearby enemies. Cast two different elements within 1.5 seconds to trigger a resonance. Save Blink for when enemies surround you.
 
 ## ✨ Highlights
 
@@ -92,14 +98,14 @@ BUILD_MODE=pages BASE_PATH=/Archmage bun run build:pages
 
 ## 🧪 Verification
 
-Eleven validator harnesses gate every push — run them all:
+Run the same eleven validators as CI.
 
 ```sh
 bun run lint && bunx tsc --noEmit
 for v in saves terrain runcommit enemy-motion audio-mute blink spell-offer mercy evolutions web assets; do bun scripts/validate-$v.ts; done
 ```
 
-Full list and CI details: [docs/OPERATIONS.md](docs/OPERATIONS.md).
+See [browser tests](scripts/README.md) for tutorial and party checks and [operations](docs/OPERATIONS.md) for CI details.
 
 ## 🔩 Under the hood
 
@@ -116,6 +122,7 @@ Full list and CI details: [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 | | |
 |---|---|
+| [docs/WIREFRAMES.md](docs/WIREFRAMES.md) | Menu paths, combat layouts, responsive breakpoints |
 | [docs/DESIGN.md](docs/DESIGN.md) | Spell behavior, animation, camera, screens, palette |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | Build modes, CI gates, Pages deploy, debugging |
 | [docs/AUDITS.md](docs/AUDITS.md) | Five audit waves, verification history |
@@ -123,11 +130,14 @@ Full list and CI details: [docs/OPERATIONS.md](docs/OPERATIONS.md).
 | [CHANGELOG.md](CHANGELOG.md) | Patch notes (mirrors the in-game Codex) |
 | [Asset manifest](public/assets/manifests/assets.json) | Art credits & licenses (MIT/CC0 packs) |
 
-## 📄 Recent patch — v3.5.0 · One Loading Screen
+## 📄 Patch preview — v3.6.0 · Astral Citadel
 
-The ONE loading screen now prefetches the entire session asset set (combat sheets, terrain floors, scenery, icons, portraits, all 45 Codex previews). After it lifts: zero network fetches — act transitions, every menu and mid-run effects draw from warm caches. A 12-second cap keeps a stalled network from hanging the reveal.
+- The new title screen puts Play, Online Party and Tutorial together. Portrait menus move the actions below the illustration.
+- The apprentice has an animated scarf, a jeweled staff and a cyan ground marker. New creature sheets and five boss portraits accompany ten retextured arenas.
+- All thirteen spells, Blink and Surge have new icons. Elemental seals animate at spell events when quality and motion settings allow.
+- Practice all four actions without a wave timer. Skip or finish the lesson to begin a fresh run.
 
-[Full patch history](CHANGELOG.md) · [Play now](https://pushyanth02.github.io/Archmage/)
+[Full patch history](CHANGELOG.md) · [Current live release](https://pushyanth02.github.io/Archmage/)
 
 ---
 

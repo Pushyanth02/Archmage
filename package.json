@@ -1,9 +1,10 @@
 {
   "name": "archmage-riftbound",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": true,
   "scripts": {
     "test:party": "node scripts/check-party.mjs",
+    "test:tutorial": "node scripts/check-tutorial.mjs",
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "build:pages": "BUILD_MODE=pages next build",

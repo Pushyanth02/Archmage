@@ -2,27 +2,10 @@
 
 /* ARCHMAGE: RIFTBOUND (3D Edition) — v2.1 cross-device immersion layer.
  *
- * MISSION (product brief): "snap all devices to landscape mode upon opening
- * the game — no manual settings, no manual fullscreen, no manual rotate."
- *
- * HOW, per platform capability:
- *   1. TOUCH-PRIMARY DEVICES (pointer: coarse — phones & tablets):
- *      - The FIRST user gesture anywhere in the game triggers AUTO-IMMERSIVE:
- *        requestFullscreen() on the game root, then
- *        screen.orientation.lock("landscape"). On Android Chrome/Edge/Firefox
- *        this physically rotates + fullscreens the device in one tap —
- *        the "manual settings → fullscreen → rotate" ritual is gone.
- *      - Platforms that forbid the lock (iOS Safari has no
- *        screen.orientation.lock) get the PORTRAIT GATE: whenever the device
- *        holds the game in portrait, a full-screen "rotate to enter the rift"
- *        prompt takes over; a live run auto-pauses behind it and auto-resumes
- *        the moment the device returns to landscape.
- *   2. DESKTOP / FINE-POINTER DEVICES: untouched. Fullscreen stays a manual
- *      toggle in Settings (a laptop is already landscape; auto-locking the
- *      orientation of a non-rotating screen is meaningless).
- *   3. INSTALLED PWA: the manifest (public/manifest.webmanifest) declares
- *      display:"fullscreen" + orientation:"landscape", so an installed app
- *      opens pre-snapped on every platform — including iOS home-screen apps.
+ * Menus remain available in portrait. On touch-primary devices with auto
+ * immersive enabled, try fullscreen and landscape at combat entry. Where
+ * locking is unsupported, a rotation prompt pauses the live simulation.
+ * Desktop fullscreen stays manual. The installed PWA requests landscape.
  *
  * Everything is opt-out: Settings → Display → "Auto immersive" (persisted per
  * save slot like every other setting). With it off, the game behaves exactly
@@ -170,31 +153,7 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
     }
   }, []);
 
-  /* AUTO-IMMERSIVE: the first gesture on a touch-primary device snaps the
-   * game into fullscreen landscape — this is the "open the game and play"
-   * promise. Any pointerdown counts (menu tap, BEGIN, anywhere): browsers
-   * only allow these APIs from inside a gesture, so we latch onto the first
-   * one and never nag again (manual controls stay in Settings). */
-  useEffect(() => {
-    if (!coarse || !autoImmersive) return;
-    const onFirstGesture = () => {
-      void requestImmersive();
-      /* one shot per mount — a refusal (e.g. iOS) must not spam retries on
-       * every subsequent tap; the gate's button offers an explicit retry */
-      window.removeEventListener("pointerdown", onFirstGesture, true);
-      done = true;
-    };
-    let done = false;
-    window.addEventListener("pointerdown", onFirstGesture, true);
-    return () => {
-      if (!done) window.removeEventListener("pointerdown", onFirstGesture, true);
-    };
-  }, [coarse, autoImmersive, requestImmersive]);
-
-  /* Re-assert the snap whenever a fresh run starts while already touched-in
-   * but not immersive (e.g. fullscreen was exited between runs on a phone):
-   * startRun flows through user gestures (menu BEGIN / retry), so the call
-   * is legally inside a gesture. */
+  /* Leave the portrait menu usable. Ask for landscape when combat begins. */
   const phase = useRiftStore(s => s.phase);
   const prevPhaseRef = useRef(phase);
   useEffect(() => {
@@ -205,7 +164,8 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
   }, [phase, coarse, autoImmersive, fsActive, requestImmersive]);
 
   /* ------------------------- portrait gate logic ------------------------ */
-  const gateVisible = coarse && autoImmersive && portrait;
+  // The title, collections and tutorial introduction all work in portrait.
+  const gateVisible = coarse && autoImmersive && portrait && (phase === "playing" || phase === "paused");
 
   /* Auto-pause a live run behind the gate; auto-resume on return to
    * landscape — but ONLY runs the gate itself paused. Engine calls are

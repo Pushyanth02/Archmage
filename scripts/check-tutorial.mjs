@@ -1,0 +1,145 @@
+// Run against a served production build, including a Pages subpath if supplied.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({
+  executablePath: process.env.TUTORIAL_BROWSER_PATH,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+});
+const url = process.env.TUTORIAL_TEST_URL ?? "http://localhost:3000/";
+const sizes = [
+  [1440, 900],
+  [1280, 720],
+  [1024, 768],
+  [768, 1024],
+  [844, 390],
+  [640, 360],
+  [390, 844],
+  [320, 568],
+];
+
+async function exercise(touch) {
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+    hasTouch: touch,
+    isMobile: touch,
+    reducedMotion: touch ? "reduce" : "no-preference",
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text().slice(0, 200));
+  });
+  page.setDefaultTimeout(45000);
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const waitFor = (label) =>
+    page.locator(".field-lesson").getByText(label, { exact: true }).waitFor();
+  const resize = async (width, height) => {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        ),
+    );
+  };
+  await page.goto(url);
+  await button("Play").waitFor();
+  await page
+    .locator('[aria-label^="Opening the rift"]')
+    .waitFor({ state: "hidden" });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [w, h] of sizes) {
+    await resize(w, h);
+    const issues = await page.locator(".citadel").evaluate((menu) => {
+      const bad = [];
+      if (menu.scrollWidth > innerWidth + 1) bad.push("horizontal scroll");
+      for (const b of menu.querySelectorAll("button")) {
+        const r = b.getBoundingClientRect();
+        if (r.left < -1 || r.right > innerWidth + 1) bad.push(b.textContent);
+      }
+      return bad;
+    });
+    assert.deepEqual(issues, [], `title at ${w}×${h}: ${issues}`);
+  }
+  await button("Tutorial").click();
+  await button("Start tutorial").waitFor();
+  await resize(...(touch ? [844, 390] : [1280, 720]));
+  await button("Start tutorial").click();
+  await waitFor("Find your footing");
+  if (touch) {
+    await page.locator(".citadel").waitFor({ state: "hidden" });
+    const zone = await page.locator(".tc-root > div:first-child").boundingBox();
+    const session = await page.context().newCDPSession(page);
+    // Playwright's tap() has no drag/hold. Send touch sequences to the actual stick.
+    const send = (type, x, y) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    const x = zone.x + zone.width / 3,
+      y = zone.y + zone.height / 2;
+    await send("touchStart", x, y);
+    await send("touchMove", x + 62, y);
+    await waitFor("Cast a spell");
+    await send("touchEnd");
+    const hold = async (label) => {
+      const box = await button("Hold to cast").boundingBox();
+      await send("touchStart", box.x + box.width / 2, box.y + box.height / 2);
+      await waitFor(label);
+      await send("touchEnd");
+    };
+    await hold("Change elements");
+    await button("Cycle spell").tap();
+    await hold("Blink to safety");
+    await button("Blink").tap();
+  } else {
+    await page.keyboard.down("d");
+    await waitFor("Cast a spell");
+    await page.keyboard.up("d");
+    await page.mouse.move(780, 300);
+    await page.mouse.down();
+    await waitFor("Change elements");
+    await page.mouse.up();
+    await page.keyboard.press("2");
+    await page.mouse.down();
+    await waitFor("Blink to safety");
+    await page.mouse.up();
+    await page.keyboard.press("Space");
+  }
+  await button("Start wave one").click();
+  await page.locator(".field-lesson").waitFor({ state: "hidden" });
+  await page.locator("[data-hud-wave]").waitFor();
+  for (const [w, h] of sizes.slice(0, 6)) {
+    if (touch && w < h) continue;
+    await resize(w, h);
+    const clear = await page.evaluate(() => {
+      const box = (key) =>
+        document
+          .querySelector("[data-hud-" + key + "]")
+          .getBoundingClientRect();
+      const wave = box("wave");
+      return (
+        box("vitals").right <= wave.left && box("score").left >= wave.right
+      );
+    });
+    assert.ok(clear, `HUD overlap at ${w}×${h}`);
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(
+    "PASS",
+    touch ? "touch" : "keyboard",
+    "tutorial, menu widths and HUD clearance",
+  );
+}
+
+try {
+  await exercise(false);
+  await exercise(true);
+} finally {
+  await browser.close();
+}
