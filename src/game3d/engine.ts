@@ -487,6 +487,13 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
   };
 }
 export class RiftEngine {
+  private lesson?: { step: number; first?: ElementId; notify: (step: number) => void };
+
+  private advanceLesson(step: number) {
+    if (this.lesson?.step !== step) return;
+    this.lesson.step++;
+    this.lesson.notify(this.lesson.step);
+  }
   party?: PartyCombat;
   /** v3.4.1 (audit, lint react-hooks/immutability): attach/detach the
    *  party bridge through methods instead of external field writes —
@@ -895,7 +902,7 @@ export class RiftEngine {
       this.applyVfxSprites();
     }).catch(() => {});
     this.ctx = this.makeContext();
-    this.enemies.onFirstSeen = t => this.opts.callbacks.onEnemySeen(t);
+    this.enemies.onFirstSeen = t => { if (!this.lesson) this.opts.callbacks.onEnemySeen(t); };
     /* compatibility listeners (all removed in dispose()) */
     this.canvas.addEventListener("webglcontextlost", this.onContextLost);
     this.canvas.addEventListener("webglcontextrestored", this.onContextRestored);
@@ -1093,6 +1100,7 @@ export class RiftEngine {
   onGamepadConnected;
   /* ------------------------------ run control ---------------------------- */
   startRun(seed, runOpts) {
+    this.lesson = runOpts.onLesson ? { step: 0, notify: runOpts.onLesson } : undefined;
     this.cameraFocus.set(0,0,0);
     this.cameraLead.set(0,0);
     this.cameraLift = 0;
@@ -1145,7 +1153,7 @@ export class RiftEngine {
     this.lastHits = [];
     /* P2-2 discovery gating: the starter kit counts as the first real bind —
        report each element so the Spellbook reveals them from run one. */
-    for (const id of STARTER_SPELLS) this.opts.callbacks.onSpellSeen(id);
+    if (!this.lesson) for (const id of STARTER_SPELLS) this.opts.callbacks.onSpellSeen(id);
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
     this.lastCast = null;
@@ -1170,13 +1178,19 @@ export class RiftEngine {
     this.waveActive = false;
     this.waveDelay = 1.6;
     this.setPhase("playing");
-    this.opts.callbacks.onBanner("THE RIFT OPENS", actForWave(1).flavor, "#f5c96b");
+    if (this.lesson) {
+      const knight = this.enemies.spawn("knight", 4, -4, null, this.ctx);
+      knight.hp = knight.hpMax = 100000;
+      this.player.aimX = this.input.aimX = knight.x;
+      this.player.aimZ = this.input.aimZ = knight.z;
+    } else this.opts.callbacks.onBanner("THE RIFT OPENS", actForWave(1).flavor, "#f5c96b");
     this.opts.sfx.musicCombat();
     this.updateStaffColor();
     /* v2.2: hold the screen awake for the trial (best-effort). */
     void this.acquireWakeLock();
   }
   stopRun() {
+    this.lesson = undefined;
     this.clearDeathTimer(); // a stale death callback must not fire post-stop (P2-1)
     this.pendingBoss = null;
     this.releaseWakeLock();
@@ -1638,6 +1652,15 @@ export class RiftEngine {
     this.ctx.mercyF = this.mercyF;
     this.processInput(dt);
     this.updatePlayer(dt);
+    if (this.lesson) {
+      // Use real abilities on a stationary target without advancing wave or reward state.
+      const p = this.player;
+      if (Math.hypot(p.x, p.z) > 1.2) this.advanceLesson(0);
+      p.aether = p.aetherMax;
+      this.enemies.practice(dt, this.ctx);
+      this.spells.update(dt, this.ctx);
+      return;
+    }
     this.party?.step(dt);
     this.updateWaveDirector(dt);
     this.enemies.update(dt, this.ctx);
@@ -1706,6 +1729,7 @@ export class RiftEngine {
       if (this.player.blinkCd <= 0 && !this.player.dead) {
         const plan = planBlinkLanding(this.player.x, this.player.z, inp.aimX, inp.aimZ, inp.moveX, inp.moveZ, this.obstacles, ARENA_RADIUS);
         if (plan) {
+          this.advanceLesson(3);
           this.player.blinkCd = BLINK_CD;
           this.vfx.spellAccent("blink", this.player.x, this.player.z, 3.8);
           const nx = plan.x,
@@ -1907,11 +1931,19 @@ export class RiftEngine {
       this.playerSprite.cast(element);
       this.playerPoseT = .36;
     }
+    if (this.lesson) {
+      if (this.lesson.step === 1) {
+        this.lesson.first = element;
+        this.advanceLesson(1);
+      } else if (this.lesson.step === 2 && this.lesson.first !== element) {
+        this.advanceLesson(2);
+      }
+    }
     /* resonance weave window */
     if (this.lastCast && this.lastCast.element !== element && this.time - this.lastCast.t <= RESONANCE_WINDOW) {
       const res = this.spells.triggerResonance(this.lastCast.element, element, this.ctx);
       this.lastCast = null;
-      if (res) {
+      if (res && !this.lesson) {
         const combo = COMBOS[res.key];
         this.opts.callbacks.onBanner(`RESONANCE — ${res.name.toUpperCase()}`, combo ? combo.lore : null, SPELLS[element].color);
         if (!this.newCombos.includes(res.key)) this.newCombos.push(res.key);
@@ -2651,6 +2683,7 @@ export class RiftEngine {
   }
   buildPlayerModel() {
     this.playerSprite = new Apprentice();
+    this.playerSprite.mesh.scale.setScalar(1.14);
     this.playerGroup.add(this.playerSprite.mesh);
     this.staffOrb = this.playerSprite.crystal;
     this.refreshPlayerMage();
@@ -2835,6 +2868,7 @@ export class RiftEngine {
     /* surge aura */
     const auraMat = this.auraRing.material;
     if (p.surgeActive > 0) {
+      auraMat.color.setHex(0xf5c96b);
       auraMat.opacity = 0.55 + Math.sin(this.time * 10) * 0.25;
       this.auraRing.scale.setScalar(1.15 + Math.sin(this.time * 7) * 0.1);
       /* seeded cosmetic stream (audit P2-2): pure looks — isolated from the
@@ -2848,7 +2882,10 @@ export class RiftEngine {
         });
       }
     } else {
-      auraMat.opacity = Math.max(0, auraMat.opacity - dt * 2);
+      // The same mesh marks the local player in crowds and flares gold during surge.
+      auraMat.color.setHex(0x55dfff);
+      auraMat.opacity = 0.84;
+      this.auraRing.scale.setScalar(0.89);
     }
     /* iframe blink */
     this.playerGroup.visible = !(p.iframe > 0 && Math.sin(this.time * 30) < -0.2) || p.dead;

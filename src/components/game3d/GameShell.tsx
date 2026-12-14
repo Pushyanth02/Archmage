@@ -11,6 +11,7 @@ import { randomSeedString } from "@/game3d/content";
 import type { HudSnapshot, InputState } from "@/game3d/types";
 import type { ElementId } from "@/game3d/content";
 import type { BootHandle } from "@/components/game3d/RiftBootGate";
+import { FieldLesson } from "./FieldLesson";
 import { HUD, type HudApply } from "@/components/game3d/HUD";
 import { Banner, TributeGateOverlay, SpellOfferOverlay, MergeOverlay, EvolveOverlay } from "@/components/game3d/overlays";
 import { ui, PauseOverlay, MainMenu, ReliquaryScreen, ArcanumScreen, GameOverScreen, VictoryCredits, SettingsModal } from "@/components/game3d/screens";
@@ -98,6 +99,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
   const tapToCast = useRiftStore(s => s.meta.settings.tapToCast);
   const registerHud = useCallback((apply: HudApply | null) => {
     hudApplyRef.current = apply;
+    if (apply && lastHudSnapshot) apply(lastHudSnapshot);
   }, []);
   /* ------------------------- the ONE boot gate ----------------------------- */ /* v3.2 Rift Night: there is exactly ONE loading surface — the page's
                                                                                    RiftBootGate. The shell never paints its own spinner; it REPORTS
@@ -132,18 +134,22 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     }
   }, [cover, bootHandle]);
   /* ------------------------------ run control ----------------------------- */
-  const launchRun = useCallback((seed: string) => {
+  const [lesson, setLesson] = useState<number | null>(null);
+  const launchRun = useCallback((seed: string, tutorial = false) => {
     const engine = engineRef.current;
     if (!engine) return;
     sfx.resume();
     const meta = useRiftStore.getState().meta;
     useRiftStore.getState().clearRunState();
     lastHudSnapshot = null; // stale wave data must not leak into the new run
+    setLesson(tutorial ? 0 : null);
     engine.startRun(seed, {
+      onLesson: tutorial ? setLesson : undefined,
       bonuses: currentBonuses(meta),
       mercyTier: meta.mercyTierSel,
       mercyDeaths: meta.mercyDeaths
     });
+    engine.pushHud();
   }, []);
   /** Entry point for BOTH run starts (hub PLAY + game-over RE-ENTER — both
     funnel through the `ui` bridge). Intercepts only while relics stream. */
@@ -216,6 +222,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     if (coverTimeoutRef.current) window.clearTimeout(coverTimeoutRef.current);
   }, []);
   const toMenu = useCallback(() => {
+    setLesson(null);
     engineRef.current?.stopRun();
     const st = useRiftStore.getState();
     st.setScreen("menu");
@@ -315,6 +322,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
       bootHandle?.({ phase: "ready" });
     }
     /* ui bridge handlers (screens.tsx exports the mutable `ui` object) */
+    ui.onTutorial = seed => launchRun(seed, true);
     ui.onStartRun = seed => {
       startRun(seed);
       /* 10-a — proper randomization for each run: once a rift is entered, the
@@ -545,6 +553,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
       is live; a click that lands on a paused/overlay backdrop must not
       queue a cast that fires on resume. */
       if (useRiftStore.getState().phase !== "playing") return;
+      if (ev.target instanceof Element && ev.target.closest("button, [role=dialog]")) return;
       if (ev.button === 0) e.input.castHeld = true;
       if (ev.button === 2) e.input.volleyHeld = true;
     };
@@ -680,7 +689,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     prefers-reduced-motion users while keeping opacity fades; CSS loops were
     already gated in globals.css. */
     <MotionConfig reducedMotion="user">
-    <div data-touch-mode={touchMode ? "on" : "off"} data-hud-density={hudDensity} className="fixed inset-0 overflow-hidden bg-[#171321] text-white" tabIndex={0} data-archmage-game-root aria-label="ARCHMAGE: RIFTBOUND — game view — WASD move, mouse aim, left click cast, right click volley, Space blink, F surge, P pause">{<canvas ref={canvasRef} data-game-surface className="absolute inset-0 h-full w-full touch-none" />}{<div ref={damageLayerRef} className="pointer-events-none absolute inset-0" />}{inRun && <HUD register={registerHud} vignetteScale={vignette} />}{<Banner />}{gateOffer && <TributeGateOverlay choices={gateOffer.choices} wave={gateOffer.wave} onPick={id => engineRef.current?.resolveGate(id)} />}{spellOffer && <SpellOfferOverlay pool={spellOffer.pool} equipped={spellOffer.equipped} onPick={(el, slot) => engineRef.current?.resolveSpellOffer(el as ElementId, slot)} onSkip={() => engineRef.current?.resolveSpellOffer(null, -1)} />}{mergeOffer && <MergeOverlay offer={mergeOffer} onMerge={(a, b) => engineRef.current?.resolveMerge(a, b)} />}{evolveOffer && <EvolveOverlay offer={evolveOffer} onPick={evoId => engineRef.current?.resolveEvolution(evoId)} />}{phase === "paused" && <PauseOverlay hud={hudTick ?? undefined} onResume={() => engineRef.current?.resume()} onAbandon={toMenu} onSettings={() => useRiftStore.getState().openSettings()} />}{touchMode && inRun && phase === "playing" && engineInput && <TouchControls input={engineInput} visible mirrored={leftHanded} tapToCast={tapToCast} surge={hudTick?.surge ?? 0} castCd={hudTick ? 1 - (hudTick.cooldowns[hudTick.selected] ?? 0) : 0} blinkCd={hudTick?.blinkCd ?? 1} />}{<MainMenu onParty={()=>setPartyOpen(true)} />}{partyOpen&&<PartyPanel engine={engineRef} initialCode={invite} start={()=>launchRun(useRiftStore.getState().seed)} exit={closeParty} endHost={toMenu}/>}{<ReliquaryScreen />}{<ArcanumScreen />}{<GameOverScreen />}{<VictoryCredits />}{<SettingsModal />}{<ImmersiveManager engineRef={engineRef} />}{<CrashSnapshot />}{phase === "playing" && !touchMode && (gamepadOn ? <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>Sticks move/aim</span>}{<span>·</span>}{<span>RT cast</span>}{<span>·</span>}{<span>LT volley</span>}{<span>·</span>}{<span>A blink</span>}{<span>·</span>}{<span>X spell</span>}{<span>·</span>}{<span>Y surge</span>}{<span>·</span>}{<span>Start pause</span>}</div> : <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>WASD move</span>}{<span>·</span>}{<span>LMB cast</span>}{<span>·</span>}{<span>RMB volley</span>}{<span>·</span>}{<span>Space blink</span>}{<span>·</span>}{<span>F surge</span>}{<span>·</span>}{<span>P pause</span>}</div>)}</div>
+    <div data-touch-mode={touchMode ? "on" : "off"} data-hud-density={hudDensity} className="fixed inset-0 overflow-hidden bg-[#171321] text-white" tabIndex={0} data-archmage-game-root aria-label="ARCHMAGE: RIFTBOUND — game view — WASD move, mouse aim, left click cast, right click volley, Space blink, F surge, P pause">{<canvas ref={canvasRef} data-game-surface className="absolute inset-0 h-full w-full touch-none" />}{<div ref={damageLayerRef} className="pointer-events-none absolute inset-0" />}{inRun && <HUD register={registerHud} vignetteScale={vignette} />}{<Banner />}{gateOffer && <TributeGateOverlay choices={gateOffer.choices} wave={gateOffer.wave} onPick={id => engineRef.current?.resolveGate(id)} />}{spellOffer && <SpellOfferOverlay pool={spellOffer.pool} equipped={spellOffer.equipped} onPick={(el, slot) => engineRef.current?.resolveSpellOffer(el as ElementId, slot)} onSkip={() => engineRef.current?.resolveSpellOffer(null, -1)} />}{mergeOffer && <MergeOverlay offer={mergeOffer} onMerge={(a, b) => engineRef.current?.resolveMerge(a, b)} />}{evolveOffer && <EvolveOverlay offer={evolveOffer} onPick={evoId => engineRef.current?.resolveEvolution(evoId)} />}{phase === "paused" && <PauseOverlay hud={hudTick ?? undefined} onResume={() => engineRef.current?.resume()} onAbandon={toMenu} onSettings={() => useRiftStore.getState().openSettings()} />}{touchMode && inRun && phase === "playing" && engineInput && <TouchControls input={engineInput} visible mirrored={leftHanded} tapToCast={tapToCast} surge={hudTick?.surge ?? 0} castCd={hudTick ? 1 - (hudTick.cooldowns[hudTick.selected] ?? 0) : 0} blinkCd={hudTick?.blinkCd ?? 1} />}{lesson!==null&&phase==="playing"&&<FieldLesson step={lesson} touch={touchMode} gamepad={gamepadOn} finish={()=>ui.onStartRun(useRiftStore.getState().seed)}/>}{<MainMenu onParty={()=>setPartyOpen(true)} />}{partyOpen&&<PartyPanel engine={engineRef} initialCode={invite} start={()=>launchRun(useRiftStore.getState().seed)} exit={closeParty} endHost={toMenu}/>}{<ReliquaryScreen />}{<ArcanumScreen />}{<GameOverScreen />}{<VictoryCredits />}{<SettingsModal />}{<ImmersiveManager engineRef={engineRef} />}{<CrashSnapshot />}{phase === "playing" && !touchMode && (gamepadOn ? <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>Sticks move/aim</span>}{<span>·</span>}{<span>RT cast</span>}{<span>·</span>}{<span>LT volley</span>}{<span>·</span>}{<span>A blink</span>}{<span>·</span>}{<span>X spell</span>}{<span>·</span>}{<span>Y surge</span>}{<span>·</span>}{<span>Start pause</span>}</div> : <div className="safe-b pointer-events-none absolute bottom-1.5 left-1/2 hidden -translate-x-1/2 gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50 sm:flex">{<span>WASD move</span>}{<span>·</span>}{<span>LMB cast</span>}{<span>·</span>}{<span>RMB volley</span>}{<span>·</span>}{<span>Space blink</span>}{<span>·</span>}{<span>F surge</span>}{<span>·</span>}{<span>P pause</span>}</div>)}</div>
     </MotionConfig>
   );
 }

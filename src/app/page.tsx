@@ -54,15 +54,14 @@ export default function Page() {
         <h1>ARCHMAGE: RIFTBOUND — dark-fantasy pixel-art action roguelite</h1>
         <p>
           Guide a staff-wielding apprentice through a moonlit 3D arena filled with
-          illustrated creatures, rising ruins and elemental magic. An illustrated grove backs the Title
-          &amp; Loadout Hub: enter Play to dive into a run, or open Vault, Runes,
-          Codex and Settings — every screen shares the same panels, palette and
-          pixel icons.
+          illustrated creatures, rising ruins and elemental magic. The citadel menu
+          offers solo play, online rooms and a guided combat tutorial.
         </p>
         <h2>What can you do on this screen?</h2>
         <ul>
           <li>PLAY starts the run transition — the camera dives into the rift and the playable run begins with the active seed.</li>
           <li>ONLINE PARTY opens hosting and joining for two to four players with a private room code.</li>
+          <li>TUTORIAL lets you practice moving, casting, changing spells and blinking before wave one.</li>
           <li>The seed plate forges shareable seeds in the word-digits format, editable inline.</li>
           <li>VAULT, RUNES, CODEX and SETTINGS open the shared modal screens; settings toggle audio, visuals, accessibility and controls live.</li>
           <li>Aether-glyph and score counters track lifetime meta-progression.</li>

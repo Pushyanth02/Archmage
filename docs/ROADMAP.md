@@ -2,6 +2,10 @@
 
 Quality-of-life and new-systems work, kept separate from bugfix scope. Shipped items are struck through with their release; items removed by the approved v2.0 scope decision are struck through as excluded and must not be reintroduced indirectly. Everything unmarked is open. Each new feature needs a short spec first (player problem, interaction loop, data model, seed impact, save migration, balance knobs, a11y/reduced-motion behavior, test matrix, rollback switch).
 
+## On the Astral Citadel branch
+
+The menu, combat art, practice lesson and [responsive layouts](WIREFRAMES.md) are available for review. Before promoting the branch, try the lesson on small iOS and Android displays, check physical gamepad input and profile a late-wave fight on a lower-end GPU.
+
 ## Shipped in v3.4.0
 
 Code-based online rooms support two to four players, ready checks and cooperative combat.

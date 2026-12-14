@@ -1349,6 +1349,13 @@ export class EnemySystem {
       }
     }
   }
+  practice(dt: number, ctx: SimContext): void {
+    for (const e of this.enemies) {
+      e.spawnT = 1;
+      e.hp = e.hpMax;
+      this.syncVisual(e, dt, ctx.player);
+    }
+  }
   private syncVisual(e: Enemy, dt: number, player: { x: number; z: number }): void {
     e.bobPhase += dt * 3;
     e.hitFlash = Math.max(0, e.hitFlash - dt * 5);

@@ -48,10 +48,15 @@ export class SpellArt {
       -Math.PI / 2,
     ),
   };
+  // A single shared disc and shader program draw the moving ground seals.
+  private readonly sealDisc = new THREE.PlaneGeometry(2, 2).rotateX(
+    -Math.PI / 2,
+  );
   private readonly transform = new THREE.Object3D();
   private readonly white = new THREE.Color(0xffffff);
   private readonly tint = new THREE.Color();
   private readonly slots: {
+    seal: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
     mesh: THREE.InstancedMesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
     pattern: Pattern;
     age: number;
@@ -74,8 +79,44 @@ export class SpellArt {
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.visible = false;
       mesh.frustumCulled = false;
-      scene.add(mesh);
+      const seal = new THREE.Mesh(
+        this.sealDisc,
+        new THREE.ShaderMaterial({
+          uniforms: {
+            tint: { value: new THREE.Color() },
+            age: { value: 0 },
+            rays: { value: 6 },
+            inward: { value: 0 },
+          },
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          toneMapped: false,
+          vertexShader: `varying vec2 coord;
+          void main(){coord=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+          fragmentShader: `varying vec2 coord;
+          uniform vec3 tint;
+          uniform float age, rays, inward;
+          float stroke(float x,float w){return 1.-smoothstep(w,w+max(.007,fwidth(x)),abs(x));}
+          void main(){
+            float dist=length(coord);
+            float pulse=mix(age,1.-age,inward);
+            float a=atan(coord.y,coord.x)+pulse*.6;
+            float front=.34+.54*(1.-pow(1.-pulse,3.));
+            float spokes=abs(cos(a*rays*.5));
+            float band=stroke(dist-front,.009)+.48*stroke(dist-front*.88,.006);
+            float points=stroke(abs(dist-front)+spokes*.19-.085,.009);
+            float dust=stroke(dist-front*.72,.015)*step(.62,sin(a*rays*4.));
+            float aura=.4*exp(-11.*abs(dist-front))+.17*(1.-smoothstep(.1,front,dist));
+            gl_FragColor=vec4(tint,(band+points+dust+aura)*(1.-age*age)*.89);
+            #include <colorspace_fragment>
+          }`,
+        }),
+      );
+      seal.visible = false;
+      scene.add(mesh, seal);
       return {
+        seal,
         mesh,
         pattern: PATTERNS.fire,
         age: 0,
@@ -95,6 +136,18 @@ export class SpellArt {
     slot.size = size;
     slot.seed = this.cursor * 2.39996;
     slot.color.set(utilityColors[name] ?? elementColor(name as ElementId));
+    const seal = slot.seal;
+    seal.position.set(x, 0.105, z);
+    seal.scale.setScalar(size * 0.57);
+    seal.material.uniforms.tint.value.copy(slot.color);
+    seal.material.uniforms.rays.value = Math.min(
+      12,
+      Math.max(3, pattern.count),
+    );
+    seal.material.uniforms.inward.value =
+      pattern.motion === "implosion" ? 1 : 0;
+    seal.material.uniforms.age.value = 0;
+    seal.visible = quality >= 0.65;
     const mesh = slot.mesh;
     mesh.geometry = this.geometries[pattern.shape];
     mesh.count = Math.max(2, Math.round(pattern.count * quality));
@@ -114,6 +167,8 @@ export class SpellArt {
       const { mesh, pattern, size } = slot;
       if (!mesh.visible) continue;
       const t = (slot.age += dt) / pattern.life;
+      slot.seal.visible = slot.seal.visible && !reduced && t < 1;
+      slot.seal.material.uniforms.age.value = t;
       if (t >= 1) {
         mesh.visible = false;
         continue;
@@ -169,7 +224,10 @@ export class SpellArt {
     }
   }
   dispose() {
-    for (const { mesh } of this.slots) {
+    this.sealDisc.dispose();
+    for (const { mesh, seal } of this.slots) {
+      seal.removeFromParent();
+      seal.material.dispose();
       mesh.removeFromParent();
       mesh.material.dispose();
       mesh.dispose();

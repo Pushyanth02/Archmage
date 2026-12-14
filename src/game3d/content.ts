@@ -2148,8 +2148,17 @@ export function hexNum(css) {
 /** Canonical game version (crash snapshots, save diagnostics, README sync).
     Keep in lockstep with src/lib/site.ts SITE_VERSION and the llms.txt
     copy — machine-checked on every CI run by scripts/validate-web.ts. */
-export const GAME_VERSION = "3.5.0";
+export const GAME_VERSION = "3.6.0";
 export const CHANGELOG = [{
+  version: "3.6.0",
+  name: "Astral Citadel",
+  date: "2026-12-13",
+  notes: [
+    "A moonlit citadel welcomes the apprentice. The new menu keeps solo play, party rooms and the tutorial within reach.",
+    "Practice movement, casting, switching spells and blinking against a training knight before entering the first wave.",
+    "New creature art, five tyrants, ten arena surfaces and animated elemental seals carry the citadel into battle."
+  ]
+}, {
   version: "3.5.0",
   name: "One Loading Screen",
   date: "2026-12-10",

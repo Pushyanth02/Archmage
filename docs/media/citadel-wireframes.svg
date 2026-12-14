@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc">
+<title id="title">Archmage · Astral Citadel screen wireframes</title>
+<desc id="desc">Desktop and portrait title menus, desktop combat HUD and phone tutorial. Vitals stay in the upper left, actions sit along the bottom, and the player and target stay visible in the middle.</desc>
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#e2e5eb"/></pattern>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#c8ceda"/></pattern>
+</defs>
+<rect width="1440" height="1100" fill="#f0f2f6"/>
+<g font-family="Arial, sans-serif">
+<text x="50" y="51" text-anchor="start" fill="#26755e" font-size="16" font-weight="700">ARCHMAGE    /    ASTRAL CITADEL</text>
+<text x="50" y="95" text-anchor="start" fill="#28374d" font-size="36" font-weight="700">Menu and combat layouts</text>
+<text x="1390" y="92" text-anchor="end" fill="#62718a" font-size="16" font-weight="700">INTERFACE STUDY     •     3.6</text>
+<text x="50" y="141" text-anchor="start" fill="#28374d" font-size="18" font-weight="700">01    Desktop menu   ·   1440 × 900</text>
+<g transform="translate(50,158)">
+<rect x="0" y="0" width="626" height="390" rx="14" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<rect width="626" height="390" rx="14" fill="url(#grid)" />
+<rect x="17" y="17" width="111" height="31" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="72.5" y="37.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Profile</text>
+<rect x="393" y="17" width="106" height="31" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="446" y="37.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Glyphs</text>
+<rect x="508" y="17" width="100" height="31" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="558" y="37.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Settings</text>
+<rect x="330" y="65" width="276" height="246" rx="7" fill="url(#hatch)" stroke="#60718b" stroke-width="1.4"/>
+<rect x="375" y="172" width="183" height="37" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="466.5" y="195.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Apprentice artwork</text>
+<text x="165" y="129" text-anchor="middle" fill="#31405a" font-size="29" font-weight="700">ARCHMAGE</text>
+<rect x="49" y="155" width="232" height="39" rx="7" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="165" y="179.12" text-anchor="middle" fill="white" font-size="14" font-weight="700">Play</text>
+<rect x="49" y="202" width="232" height="38" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="165" y="225.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Online Party  ·  2–4</text>
+<rect x="49" y="249" width="232" height="32" rx="7" fill="#daefe9" stroke="#387461" stroke-width="1.4"/>
+<text x="165" y="269.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Tutorial</text>
+<rect x="22" y="299" width="284" height="36" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="164" y="321.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Vault     /     Runes     /     Codex</text>
+<rect x="425" y="324" width="181" height="28" rx="6" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="515.5" y="341.96" text-anchor="middle" fill="#33455c" font-size="12" font-weight="700">Seed   ·   Reroll   ·   Copy</text>
+<text x="20" y="373" text-anchor="start" fill="#28374d" font-size="13" font-weight="400">Personal bests</text>
+<text x="606" y="373" text-anchor="end" fill="#465471" font-size="13" font-weight="400">Terms     Privacy     Version</text>
+</g>
+<text x="720" y="141" text-anchor="start" fill="#28374d" font-size="18" font-weight="700">02    Portrait</text>
+<g transform="translate(720,158)">
+<rect x="0" y="0" width="182" height="390" rx="14" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<rect width="182" height="390" rx="14" fill="url(#grid)" />
+<rect x="9" y="12" width="66" height="24" rx="4" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="42" y="27.63" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Profile</text>
+<rect x="88" y="12" width="85" height="24" rx="4" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="130.5" y="27.63" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Tools</text>
+<rect x="9" y="44" width="164" height="110" rx="4" fill="url(#hatch)" stroke="#60718b" stroke-width="1.4"/>
+<text x="91" y="102.96" text-anchor="middle" fill="#33455c" font-size="12" font-weight="700">Artwork</text>
+<text x="91" y="185" text-anchor="middle" fill="#31405a" font-size="19" font-weight="700">ARCHMAGE</text>
+<rect x="15" y="201" width="152" height="32" rx="4" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="91" y="220.96" text-anchor="middle" fill="white" font-size="12" font-weight="700">Play</text>
+<rect x="15" y="239" width="152" height="31" rx="4" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="91" y="258.46" text-anchor="middle" fill="#33455c" font-size="12" font-weight="700">Online Party</text>
+<rect x="15" y="276" width="152" height="25" rx="4" fill="#daefe9" stroke="#387461" stroke-width="1.4"/>
+<text x="91" y="292.13" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Tutorial</text>
+<rect x="8" y="309" width="166" height="28" rx="4" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="91" y="326.63" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Vault   /   Runes   /   Codex</text>
+<rect x="36" y="343" width="110" height="22" rx="4" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="91" y="357.63" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Seed tools</text>
+<text x="91" y="381" text-anchor="middle" fill="#465471" font-size="10" font-weight="400">Terms     Privacy     Version</text>
+</g>
+<text x="949" y="177" text-anchor="start" fill="#28374d" font-size="22" font-weight="700">Paths into the game</text>
+<rect x="949" y="211" width="134" height="30" rx="7" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="1016" y="230.62" text-anchor="middle" fill="white" font-size="14" font-weight="700">Play</text>
+<text x="949" y="267" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">Start with the current seed.</text>
+<text x="949" y="291" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">The combat view opens on wave one.</text>
+<rect x="949" y="326" width="134" height="30" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="1016" y="345.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Online Party</text>
+<text x="949" y="382" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">Choose a name, then host or join by code.</text>
+<text x="949" y="406" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">The host starts when everyone is ready.</text>
+<rect x="949" y="441" width="134" height="30" rx="7" fill="#daefe9" stroke="#387461" stroke-width="1.4"/>
+<text x="1016" y="460.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Tutorial</text>
+<text x="949" y="497" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">Practice against a stationary knight.</text>
+<text x="949" y="521" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">Skip or finish to start a fresh run.</text>
+<text x="50" y="612" text-anchor="start" fill="#28374d" font-size="18" font-weight="700">03    Combat HUD   ·   1280 × 720</text>
+<g transform="translate(50,629)">
+<rect x="0" y="0" width="642" height="361" rx="14" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<rect width="642" height="361" rx="14" fill="url(#grid)" />
+<rect x="12" y="12" width="152" height="63" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="88" y="48.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Vitals  /  Surge</text>
+<rect x="202" y="12" width="238" height="35" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="321" y="34.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Act  ·  Wave</text>
+<rect x="202" y="53" width="238" height="32" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="321" y="73.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Boss health</text>
+<rect x="514" y="12" width="116" height="37" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="572" y="35.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Score</text>
+<rect x="514" y="55" width="116" height="72" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="572" y="95.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Minimap</text>
+<rect x="514" y="133" width="116" height="44" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="572" y="159.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Goals</text>
+<circle cx="321" cy="190" r="84" stroke="#8090a6" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+<circle cx="321" cy="190" r="63" stroke="#8090a6" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+<rect x="291" y="175" width="60" height="30" rx="15" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="321" y="193.96" text-anchor="middle" fill="white" font-size="12" font-weight="700">Mage</text>
+<rect x="404" y="103" width="78" height="47" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="443" y="131.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Boss</text>
+<rect x="129" y="297" width="65" height="42" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="161.5" y="322.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Blink</text>
+<rect x="203" y="289" width="73" height="50" rx="7" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="239.5" y="318.62" text-anchor="middle" fill="white" font-size="14" font-weight="700">Slot 1</text>
+<rect x="285" y="289" width="73" height="50" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="321.5" y="318.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Slot 2</text>
+<rect x="367" y="289" width="73" height="50" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="403.5" y="318.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Slot 3</text>
+<rect x="450" y="297" width="65" height="42" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="482.5" y="322.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Surge</text>
+<text x="321" y="354" text-anchor="middle" fill="#475872" font-size="12" font-weight="400">Keyboard hints</text>
+</g>
+<text x="743" y="612" text-anchor="start" fill="#28374d" font-size="18" font-weight="700">04    Touch lesson   ·   844 × 390</text>
+<g transform="translate(743,629)">
+<rect x="0" y="0" width="647" height="299" rx="14" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<rect width="647" height="299" rx="14" fill="url(#grid)" />
+<rect x="12" y="12" width="151" height="54" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="87.5" y="43.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Vitals</text>
+<rect x="276" y="12" width="358" height="62" rx="7" fill="#daefe9" stroke="#387461" stroke-width="1.4"/>
+<text x="289" y="37" text-anchor="start" fill="#28374d" font-size="14" font-weight="700">3 / 4     Change elements</text>
+<text x="289" y="58" text-anchor="start" fill="#28374d" font-size="13" font-weight="400">Cycle a spell, then cast again.</text>
+<rect x="555" y="26" width="68" height="33" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="589" y="47.12" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">Skip</text>
+<circle cx="76" cy="227" r="52" stroke="#8090a6" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+<text x="76" y="232" text-anchor="middle" fill="#3b4d63" font-size="14" font-weight="700">Move</text>
+<circle cx="319" cy="163" r="54" stroke="#8090a6" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+<rect x="289" y="149" width="60" height="30" rx="15" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="319" y="167.96" text-anchor="middle" fill="white" font-size="12" font-weight="700">Mage</text>
+<rect x="382" y="103" width="69" height="32" rx="7" fill="#fff" stroke="#60718b" stroke-width="1.4"/>
+<text x="416.5" y="122.96" text-anchor="middle" fill="#33455c" font-size="12" font-weight="700">Knight</text>
+<rect x="236" y="244" width="51" height="44" rx="7" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="261.5" y="270.62" text-anchor="middle" fill="white" font-size="14" font-weight="700">S1</text>
+<rect x="296" y="244" width="51" height="44" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="321.5" y="270.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">S2</text>
+<rect x="356" y="244" width="51" height="44" rx="7" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="381.5" y="270.62" text-anchor="middle" fill="#33455c" font-size="14" font-weight="700">S3</text>
+<rect x="571" y="220" width="64" height="64" rx="32" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="603" y="256.62" text-anchor="middle" fill="white" font-size="14" font-weight="700">Cast</text>
+<rect x="511" y="231" width="49" height="49" rx="25" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="535.5" y="259.13" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Volley</text>
+<rect x="580" y="163" width="47" height="47" rx="24" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="603.5" y="190.13" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Blink</text>
+<rect x="510" y="173" width="49" height="49" rx="25" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="534.5" y="201.13" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Surge</text>
+<rect x="453" y="218" width="46" height="46" rx="23" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="476" y="244.63" text-anchor="middle" fill="#33455c" font-size="11" font-weight="700">Cycle</text>
+</g>
+<text x="743" y="962" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">Handedness mirrors the movement and action zones.</text>
+<text x="743" y="987" text-anchor="start" fill="#28374d" font-size="16" font-weight="400">The lesson replaces the wave, minimap and goals.</text>
+<rect x="50" y="1031" width="24" height="20" rx="3" fill="#344761" stroke="#60718b" stroke-width="1.4"/>
+<text x="84" y="1046" text-anchor="start" fill="#28374d" font-size="15" font-weight="400">Primary action or focus</text>
+<rect x="323" y="1031" width="24" height="20" rx="3" fill="#dbe4f0" stroke="#60718b" stroke-width="1.4"/>
+<text x="357" y="1046" text-anchor="start" fill="#28374d" font-size="15" font-weight="400">Secondary control or status</text>
+<rect x="641" y="1031" width="24" height="20" rx="3" fill="#daefe9" stroke="#387461" stroke-width="1.4"/>
+<text x="675" y="1046" text-anchor="start" fill="#28374d" font-size="15" font-weight="400">Guidance</text>
+<text x="1390" y="1046" text-anchor="end" fill="#465471" font-size="14" font-weight="400">All dimensions in CSS pixels. Diagrams are schematic.</text>
+</g>
+</svg>

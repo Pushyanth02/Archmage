@@ -10,17 +10,17 @@
    mount. This module imports NO engine code; the assets import is
    data-only (manifest pack credits, P2-6). */
 
-import { useState, useEffect, useSyncExternalStore, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Copy, Dices, DoorOpen, Gamepad2, House, Infinity as InfinityIcon, Play, RotateCcw, Shuffle, Skull, Swords, Users } from "lucide-react";
-import { PxPanel, PxDiamond, PxFiligree, PxHeader, PxHexButton, PxStarInArch } from "@/components/game3d/pixel";
+import { Check, Settings, Volume2, VolumeX, BookOpen, Copy, Dices, DoorOpen, House, Infinity as InfinityIcon, Play, RotateCcw, Skull, Swords, Users } from "lucide-react";
+import { PxPanel, PxDiamond, PxHeader } from "@/components/game3d/pixel";
 import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/components/game3d/RiftScreen";
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
 import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
 import { useRiftStore, peekSlots } from "@/game3d/store";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
-import { ACTS, computeBonuses, RELIQUARY, RELIQUARY_MAX_LEVEL, reliquaryCost, SPELL_ORDER, ALL_PAIRS, comboKey, COMBOS, SPELLS, ELITE_ORDER, ELITE_DEFS, ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, CHANGELOG, GAME_VERSION, MERCY_MAX_TIER, mercyTierBase, VICTORY_WAVE, TERRAINS, biomeDeckFor, PALETTE_IDS, PALETTE_LABELS, elementColor, elementGlow, DEFAULT_SETTINGS, type ReliquaryKey, type GameSettings } from "@/game3d/content";
+import { ACTS, computeBonuses, RELIQUARY, RELIQUARY_MAX_LEVEL, reliquaryCost, SPELL_ORDER, ALL_PAIRS, comboKey, COMBOS, SPELLS, ELITE_ORDER, ELITE_DEFS, ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, CHANGELOG, GAME_VERSION, MERCY_MAX_TIER, mercyTierBase, VICTORY_WAVE, TERRAINS, PALETTE_IDS, PALETTE_LABELS, elementColor, elementGlow, DEFAULT_SETTINGS, type ReliquaryKey, type GameSettings } from "@/game3d/content";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -34,6 +34,7 @@ export
 /*  the ui bridge — GameShell assigns real handlers at mount           */
 /* ------------------------------------------------------------------ */
 const ui = {
+  onTutorial: (_seed: string) => {},
   onStartRun: (_seed: string) => {},
   onGameOverRetry: (_seed: string) => {},
   onGameOverMenu: () => {},
@@ -275,13 +276,13 @@ function TouchRow({ badge, label }: { badge: string; label: string }) {
   );
 }
 
-function MenuContent({onParty}:{onParty:()=>void}) {
-  const seed = useRiftStore(s => s.seed);
-  const meta = useRiftStore(s => s.meta);
-  const setSeed = useRiftStore(s => s.setSeed);
-  const randomizeSeed = useRiftStore(s => s.randomizeSeed);
-  const setScreen = useRiftStore(s => s.setScreen);
-  const openSettings = useRiftStore(s => s.openSettings);
+function MenuContent({ onParty }: { onParty: () => void }) {
+  const seed = useRiftStore((s) => s.seed);
+  const meta = useRiftStore((s) => s.meta);
+  const setSeed = useRiftStore((s) => s.setSeed);
+  const randomizeSeed = useRiftStore((s) => s.randomizeSeed);
+  const setScreen = useRiftStore((s) => s.setScreen);
+  const openSettings = useRiftStore((s) => s.openSettings);
   const [seedCopied, setSeedCopied] = useState(false);
   const [editingSeed, setEditingSeed] = useState(false);
   const isTouch = useIsTouch();
@@ -291,13 +292,24 @@ function MenuContent({onParty}:{onParty:()=>void}) {
     try {
       await navigator.clipboard.writeText(seed);
     } catch {
-      (document.getElementById("rift-seed") as HTMLInputElement | null)?.select();
+      setEditingSeed(true);
+      requestAnimationFrame(() =>
+        (
+          document.getElementById("rift-seed") as HTMLInputElement | null
+        )?.select(),
+      );
+      return;
     }
     setSeedCopied(true);
     window.setTimeout(() => setSeedCopied(false), 1400);
   };
   /* the rift level — lifetime progress from real meta */
-  const xp = meta.totalKills * 2 + meta.bestWave * 30 + meta.combosFound.length * 120 + meta.victories * 800 + meta.runs * 40;
+  const xp =
+    meta.totalKills * 2 +
+    meta.bestWave * 30 +
+    meta.combosFound.length * 120 +
+    meta.victories * 800 +
+    meta.runs * 40;
   const level = Math.floor(xp / 1000) + 1;
   const xpPct = Math.min(100, (xp % 1000) / 10);
   const hover = () => sfx.hover();
@@ -307,201 +319,221 @@ function MenuContent({onParty}:{onParty:()=>void}) {
     ui.onStartRun(seed);
   };
 
+  const [lesson, setLesson] = useState(false);
+  const muted = useRiftStore((s) => s.meta.settings.muted);
+  const patchSettings = useRiftStore((s) => s.patchSettings);
+  const nav = [
+    { label: "Vault", icon: ICON.chest(), act: () => setScreen("reliquary") },
+    { label: "Runes", icon: RELIC.amulet(), act: () => setScreen("arcanum") },
+    { label: "Codex", icon: RELIC.grimoire(), act: () => setScreen("codex") },
+  ];
   return (
-    <motion.div
-      className="fixed inset-0 z-40 overflow-hidden bg-[#171321]"
+    <motion.main
+      className="citadel"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.45 } }}
-      transition={{ duration: 0.5 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.28 }}
     >
-      {/* Moonlit courtyard title illustration */}
       <PixelArenaBackdrop />
-      {/* readability veil + corner brackets + letterbox */}
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(23,19,33,0.25) 30%, rgba(23,19,33,0.88) 100%)" }} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-60">
-        <div className="rift-sigil-spin absolute left-1/2 top-1/2 h-[min(112vw,760px)] w-[min(112vw,760px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]" />
+      <div className="night-veil" />
+      <div className="stardust" aria-hidden>
+        {Array.from({ length: 24 }, (_, n) => (
+          <i
+            key={n}
+            style={{
+              left: ((n * 37) % 99) + "%",
+              top: ((n * 23) % 95) + "%",
+              animationDelay: -(n % 9) + "s",
+            }}
+          />
+        ))}
       </div>
-      <RuneCorners />
-      <LetterboxBars />
-      <div className="rift-scroll safe-x relative z-10 h-full overflow-y-auto">
-        <div className="font-body relative flex min-h-full flex-col items-center px-4 pb-8 pt-4 sm:pt-6">
-          {/* ---- top bar: player card left, currency cluster right ---- */}
-          <div className="flex w-full max-w-6xl flex-wrap items-start justify-between gap-x-3 gap-y-2">
-            <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
-              <PxPanel className="flex items-center gap-3 px-3 py-2">
-                <span aria-hidden className="relative block size-14 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#D9BA72] to-[#9E854F] p-[2px]">
-                  <span className="block size-full [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-[#241C33]">
-                    <img src={PORTRAIT.player()} alt="" width={56} height={56} draggable={false} className={cn(PIXELATED, "size-full object-cover")} />
-                  </span>
-                </span>
-                <span className="min-w-0">
-                  <span className="font-display block truncate text-base font-bold leading-tight text-[#EFEAF7]">Archmage</span>
-                  <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D9BA72]">Lv. {level}</span>
-                  <span className="mt-1 block h-1.5 w-32 overflow-hidden rounded-full border border-[#3D3152] bg-[#140E1D]">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-[#A991F7] to-[#E8D6FF]" style={{ width: `${xpPct}%` }} />
-                  </span>
-                </span>
-              </PxPanel>
-            </motion.div>
-            <motion.div className="flex items-center gap-2" initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28, duration: 0.5 }}>
-              <CurrencyCluster shards={meta.shards} score={meta.bestScore} />
-            </motion.div>
+      <header className="citadel-top">
+        <div className="profile">
+          <div className="profile-icon">
+            <img src={PORTRAIT.player()} alt="" />
           </div>
-
-          {/* ---- title block ---- */}
-          <div className="mt-4 flex flex-col items-center sm:mt-8">
-            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }}>
-              <PxStarInArch className="h-14 w-auto drop-shadow-[0_0_14px_rgba(248,231,191,0.35)] sm:h-16" />
-            </motion.div>
-            <motion.h2
-              className="font-display px-gold-text mt-1 text-[clamp(54px,10vw,118px)] font-black leading-none tracking-[0.06em]"
-              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ delay: 0.45, duration: 0.8, ease: [0.22, 0.9, 0.3, 1] }}
-            >
-              ARCHMAGE
-            </motion.h2>
-            <motion.div className="mt-2 flex items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.65, duration: 0.5 }}>
-              <PxFiligree width="w-14 sm:w-24" />
-              <span className="text-[clamp(12px,1.6vw,16px)] font-bold uppercase tracking-[0.5em] text-[#E8D6FF] [text-shadow:0_0_16px_rgba(169,145,247,0.45)]">Riftbound</span>
-              <PxFiligree width="w-14 sm:w-24" />
-            </motion.div>
-            <motion.div className="mt-2 flex items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.78, duration: 0.4 }} aria-label={`Version ${GAME_VERSION} — ${CHANGELOG[0].name}`}>
-              <span className="border border-[#D9BA72]/60 bg-[#241C33]/80 px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.24em] text-[#D9BA72]">Version {GAME_VERSION}</span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#A991F7]">{CHANGELOG[0].name}</span>
-            </motion.div>
+          <div>
+            <b>Archmage</b>
+            <span>
+              Level {level}{" "}
+              <progress value={xpPct} max="100" aria-label="Level progress" />
+            </span>
           </div>
-
-          {/* ---- the two rift calls ---- */}
-          <div className="mt-6 flex w-full max-w-3xl flex-col items-stretch justify-center gap-7 sm:mt-10 sm:flex-row sm:items-center sm:gap-10">
-            <motion.div className="w-full sm:max-w-[300px]" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.5 }}>
-              <PxHexButton glow="gold" className="px-breathe w-full" tabIcon={<img src={RELIC.staff("storm")} alt="" width={26} height={26} draggable={false} className={cn(PIXELATED, "size-[26px]")} />} onClick={startRun} onMouseEnter={hover}>
-                Play
-              </PxHexButton>
-            </motion.div>
-            <motion.div className="w-full sm:max-w-[300px]" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.5 }}>
-              <PxHexButton
-                glow="violet"
-                className="w-full"
-                tabIcon={<img src={assetPath("/assets/v31/icons/school_vortex.png")} alt="" width={26} height={26} draggable={false} className={cn(PIXELATED, "size-[26px]")} />}
-                onClick={() => { sfx.click(); onParty(); }}
-                onMouseEnter={hover}
-              >
-                Online Party
-              </PxHexButton>
-            </motion.div>
-          </div>
-          {/* ---- seed plate ---- */}
-          <motion.div className="mt-5 flex flex-wrap items-center justify-center gap-2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.4 }}>
-            <PxPanel className="flex items-center gap-2.5 px-4 py-2">
-              <img src={ICON.crystal()} alt="" width={18} height={18} draggable={false} className={cn(PIXELATED, "size-[18px]")} />
-              {editingSeed ? (
-                <input
-                  id="rift-seed"
-                  value={seed}
-                  onChange={e => setSeed(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === "Enter") { setEditingSeed(false); sfx.click(); }
-                    if (e.key === "Escape") setEditingSeed(false);
-                  }}
-                  onBlur={() => setEditingSeed(false)}
-                  autoFocus
-                  spellCheck={false}
-                  maxLength={24}
-                  className="w-36 border border-[#A991F7]/40 bg-[#140E1D]/90 px-2 py-0.5 text-center font-mono text-sm font-bold tracking-widest tabular-nums text-[#F8E7BF] outline-none focus:border-[#D9BA72]"
-                />
-              ) : (
-                <button className="flex min-h-11 items-center text-sm tracking-wider" title="Click to edit the seed" onClick={() => { sfx.click(); setEditingSeed(true); }}>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9E93B5]">Seed:</span>
-                  <span className="ml-1.5 font-mono font-bold tabular-nums tracking-widest text-[#EFEAF7]">{seed}</span>
-                </button>
-              )}
-              <button className="flex size-8 items-center justify-center rounded-md border border-[#D9BA72]/50 text-[#D9BA72] transition-colors hover:border-[#D9BA72]" title="Copy this seed — paste it back any time to replay the same rift" aria-label="Copy seed" onClick={copySeed}>
-                {seedCopied ? <span className="text-[9px] font-black uppercase tracking-widest text-[#58D6C2]">Copied</span> : <Copy className="size-3.5" />}
-              </button>
-              <button className="flex size-8 items-center justify-center rounded-md border border-[#D9BA72]/50 text-[#D9BA72] transition-colors hover:border-[#D9BA72]" title="Reroll — draws a fresh seed for the NEXT run only" aria-label="Reroll seed" onClick={() => { sfx.click(); randomizeSeed(); }}>
-                <Shuffle className="size-3.5" />
-              </button>
-            </PxPanel>
-          </motion.div>
-          {isTouch ? (
-            <p className="mt-3 text-center text-[10px] uppercase tracking-[0.22em] text-white/60 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">One tap — fullscreen · landscape · the rift</p>
-          ) : (
-            <p className="mt-3 text-center text-[10px] uppercase tracking-[0.22em] text-white/60 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">WASD move · LMB cast · RMB volley · Space blink · F surge</p>
-          )}
-
-          {/* ---- bottom nav + records + legal ---- */}
-          <motion.div className="mt-auto w-full pt-8" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.15, duration: 0.45 }}>
-            <div className="mx-auto flex w-full max-w-3xl flex-wrap items-stretch justify-center gap-2.5 sm:gap-3.5">
-              {[
-                { label: "Vault", icon: ICON.chest(), act: () => setScreen("reliquary"), title: "The Vault — permanent upgrades bought with aether glyphs" },
-                { label: "Runes", icon: RELIC.amulet(), act: () => setScreen("arcanum"), title: "The Runes — spellbook, resonances and the bestiary" },
-                { label: "Codex", icon: RELIC.grimoire(), act: () => setScreen("codex"), title: "The Codex — how to play and what changed" },
-                { label: "Settings", icon: RELIC.tome(), act: () => openSettings(), title: "Settings — audio, visuals, controls, data" },
-              ].map(item => (
-                <button
-                  key={item.label}
-                  onClick={() => { sfx.click(); item.act(); }}
-                  onMouseEnter={hover}
-                  className="px-panel px-corners flex min-h-11 flex-1 basis-32 items-center justify-center gap-2 px-4 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#D9BA72] transition-all hover:-translate-y-0.5 hover:text-[#F8E7BF] sm:text-[13px]"
-                  title={item.title}
-                >
-                  <img src={item.icon} alt="" width={20} height={20} draggable={false} className={cn(PIXELATED, "size-5")} />
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            {/* records — subtle lifetime strip under the nav */}
-            <div className="mx-auto mt-3 flex w-full max-w-2xl flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-[#9E93B5]" aria-label="Lifetime records">
-              <span><span className="font-mono font-bold tabular-nums text-[#D9BA72]">{meta.bestWave}</span> best wave</span>
-              <PxDiamond small className="opacity-50" />
-              <span><span className="font-mono font-bold tabular-nums text-[#D9BA72]">{meta.runs}</span> trials</span>
-              <PxDiamond small className="opacity-50" />
-              <span><span className="font-mono font-bold tabular-nums text-[#D9BA72]">{meta.combosFound.length}</span> resonances</span>
-              {meta.victories > 0 && (
-                <>
-                  <PxDiamond small className="opacity-50" />
-                  <span><span className="font-mono font-bold tabular-nums text-[#D9BA72]">{meta.victories}</span> seals</span>
-                </>
-              )}
-            </div>
-            {/* legal footer */}
-            <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[9px] uppercase tracking-[0.18em]">
-              <button onClick={() => setLegal("terms")} className="min-h-11 px-2 py-1 font-bold text-white/40 transition-colors hover:text-[#D9BA72] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BA72]">Terms of Service</button>
-              <span aria-hidden className="text-white/20">·</span>
-              <button onClick={() => setLegal("privacy")} className="min-h-11 px-2 py-1 font-bold text-white/40 transition-colors hover:text-[#D9BA72] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BA72]">Privacy Policy</button>
-            </div>
-          </motion.div>
         </div>
+        <div className="tools">
+          <span title="Aether glyphs">
+            <img alt="Glyphs" src={ICON.crystal()} />
+            {meta.shards.toLocaleString()}
+          </span>
+          <button
+            onClick={() => patchSettings({ muted: !muted })}
+            aria-label={muted ? "Enable sound" : "Mute sound"}
+          >
+            {muted ? <VolumeX /> : <Volume2 />}
+          </button>
+          <button onClick={openSettings} aria-label="Settings">
+            <Settings />
+          </button>
+        </div>
+      </header>
+      <div className="citadel-center">
+        <div className="citadel-title">
+          <div className="astral-mark" aria-hidden>
+            <i />
+            <span>✦</span>
+            <i />
+          </div>
+          <h2>Archmage</h2>
+          <div className="subtitle">Riftbound</div>
+        </div>
+        <div className="entry">
+          <button
+            className="rift-call solo"
+            onMouseEnter={hover}
+            onClick={startRun}
+            aria-label="Play"
+          >
+            <Swords />
+            <span>Play</span>
+            <i aria-hidden>✦</i>
+          </button>
+          <button
+            className="rift-call co-op"
+            onMouseEnter={hover}
+            onClick={() => {
+              sfx.click();
+              onParty();
+            }}
+            aria-label="Online Party"
+          >
+            <Users />
+            <span>Online Party</span>
+            <small>2–4</small>
+          </button>
+          <button className="learn" onClick={() => setLesson(true)}>
+            <BookOpen />
+            Tutorial
+          </button>
+        </div>
+        <nav className="library" aria-label="Collections">
+          {nav.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => {
+                sfx.click();
+                item.act();
+              }}
+            >
+              <img src={item.icon} alt="" />
+              {item.label}
+            </button>
+          ))}
+        </nav>
       </div>
-      <div className="safe-b safe-x pointer-events-none absolute bottom-2 right-3 z-30 font-mono text-[9px] uppercase tracking-[0.25em] tabular-nums text-white/40">v{GAME_VERSION} · {CHANGELOG[0].name}</div>
-      <LegalDialog which={legal} onClose={() => setLegal(null)} onSwitch={setLegal} />
-    </motion.div>
+      <div className="seed-line">
+        {editingSeed ? (
+          <input
+            aria-label="Rift seed"
+            id="rift-seed"
+            autoFocus
+            maxLength={32}
+            value={seed}
+            onChange={(e) => setSeed(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === "Escape")
+                e.currentTarget.blur();
+            }}
+            onBlur={() => {
+              if (!seed.trim()) randomizeSeed();
+              setEditingSeed(false);
+            }}
+          />
+        ) : (
+          <button aria-label="Edit seed" onClick={() => setEditingSeed(true)}>
+            Seed <strong>{seed}</strong>
+          </button>
+        )}
+        <button aria-label="Reroll seed" onClick={randomizeSeed}>
+          <Dices />
+        </button>
+        <button aria-label="Copy seed" onClick={copySeed}>
+          {seedCopied ? <Check /> : <Copy />}
+        </button>
+      </div>
+      <footer className="citadel-bottom">
+        <div>
+          <span>
+            Best wave <b>{meta.bestWave}</b>
+          </span>
+          <span>
+            High score <b>{meta.bestScore.toLocaleString()}</b>
+          </span>
+        </div>
+        <div>
+          <button onClick={() => setLegal("terms")}>Terms of Service</button>
+          <button onClick={() => setLegal("privacy")}>Privacy Policy</button>
+          <span title={CHANGELOG[0].name}>v{GAME_VERSION}</span>
+        </div>
+      </footer>
+      <Dialog open={lesson} onOpenChange={setLesson}>
+        <DialogContent className="max-h-[92dvh] overflow-y-auto border-amber-300/40 bg-[#09142a] text-[#fff0c9] sm:max-w-md">
+          <DialogTitle className="font-display text-2xl">
+            First spell lesson
+          </DialogTitle>
+          <DialogDescription className="text-[#bbcde5]">
+            Practice in the courtyard before the first wave. Follow the prompts
+            to move, cast, change spells and blink.
+          </DialogDescription>
+          <div className="flex justify-evenly">
+            {(["fire", "ice", "lightning"] as const).map((el) => (
+              <div key={el} className="text-center">
+                <img
+                  className="mx-auto mb-1 size-14"
+                  src={elementIcon(el)}
+                  alt=""
+                />
+                <b>{SPELLS[el].name}</b>
+                <small className="block text-[#bbcde5]">
+                  {
+                    {
+                      fire: "Burn groups",
+                      ice: "Slow a line",
+                      lightning: "Chain hits",
+                    }[el]
+                  }
+                </small>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-[#c1d5ec]">
+            {isTouch
+              ? "Move with the stick. Hold Cast to target a nearby enemy."
+              : "Move with WASD. Aim with the pointer and hold the left mouse button to cast."}{" "}
+            Cast two different elements within 1.5 seconds to trigger a
+            resonance.
+          </p>
+          <button
+            className="rift-call solo"
+            onClick={() => {
+              setLesson(false);
+              sfx.resume();
+              ui.onTutorial(seed);
+            }}
+          >
+            Start tutorial
+          </button>
+        </DialogContent>
+      </Dialog>
+      <LegalDialog
+        which={legal}
+        onClose={() => setLegal(null)}
+        onSwitch={setLegal}
+      />
+    </motion.main>
   );
 }
-/** Rune-frame corner brackets around the whole viewport. */
-function RuneCorners() {
-  const c = "pointer-events-none absolute size-10 border-[#D9BA72]/45";
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className={`${c} left-3 top-3 border-l-2 border-t-2`} />
-      <div className={`${c} right-3 top-3 border-r-2 border-t-2`} />
-      <div className={`${c} bottom-3 left-3 border-b-2 border-l-2`} />
-      <div className={`${c} bottom-3 right-3 border-b-2 border-r-2`} />
-    </div>
-  );
-}
-/** Cinematic letterbox bars — collapse in from full-bleed on load. */
-function LetterboxBars() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
-      <div className="rift-lb rift-lb-top absolute inset-x-0 top-0 h-6 bg-[#140E1D]" />
-      <div className="rift-lb rift-lb-bot absolute inset-x-0 bottom-0 h-6 bg-[#140E1D]" />
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /*  LEGAL — Terms of Service / Privacy Policy                          */
 /* ------------------------------------------------------------------ */

@@ -3,7 +3,7 @@ import { Sculpture } from "./sculpture";
 import type { ElementId } from "./content";
 
 const COATS: Record<string, number> = {
-  stormcaller: 0x6744ae,
+  stormcaller: 0x343677,
   pyromancer: 0xa83b33,
   cryomancer: 0x3c829e,
   aethermancer: 0x286b7c,
@@ -25,6 +25,7 @@ export class Apprentice {
   >;
   private readonly body = new THREE.Group();
   private readonly head = new THREE.Group();
+  private readonly scarf = new THREE.Group();
   private readonly arms: THREE.Group[] = [];
   private readonly legs: THREE.Group[] = [];
   private readonly coat: THREE.Mesh;
@@ -47,6 +48,30 @@ export class Apprentice {
     gear.round(0x388c9d, [0, 1.46, 0], [0.4, 0.13, 0.32]);
     gear.box(0x57c1bb, [0.21, 1.21, 0.28], [0.17, 0.42, 0.07], [0, 0, 0.2]);
     gear.box(BOOT, [-0.4, 0.86, 0.08], [0.18, 0.27, 0.25]);
+    gear.taper(0x127e89, [0, 1.43, 0], 0.46, 0.5, 0.14);
+    gear.box(GOLD, [0, 1.36, 0.41], [0.18, 0.18, 0.045], [0, 0, Math.PI / 4]);
+    gear.box(
+      0x75f3eb,
+      [0, 1.36, 0.443],
+      [0.095, 0.095, 0.03],
+      [0, 0, Math.PI / 4],
+    );
+    for (const side of [-1, 1]) {
+      gear.box(
+        GOLD,
+        [side * 0.18, 1.14, 0.344],
+        [0.045, 0.39, 0.05],
+        [0, side * 0.38, side * 0.15],
+      );
+      gear.taper(0xb18342, [side * 0.39, 1.38, 0], 0.12, 0.21, 0.15);
+    }
+    const silk = new Sculpture();
+    silk.box(0x147d91, [0, -0.2, -0.35], [0.24, 0.055, 0.82], [-0.53, 0, 0]);
+    silk.box(0x32c9b8, [0, -0.32, -0.93], [0.23, 0.05, 0.51], [0.32, 0, 0]);
+    silk.box(GOLD, [0, -0.28, -1.09], [0.24, 0.056, 0.065], [0.32, 0, 0]);
+    this.scarf.add(silk.mesh());
+    this.scarf.position.set(-0.17, 1.46, -0.32);
+    this.body.add(this.scarf);
     this.body.add(gear.mesh());
     this.body.add(this.head);
     this.head.position.y = 2;
@@ -129,6 +154,19 @@ export class Apprentice {
     band.taper(BOOT, [-0.035, 0.456, -0.01], 0.448, 0.508, 0.118, [0, 0, -0.1]);
     band.box(GOLD, [0.01, 0.462, 0.451], [0.178, 0.143, 0.045], [0, 0, -0.1]);
     band.box(INK, [0.01, 0.462, 0.48], [0.093, 0.067, 0.02]);
+    band.taper(GOLD, [-0.034, 0.54, -0.01], 0.427, 0.454, 0.033, [0, 0, -0.1]);
+    band.add(
+      new THREE.OctahedronGeometry(0.125),
+      0x73e4e2,
+      [0.02, 0.483, 0.516],
+      [0.7, 1, 0.34],
+    );
+    for (let n = 0; n < 6; n++)
+      band.round(
+        GOLD,
+        [Math.sin(n * 1.047) * 0.64, 0.405, Math.cos(n * 1.047) * 0.57],
+        [0.026, 0.027, 0.026],
+      );
     this.head.add(band.mesh());
     for (const sign of [-1, 1]) {
       const leg = new THREE.Group();
@@ -161,6 +199,13 @@ export class Apprentice {
     );
     staff.taper(GOLD, [0.2, 0.61, 0.1], 0.136, 0.078, 0.2);
     staff.taper(GOLD, [0.146, 0.01, 0.2], 0.068, 0.073, 0.1);
+    for (const sign of [-1, 1]) {
+      staff.taper(GOLD, [0.21 + sign * 0.18, 0.79, 0.1], 0.02, 0.061, 0.42, [
+        0,
+        0,
+        -sign * 0.41,
+      ]);
+    }
     this.arms[1].add(staff.mesh());
     this.crystal = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.18),
@@ -226,6 +271,11 @@ export class Apprentice {
       gait * 0.36 + (lift ? 0.32 : thrust ? 1.12 : 0.78) * cast,
       cast * (thrust ? 0 : 0.72),
       -0.17 - cast * (lift ? 0.95 : 0.25),
+    );
+    this.scarf.rotation.set(
+      0.22 * Math.abs(gait) + 0.08 * Math.sin(this.clock * 5),
+      0.32 + 0.21 * Math.sin(this.clock * 4),
+      0.11 * cast,
     );
     this.crystal.rotation.y = this.clock * 2.6;
   }

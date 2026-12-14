@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./citadel.css";
 import { Toaster } from "@/components/ui/toaster";
 import { assetPath } from "@/lib/asset-path";
 import {

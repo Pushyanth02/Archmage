@@ -3,8 +3,9 @@
 
 import { useRef, useState, useEffect } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { Crosshair, Repeat, Sparkles, Wind, Zap } from "lucide-react";
+import { Crosshair, Repeat, Zap } from "lucide-react";
 import type { InputState } from "@/game3d/types";
+import { ICON } from "@/game3d/palette";
 import { cn } from "@/lib/utils";
 
 /* ARCHMAGE: RIFTBOUND (3D Edition) — twin-thumb touch layer for mobile.
@@ -209,7 +210,7 @@ export function TouchControls({
         opacity: blinkCd >= 1 ? 1 : 0.4
       }} {...tapHandlers(() => {
         fireEdge(input, "blink");
-      })}>{<Wind className="size-6 text-[#43e8d8]" />}{<span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#43e8d8]/90">Blink</span>}</TouchButton>}{<TouchButton label="Surge" className={cn("border-white/10", surgeReady && "border-[#43e8d8]/70 shadow-[0_0_26px_rgba(67,232,216,0.35)]")} style={{
+      })}>{<img alt="" src={ICON.blink()} className="size-7" draggable={false} />}{<span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#43e8d8]/90">Blink</span>}</TouchButton>}{<TouchButton label="Surge" className={cn("border-white/10", surgeReady && "border-[#43e8d8]/70 shadow-[0_0_26px_rgba(67,232,216,0.35)]")} style={{
         right: `calc(${COL2} + ${SAFE_R})`,
         bottom: `calc(${EDGE} + var(--tc-cast) + 20px + ${SAFE_B})`,
         width: "var(--tc-btn)",
@@ -218,7 +219,7 @@ export function TouchControls({
         fireEdge(input, "surge");
       })}>{<svg viewBox="0 0 68 68" className="pointer-events-none absolute inset-0 -rotate-90">{<circle cx="34" cy="34" r="30" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="3" />}{<circle cx="34" cy="34" r="30" fill="none" stroke="#43e8d8" strokeWidth="3" strokeLinecap="round" strokeDasharray={2 * Math.PI * 30} strokeDashoffset={2 * Math.PI * 30 * (1 - Math.min(1, Math.max(0, surge)))} style={{
             filter: surgeReady ? "drop-shadow(0 0 6px #43e8d8)" : undefined
-          }} />}</svg>}{<Sparkles className={cn("relative size-6 text-[#43e8d8]", surgeReady && "animate-pulse")} />}{<span className="relative text-[8px] font-bold uppercase tracking-[0.2em] text-[#43e8d8]/90">Surge</span>}</TouchButton>}{<TouchButton label="Cycle spell" className="border-white/25" style={{
+          }} />}</svg>}{<img src={ICON.surge()} alt="" draggable={false} className={cn("relative size-7", surgeReady && "animate-pulse")} />}{<span className="relative text-[8px] font-bold uppercase tracking-[0.2em] text-[#43e8d8]/90">Surge</span>}</TouchButton>}{<TouchButton label="Cycle spell" className="border-white/25" style={{
         right: `calc(${COL2} + ${SAFE_R})`,
         bottom: `calc(${EDGE} + var(--tc-cast) + var(--tc-btn) + 34px + ${SAFE_B})`,
         width: "var(--tc-mini)",

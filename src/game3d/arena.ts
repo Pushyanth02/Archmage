@@ -604,10 +604,10 @@ function buildGround(c: ArenaCtx): THREE.Mesh {
   const texture = typeof document === "undefined" ? makeCobbleTexture(c.groundColor, c.colors.accent)
     : (preloadedFloorTexture(c.terrain) ?? makeCobbleTexture(c.groundColor, c.colors.accent));
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
   texture.magFilter = THREE.NearestFilter;
   texture.anisotropy = 4;
-  const tileScale = 35;
+  const tileScale = 22;
   const pos = geo.getAttribute("position");
   const uv = geo.getAttribute("uv");
   // planar world-space UVs (tile repeat already world-scaled in the texture)
@@ -627,7 +627,7 @@ function buildGround(c: ArenaCtx): THREE.Mesh {
     col[i * 3 + 2] = v;
   }
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.MeshStandardMaterial({ color: 0xfff5ff, map: texture, vertexColors: true, roughness: .95 });
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xfff5ff).multiplyScalar(1.44), emissive: 0x0d1020, map: texture, vertexColors: true, roughness: .95 });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
   mesh.matrixAutoUpdate = false;
@@ -1537,10 +1537,22 @@ export function buildArena(
   const moteAttr = new THREE.BufferAttribute(motePos, 3);
   moteGeom.setAttribute("position", moteAttr);
   moteGeom.setAttribute("color", new THREE.BufferAttribute(moteCol, 3));
+  // Soft point sprites keep the foreground drift distinct from spell debris.
+  // A tiny CPU-built alpha mask also works when canvas APIs are unavailable.
+  const mask = new Uint8Array(32 * 32 * 4);
+  for (let i = 0; i < 1024; i++) {
+    const r = Math.hypot(i % 32 - 15.5, Math.floor(i / 32) - 15.5) / 16;
+    const intensity = Math.max(0, 1 - r);
+    mask.set([255, 255, 255, 255 * intensity * intensity], i * 4);
+  }
+  const moteSprite = new THREE.DataTexture(mask, 32, 32);
+  moteSprite.magFilter = THREE.LinearFilter;
+  moteSprite.needsUpdate = true;
   const moteMat = new THREE.PointsMaterial({
+    map: moteSprite,
     color: 0xffffff,
     vertexColors: true,
-    size: 0.35,
+    size: 0.64,
     sizeAttenuation: true,
     transparent: true,
     opacity: 0.8,
