@@ -31,6 +31,8 @@ The Play badge opens the live release on GitHub Pages. To try this redesign, run
 
 All **35 enemy types and five bosses** use animated pixel art. The 35 monsters and five bosses use the OpenDuelyst roster. The mage uses KayKit animations and the new routes use Kenney scenery. See [asset sources and import instructions](docs/ASSETS.md) and the [development and test plan](docs/COMBAT-PLAN.md).
 
+Open **Trials** for 35 practice targets, discovered bosses, a three-slot spell editor, boss rush, four challenges and weekly seeds. Use **Pause → Loadout & timeline** to inspect recent combat, swap slots and choose an unlocked synergy. **Trials → Controls** offers remapping, toggle casting, touch layout, text scale and optional spoken event cues. See the [trial rules](docs/ROADMAP.md) and [sample data pack](docs/data-pack.json).
+
 Choose **Daily seed** for the same UTC date-based map as other players. Open **Settings → Data** from the menu to export progress or preview an import into an inactive slot. On the Pages build, **Save for offline play** downloads the solo game. Online rooms require a connection.
 
 **First time playing?** Choose **Tutorial** to practice against a stationary knight. Move while casting. Aim Ember at a group, use Frost to slow a line of attackers, or let Bolt jump between nearby enemies. Cast two different elements within 1.5 seconds to trigger a resonance. Save Blink for when enemies surround you.

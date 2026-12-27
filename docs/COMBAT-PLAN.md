@@ -38,3 +38,9 @@ Run `bun scripts/validate-routes.ts` to compare 100 seeds across three acts at l
 - Before merging, require the checks on the candidate commit and serve the Pages export at `/Archmage/`. Verify invite query strings, actual assets and tutorial completion. Compare host and guest at 320×568, 390×844, 640×360, 844×390, 920×570, 1280×720 and 1440×900. Test physical iOS and Android, keyboard and gamepad.
 - Before releasing changes to rendering or streaming, run a 30-minute four-player soak. Compare the same hardware and seed for frame-time percentiles, dropped video frames, memory and draw calls. Investigate any persistent growth or more than 10% slower p95 frames before release. This is a proposed regression budget.
 - Keep each art family or mechanic in a separate reversible change. If saves, party admission, solo boot or damage timing regress, stop rollout and restore the previous verified artifact. Build-time Pages flags require a new deployment.
+
+## Trial hall verification
+
+Use the [seed fixtures](../CONTRIBUTING.md#reproduce-a-fight) to isolate a target before reviewing the same pattern in a mixed wave. Each regular practice target first tries a clear position 9.5 units away. A blocked ring falls back to the arena spawn sweep. Bosses retain their safety distances. Trial modes have separate result handling. Practice, challenge and custom runs must not update campaign discoveries or currency.
+
+Validate the 130 ms tap buffer, 140 ms blink buffer, 110 ms impact throttle, reduced-effects setting and upgrades that alter aether. Vary frame rate and include fast press/release events between updates. Check that the boss health bar remains visible with Fateweaver active. Test swapping merged slots during a solo pause and confirm their cooldowns move with them.

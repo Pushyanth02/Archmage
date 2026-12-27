@@ -87,3 +87,9 @@ node scripts/check-offline.mjs
 ```
 
 Override `PAGES_TEST_URL` for a different offline test origin. The test uses an isolated browser profile, previews a save transfer, installs the game, disconnects, reloads, checks the mage and solo HUD, reconnects and removes the cache. Only Pages builds offer this feature. It requires HTTPS or localhost. Set `OFFLINE_PLAY=off` and rebuild to ship a worker that retires the previous installation on activation. Verify updates with all older tabs closed. Browser storage policies can evict offline files, so export valuable saves separately.
+
+## Trial hall release checks
+
+Run [the trials and soak checks](../scripts/README.md#trials-context-recovery-and-timing) against the same commit used for the multiplayer test. Verify a backup export, damaged file rejection, version 1 import, recovery copy, and storage failures. Check each of the four challenges and try to enter Boss rush on a fresh slot. Check a discovered boss in both practice and rush. Test context restoration during play and while paused. The optional local JSON pack has no network component.
+
+For a rollback, serve the last verified export with the same base path. Reinstall the cached version from Settings → Data if needed. Leave saves and recovery copies intact. Version 1 readers cannot read version 2 backups.
