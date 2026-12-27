@@ -5,6 +5,7 @@ import { useRef, useState, useEffect } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { Crosshair, Repeat, Zap } from "lucide-react";
 import type { InputState } from "@/game3d/types";
+import { stickScale } from "@/game3d/stride";
 import { ICON } from "@/game3d/palette";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +106,8 @@ export function TouchControls({
     const nx = len === 0 ? 0 : dx / len * clamped;
     const ny = len === 0 ? 0 : dy / len * clamped;
     // Screen up (dy < 0) → moveZ -1 (forward). Screen right → moveX +1.
-    setMove(input, nx / STICK_RADIUS, ny / STICK_RADIUS);
+    const gain = stickScale(len / STICK_RADIUS, 0.075) / STICK_RADIUS;
+    setMove(input, dx * gain, dy * gain);
     if (knobRef.current) knobRef.current.style.transform = `translate(${nx}px, ${ny}px)`;
   };
   const onStickDown = (e: ReactPointerEvent<HTMLDivElement>) => {

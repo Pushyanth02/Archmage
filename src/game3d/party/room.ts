@@ -5,6 +5,8 @@ import Peer, {
 } from "peerjs";
 import { idleInput, validInput, type PartyInput } from "../party-combat";
 
+const PROTOCOL = 2;
+const INCOMPATIBLE = "Party versions differ. Refresh the game on both devices.";
 const PREFIX = "archmage-rift-v1-";
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export type Member = { seat: number; name: string; ready: boolean };
@@ -13,6 +15,7 @@ export type RoomView = {
   limit: number;
   members: Member[];
   started: boolean;
+  notice?: string;
 };
 export type Field = {
   phase: string;
@@ -39,6 +42,7 @@ type Link = {
   member: Member;
   last: number;
   call?: MediaConnection;
+  calledAt?: number;
 };
 type Packet = Record<string, unknown>;
 function packet(value: unknown): value is Packet {
@@ -57,7 +61,7 @@ function createCode() {
     (n) => ALPHABET[n % ALPHABET.length],
   ).join("");
 }
-function options(): PeerOptions {
+function options(relay?: RTCIceServer): PeerOptions {
   const options: PeerOptions = {};
   const signal = process.env.NEXT_PUBLIC_PARTY_SIGNAL_URL;
   if (signal) {
@@ -71,6 +75,7 @@ function options(): PeerOptions {
     options.config = {
       iceServers: JSON.parse(process.env.NEXT_PUBLIC_PARTY_ICE_SERVERS),
     };
+  if (relay) options.config = { iceServers: [...(options.config?.iceServers ?? []), relay] };
   return options;
 }
 export class PartyRoom {
@@ -96,6 +101,7 @@ export class PartyRoom {
     limit: number,
     name: string,
     private hooks: Hooks,
+    relay?: RTCIceServer,
   ) {
     const roomCode = host ? createCode() : code.trim().toUpperCase();
     if (!/^[A-Z2-9]{7}$/.test(roomCode))
@@ -104,8 +110,8 @@ export class PartyRoom {
       throw Error("Choose a room for two to four players.");
     this.view = { code: roomCode, limit, members: [], started: false };
     this.peer = host
-      ? new Peer(PREFIX + roomCode, options())
-      : new Peer(options());
+      ? new Peer(PREFIX + roomCode, options(relay))
+      : new Peer(options(relay));
     this.peer.on("open", () => {
       if (this.closed) return;
       if (host) {
@@ -125,17 +131,19 @@ export class PartyRoom {
       this.admit(c);
     });
     this.peer.on("call", (call) => {
-      if (host || call.peer !== PREFIX + roomCode || this.guestCall) {
+      if (host || call.peer !== PREFIX + roomCode || this.guestCall || this.closed) {
         call.close();
         return;
       }
       this.guestCall = call;
       call.on("stream", (s) => {
-        if (!this.closed) this.hooks.video(s);
+        if (!this.closed && this.guestCall === call) this.hooks.video(s);
       });
-      call.on("error", () =>
-        this.fail("The battlefield stream was interrupted."),
-      );
+      const release = () => {
+        if (this.guestCall === call) this.guestCall = undefined;
+      };
+      call.on("close", release);
+      call.on("error", release);
       call.answer();
     });
     this.peer.on("error", (err) => {
@@ -164,7 +172,7 @@ export class PartyRoom {
     const c = this.peer.connect(PREFIX + this.view.code, {
       reliable: true,
       serialization: "json",
-      metadata: { name: displayName(name, 2) },
+      metadata: { protocol: PROTOCOL, name: displayName(name, 2) },
     });
     this.hostWire = c;
     c.on("open", () => {
@@ -180,6 +188,7 @@ export class PartyRoom {
         return;
       }
       if (raw.type === "lobby" && packet(raw.room)) {
+        if (raw.protocol !== PROTOCOL) return this.fail(INCOMPATIBLE);
         const r = raw.room,
           seat = Number(raw.seat);
         if (
@@ -201,6 +210,7 @@ export class PartyRoom {
           code: this.view.code,
           limit: Number(r.limit),
           started: r.started === true,
+          notice: typeof r.notice === "string" ? r.notice.slice(0,80) : undefined,
           members,
         };
         this.seat = seat;
@@ -218,7 +228,7 @@ export class PartyRoom {
           if (field.countdown !== undefined && !Number.isFinite(field.countdown)) return;
           if (field.cooldowns !== undefined && (!Array.isArray(field.cooldowns) ||
             field.cooldowns.length !== 3 || !field.cooldowns.every(Number.isFinite))) return;
-          if (field.revision !== undefined && !Number.isSafeInteger(field.revision)) return;
+          if (!Number.isSafeInteger(field.revision)) return;
           if (this.revision !== field.revision || field.phase !== "playing" || (field.countdown ?? 0) > 0) {
             this.controls = idleInput();
             this.castPulse = false;
@@ -233,6 +243,11 @@ export class PartyRoom {
     c.on("open", () => {
       if (this.closed) {
         c.close();
+        return;
+      }
+      if (c.metadata?.protocol !== PROTOCOL) {
+        c.send({ type: "reject", reason: INCOMPATIBLE });
+        setTimeout(() => c.close(), 250);
         return;
       }
       const seat = [2, 3, 4].find(
@@ -255,6 +270,7 @@ export class PartyRoom {
         ready: false,
       };
       this.links.set(c.peer, { wire: c, member, last: performance.now() });
+      this.view.notice = undefined;
       this.view.members.push(member);
       this.publish();
     });
@@ -262,7 +278,9 @@ export class PartyRoom {
       const link = this.links.get(c.peer);
       if (link?.wire !== c || !packet(v)) return;
       link.last = performance.now();
-      if (
+      if (v.type === "recover" && this.media && link.last - (link.calledAt ?? 0) >= 4000) {
+        this.callGuest(link, this.media);
+      } else if (
         v.type === "ready" &&
         !this.view.started &&
         typeof v.value === "boolean" &&
@@ -273,7 +291,7 @@ export class PartyRoom {
       } else if (
         v.type === "controls" &&
         this.view.started &&
-        validInput(v.input)
+        Number.isSafeInteger(v.revision) && validInput(v.input)
       )
         this.hooks.input(link.member.seat, v.input, typeof v.revision === "number" ? v.revision : undefined);
     });
@@ -285,6 +303,7 @@ export class PartyRoom {
       this.view.members = this.view.members.filter(
         (m) => m.seat !== l.member.seat,
       );
+      this.view.notice = "P" + l.member.seat + (performance.now() - l.last > 18000 ? " timed out" : " left the room");
       this.hooks.drop(l.member.seat);
       this.publish();
     };
@@ -303,7 +322,7 @@ export class PartyRoom {
     if (this.host)
       for (const l of this.links.values())
         if (l.wire.open)
-          l.wire.send({ type: "lobby", room: snapshot, seat: l.member.seat });
+          l.wire.send({ type: "lobby", protocol: PROTOCOL, room: snapshot, seat: l.member.seat });
   }
   ready(value: boolean) {
     if (this.hostWire?.open) this.hostWire.send({ type: "ready", value });
@@ -324,11 +343,24 @@ export class PartyRoom {
     this.media = stream;
     this.view.started = true;
     this.publish();
-    for (const l of this.links.values()) {
-      l.call = this.peer.call(l.wire.peer, stream);
-      l.call.on("error", () => l.wire.close());
-    }
+    for (const l of this.links.values()) this.callGuest(l,stream);
     return this.view.members;
+  }
+  private callGuest(link: Link, stream: MediaStream) {
+    link.calledAt = performance.now();
+    link.call?.close();
+    link.call = this.peer.call(link.wire.peer, stream);
+    // The guest watchdog requests a fresh track if delivery fails.
+    const call = link.call;
+    call.on("error", () => call.close());
+  }
+  recover() {
+    if (this.closed || !this.hostWire?.open || !this.view.started) return;
+    this.controls = idleInput();
+    this.castPulse = false;
+    this.guestCall?.close();
+    this.guestCall = undefined;
+    this.hostWire.send({ type: "recover" });
   }
   private tick() {
     const now = performance.now();

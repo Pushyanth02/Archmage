@@ -100,6 +100,16 @@ async function exercise(capacity) {
           assert.deepEqual(clipped, [], `Guest controls at ${width}x${height}`);
         }
       }
+      if (capacity === 2) {
+        await guest.locator(".party-roster summary").click();
+        await guest.locator(".party-roster").getByText("Host", { exact: true }).waitFor();
+        await guest.locator(".party-roster summary").click();
+        // Interrupt only the media path. Data and room seats must survive.
+        await guest.locator("video").evaluate(v => { v.srcObject = null; });
+        await guest.getByText("Reconnecting video…", { exact: true }).waitFor();
+        await guest.waitForFunction(() => document.querySelector("video")?.readyState >= 2);
+        await guest.getByRole("button",{name:"Cast",exact:true}).and(guest.locator(":enabled")).waitFor();
+      }
       await guest.keyboard.down("f");
       try {
         await guest.waitForFunction(() => {

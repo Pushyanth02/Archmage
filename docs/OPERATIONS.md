@@ -19,25 +19,13 @@ CI checks the project base path, brand assets and metadata, removes source maps,
 
 ## Local verification
 
-Run `bun run test:tutorial` against the served build to check the menu widths, lesson progression and HUD geometry. See [the test setup](../scripts/README.md#tutorial-and-layouts) for browser and base path options. This check runs locally and is separate from the party workflow.
+Run `bun run test:tutorial` against the served build to check the menu widths, lesson progression and HUD geometry. See [the test setup](../scripts/README.md#tutorial-and-layouts) for browser and base path options. CI repeats this check on the Pages export in Chromium, followed by the offline test when enabled.
 
 ```bash
 bun install
 bun run dev                      # http://localhost:3000
 bun run lint && bunx tsc --noEmit
-bun scripts/validate-saves.ts
-bun scripts/validate-foundations.ts  # persistence, input and visual regressions
-bun scripts/validate-routes.ts       # 300 connected maps, classic fixture and quality parity
-bun scripts/validate-terrain.ts  # seed determinism, 100 seeds
-bun scripts/validate-runcommit.ts
-bun scripts/validate-enemy-motion.ts
-bun scripts/validate-audio-mute.ts
-bun scripts/validate-blink.ts
-bun scripts/validate-spell-offer.ts
-bun scripts/validate-mercy.ts
-bun scripts/validate-evolutions.ts
-bun scripts/validate-web.ts      # version/SEO/llms/robots pinning
-bun scripts/validate-assets.ts   # disk and license inventory
+for suite in scripts/validate-*.ts; do bun "$suite" || exit 1; done
 BUILD_MODE=pages BASE_PATH=/Archmage NEXT_PUBLIC_BASE_PATH=/Archmage bun run build:pages
 mkdir -p /tmp/rift-preview
 ln -sfn "$PWD/out" /tmp/rift-preview/Archmage
@@ -78,6 +66,24 @@ To run with a local signal server, start the following from a separate terminal.
 bunx peerjs --host 127.0.0.1 --port 9102 --path /
 ```
 
-Start the game with `NEXT_PUBLIC_PARTY_SIGNAL_URL=http://127.0.0.1:9102 bun run dev`. For a public self-hosted signal server, set its HTTPS URL during the client build. Peer traffic also needs a working ICE path. Set `NEXT_PUBLIC_PARTY_ICE_SERVERS` to a JSON array of RTCIceServer descriptors to supply your own STUN or TURN service. For GitHub Pages the equivalent repository Actions variables are `PARTY_SIGNAL_URL` and `PARTY_ICE_SERVERS`. Leaving them unset uses PeerJS Cloud. These build-time settings are visible to clients. Use browser-appropriate credentials for your relay.
+Start the game with `NEXT_PUBLIC_PARTY_SIGNAL_URL=http://127.0.0.1:9102 bun run dev`. For a public self-hosted signal server, set its HTTPS URL during the client build. Peer traffic also needs a working ICE path. Set `NEXT_PUBLIC_PARTY_ICE_SERVERS` to a JSON array of RTCIceServer descriptors to supply your own STUN or TURN service. For GitHub Pages the equivalent repository Actions variables are `PARTY_SIGNAL_URL` and `PARTY_ICE_SERVERS`. Leaving them unset uses PeerJS Cloud. These build-time settings are visible to clients. Keep permanent credentials out of the client and repository settings exposed to the browser.
 
 Check two distinct browser sessions, then three and four. Verify that each guest receives video, moves the correct mage, and spends their own aether. Check a late join, a guest leaving during combat and the host ending the room. A closed room requires a new invite.
+
+## Temporary relay credentials
+
+Set `NEXT_PUBLIC_PARTY_RELAY_URL` at build time or `PARTY_RELAY_URL` in Pages Actions variables to enable the optional TURN provider. Leave it unset for the default room connection. Hosting and joining issue an HTTPS GET without cookies. Allow the game's origin through CORS. Return JSON with `urls` (one to six TURN or TURNS URLs), `username`, `credential` and `expiresAt` (Unix milliseconds, over 30 seconds and at most one hour ahead). Reject redirects, limit issuance server-side and keep the signing secret on the provider. The client proceeds without the additional server if validation fails or the request exceeds four seconds.
+
+Before enabling this in production, test direct and relay-only routes on separate networks, expired and rate-limited requests, guest departure during connection and a full four-player session. Clear the endpoint and rebuild to roll back.
+
+## Offline Pages verification
+
+With the exported game served at `http://127.0.0.1:4173/Archmage/`, run the following from a second terminal.
+
+```sh
+bunx playwright install chromium
+TUTORIAL_TEST_URL=http://127.0.0.1:4173/Archmage/ bun run test:tutorial
+node scripts/check-offline.mjs
+```
+
+Override `PAGES_TEST_URL` for a different offline test origin. The test uses an isolated browser profile, previews a save transfer, installs the game, disconnects, reloads, checks the mage and solo HUD, reconnects and removes the cache. Only Pages builds offer this feature. It requires HTTPS or localhost. Set `OFFLINE_PLAY=off` and rebuild to ship a worker that retires the previous installation on activation. Verify updates with all older tabs closed. Browser storage policies can evict offline files, so export valuable saves separately.

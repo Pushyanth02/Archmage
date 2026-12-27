@@ -2,16 +2,18 @@
 
 The goal is a battlefield players can read during a crowded wave on either side of a streamed party. Reserve the strongest contrast for imminent danger. Give each spell an identifiable silhouette and keep decorative detail below the intensity of a telegraph.
 
-## First playable pass
+## Branch status and release checks
 
-| System | Included in this branch | Still open |
+| Phase | Implemented | Further release checks |
 |---|---|---|
-| Persistence | Refused saves or pointer writes block switching. A failed copy reports failure. | Offer a recovery slot and export when storage is unavailable. |
-| Party | The host clears queued actions on phase transitions. New clients exchange phase revisions, countdown and personal cooldowns. Guest controls respect these states. Both roles share Citadel panel styling. | Legacy clients lack revision protection. Add a compatibility handshake, first-frame timeout, stalled-track recovery and mirrored touch layouts. |
-| Map | Classic seeds retain their original layouts. Phase 2 adds three connected layouts for new seeds, biome waystones, road paving and matching radar paths. | Device profiling, late-wave readability and further layout tuning. |
-| Movement | A shared, time-based steering response eases starts and turns. Release stops immediately. Walking blends into idle on the articulated mage. | Device tuning, obstacle sliding and analog gait speed. |
-| Spells and effects | Directional release particles distinguish frost, orbs and narrow casts. Lower quality and reduced motion suppress extra particles. | Attack-specific release poses, impact shapes and field boundaries for every spell family. |
-| Enemies and bosses | Attacks face the target, pull back and strike on the existing attack clock. Five distinct faceted crowns accelerate as bosses charge. | Replace individual enemy bodies in small batches. Give each boss a unique anticipation, strike and recovery sequence. |
+| 1 · Persistence | Failed writes block switching. Export, preview, inactive-slot import and a recovery copy protect the current save. | Simulate a full storage quota on phones and verify restoration after restart. |
+| 2 · Maps | Classic seeds retain their layouts. New seeds use three connected layouts, matching radar paths and imported scenery. | Compare route visibility in late waves and measure memory after act changes. |
+| 3 · Movement | Time-based steering, obstacle sliding, immediate stops and gait driven by actual travel. | Compare physical gamepad and touch response at multiple frame rates. |
+| 4 · Spells | Thirteen elements use directed release and impact effects, imported cast clips and CC0 particles. | Review readability with overlapping casts, reduced motion and compressed video. |
+| 5 · Enemies | All 19 enemy roles use [pixel sheets](ASSETS.md) at every quality. The Codex shows matching portraits. Four roles support the Tiny RPG packs. | Measure full-wave frame times on low-end devices. |
+| 6 · Bosses | Five pixel-art bosses use dedicated attack sequences, ground cues and damage cancellation on death. | Inspect arena edges and phase transitions on narrow screens. |
+| 7 · Party | Shared roster, version checks, phase-aware inputs, mirrored controls and video recovery. | Test physical phones and crowded rooms across different networks. |
+| 8 · Optional features | Invite sharing, optional temporary relay credentials, backups, UTC daily seeds and opt-in offline solo play. | Stage the relay separately and rehearse cache updates and rollback. |
 
 ## Phase 2 · connected terrain
 
@@ -19,13 +21,13 @@ The [example seeds](../README.md#connected-maps) open on each route family. Each
 
 Run `bun scripts/validate-routes.ts` to compare 100 seeds across three acts at low and high quality. The test flood-fills the collision grid, checks routes and spawn points for player and boss access, probes blink placement and pins an unversioned layout. The release checks below still apply.
 
-## Delivery order and acceptance tests
+## Acceptance criteria for each phase
 
 1. **Stabilize the baseline.** Keep the original seed, loadout, viewport and graphics settings with each comparison. Test blocked storage, retry, copy, reload and victory followed by endless death. Exercise ready cancellation, pause under held input, countdown, guest drop and host exit. Record a repeatable late-wave scene on a low-end GPU before expanding geometry.
 2. **Build a new generation mode.** Prototype a broken causeway, a ring of courtyards and a split grove behind an explicit generation version. Plan a connected walkable graph first, then place obstacles and dress the remaining space with terrain-specific silhouettes. Preserve old seed behavior. For at least 100 seeds per layout, flood-fill a player-radius clearance grid, verify spawn-to-center routes, blink landings, boss clearance and identical collision at every quality. Review minimap and full arena side by side.
 3. **Tune movement and aiming.** Replay the same keyboard, analog stick, touch and remote input traces at 30, 60 and 120 Hz rendering. Check diagonals, reversal, wall sliding, focus loss, blink and pause. Keep the fixed simulation step and verify end positions within one simulation step. Track time to first response and stopping distance. Maintain immediate release.
 4. **Give spells a readable sequence.** Start with Ember, Frost and Bolt. Match staff pose, muzzle direction, travel silhouette, contact and decay to the authoritative hit time. Move next to area effects, beams and merged casts. Test identical damage, cost, cooldown and target selection against the old implementation. Check all 13 elements and evolution variants. Verify no new particles or lights accumulate after repeated casts.
-5. **Replace standard enemy models by family.** Prototype one melee knight, one ranged caster and one flying foe. Match the existing foot pivot, hit radius and silhouette height. Compare illustrated directional sheets with low-poly articulated rigs at gameplay scale. Choose the approach after profiling a crowded wave. Reuse geometry and materials, keep fallback art and validate idle, walk, wind-up, hit, stagger and death from four directions. No invisible attacks when assets fail.
+5. **Check every standard enemy at gameplay scale.** Compare the four Zerie imports and their CC0 alternatives. Check the foot pivot, hit radius, silhouette and facing of every enemy. Sample idle, walk, attack, hit and death frames for all 19 roles. Compare low and high graphics quality. Confirm that a missing sheet still leaves the enemy visible.
 6. **Choreograph each boss.** Give the charger a braced dash, juggernaut a planted slam, dancer a rotating sweep, fortress a spreading core and storm a converging lightning crown. Bind release frames to existing damage events. Show safe lanes in the ground projection. Verify every phase change, cancel on death, camera-edge visibility, no lingering damage and legibility after video compression. Keep the essential wind-up visible with reduced motion.
 7. **Finish online presentation.** Use a shared roster with seat, You, ready state and disconnect reason. Keep vitality and wave in sync, display personal resources locally and reserve pause, upgrades and End room for the host. Validate contrast, keyboard focus, safe areas, long names and 44 px targets. Test stalled video with data still flowing. Keep Leave room available even when all gameplay input is disabled.
 8. **Introduce optional external features individually.** Start with native invite sharing and clipboard fallback. Then add versioned save import with a validated preview and recovery copy. Trial managed signaling and TURN only after measuring four-player bandwidth on separate networks. Fetch short-lived relay credentials outside Pages. Finish with a versioned offline cache and local daily seeds. Keep integrations independently switchable. Test denied permissions, malformed responses, offline mode, cancellation, expiry, rate limits and rollback. Never block solo play on a service.

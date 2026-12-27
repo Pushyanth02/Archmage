@@ -7,7 +7,7 @@
 
 # ⚔️ ARCHMAGE: RIFTBOUND
 
-**A dark-fantasy pixel roguelite for the browser — 50 waves, 13 elements, one rift.**
+**A dark-fantasy roguelite for the browser — 50 waves, 13 elements, one rift.**
 
 [![Play](https://img.shields.io/badge/%E2%96%B6_Play_the_Game-171321?style=for-the-badge&logo=githubpages&labelColor=%23D9BA72&color=%23171321)](https://pushyanth02.github.io/Archmage/)
 [![Version](https://img.shields.io/badge/version-3.6.0_%22Astral_Citadel%22-A991F7?style=flat-square&labelColor=%23140E1D)](CHANGELOG.md)
@@ -28,6 +28,10 @@ Guide a young mage through **fifty waves** of a seeded, dark-fantasy roguelite. 
 ![The apprentice at the gates of the Astral Citadel](docs/media/citadel.webp)
 
 The Play badge opens the live release on GitHub Pages. To try this redesign, run this branch locally. [See the wireframes and layout rules](docs/WIREFRAMES.md).
+
+All **19 enemy types and five bosses** use animated pixel art. The Pages build includes Zerie’s Orc, Soldier, Demon A and Blood Monster A alongside the OpenDuelyst roster. The mage uses KayKit animations and the new routes use Kenney scenery. See [asset sources and import instructions](docs/ASSETS.md) and the [development and test plan](docs/COMBAT-PLAN.md).
+
+Choose **Daily seed** for the same UTC date-based map as other players. Open **Settings → Data** from the menu to export progress or preview an import into an inactive slot. On the Pages build, **Save for offline play** downloads the solo game. Online rooms require a connection.
 
 **First time playing?** Choose **Tutorial** to practice against a stationary knight. Move while casting. Aim Ember at a group, use Frost to slow a line of attackers, or let Bolt jump between nearby enemies. Cast two different elements within 1.5 seconds to trigger a resonance. Save Blink for when enemies surround you.
 
@@ -95,6 +99,7 @@ Requires [Bun](https://bun.sh) and a WebGL 2 browser:
 
 ```sh
 bun install
+python3 scripts/fetch-zerie.py  # optional, enables the four Tiny RPG characters locally
 bun run dev        # → http://localhost:3000
 ```
 

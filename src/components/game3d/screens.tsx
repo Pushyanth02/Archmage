@@ -17,6 +17,9 @@ import { PxPanel, PxDiamond, PxHeader } from "@/components/game3d/pixel";
 import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/components/game3d/RiftScreen";
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
 import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
+import { Offline } from "./Offline";
+import { Backups } from "./Backups";
+import { dailySeed } from "@/game3d/backup";
 import { useRiftStore, peekSlots } from "@/game3d/store";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
@@ -455,6 +458,8 @@ function MenuContent({ onParty }: { onParty: () => void }) {
             Seed <strong>{seed}</strong>
           </button>
         )}
+        {process.env.NEXT_PUBLIC_DAILY !== "off" &&
+          <button aria-label="Daily seed" title="Today’s shared seed (UTC)" onClick={()=>setSeed(dailySeed())}>Daily</button>}
         <button aria-label="Reroll seed" onClick={randomizeSeed}>
           <Dices />
         </button>
@@ -538,7 +543,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
 /*  LEGAL — Terms of Service / Privacy Policy                          */
 /* ------------------------------------------------------------------ */
 const LEGAL_UPDATED = "2026-12-10";
-const LEGAL_TERMS: [string, string][] = [["The game", "ARCHMAGE: RIFTBOUND is a free roguelite that runs entirely in your browser. It is provided as-is, for enjoyment, without warranty of any kind."], ["Your progress", "The game has no accounts. Progress, unlocks and settings live in your browser's local storage — they never leave your device, and clearing your browser data erases them. Nothing is backed up anywhere."], ["Seeds and fair play", "Every run is deterministic per seed. Sharing seeds is encouraged; exploiting bugs is between you and the rift."], ["The art and the code", "The game's code and v3.1 pixel art are by The Last Archmage. The terrain decor and particles come from open-source art packs, credited in full in the in-game Codex."], ["Changes", "The game and these terms may change between versions; the in-game Codex carries the changelog."], ["Contact", "File issues at the source repository: github.com/Pushyanth02/Archmage."]];
+const LEGAL_TERMS: [string, string][] = [["The game", "ARCHMAGE: RIFTBOUND is a free roguelite that runs entirely in your browser. It is provided as-is, for enjoyment, without warranty of any kind."], ["Your progress", "The game has no accounts. Progress, unlocks and settings live in your browser's local storage — clearing browser data erases them. Use Settings → Data to export a backup file."], ["Seeds and fair play", "Every run is deterministic per seed. Sharing seeds is encouraged; exploiting bugs is between you and the rift."], ["The art and the code", "The game's code and v3.1 pixel art are by The Last Archmage. The terrain decor and particles come from open-source art packs, credited in full in the in-game Codex."], ["Changes", "The game and these terms may change between versions; the in-game Codex carries the changelog."], ["Contact", "File issues at the source repository: github.com/Pushyanth02/Archmage."]];
 const LEGAL_PRIVACY: [string, string][] = [["What we collect", "Nothing. No accounts, no analytics, no advertising, no cookies, no tracking pixels. The game cannot identify you."], ["What stays on your device", "Progress and settings are written to your browser's local storage. They stay on your device. Online rooms share your chosen mage name, controls, battlefield video, game audio and party status with the host or invited players. Clearing your browser data deletes them."], ["The crash snapshot", "If the game breaks, it offers to copy a diagnostic snapshot (seed, settings, version) to your clipboard. It is never uploaded anywhere."], ["Third parties", "The site host receives ordinary web requests. Opening a room connects to a PeerJS signaling service and WebRTC connectivity services. Peers and those services may receive network addresses. The room captures only the game canvas and game audio."], ["Children", "No data is collected from anyone, of any age."], ["Changes", "This policy may change between versions; material changes will be noted in the in-game changelog."], ["Contact", "github.com/Pushyanth02/Archmage — issues."]];
 function LegalDialog({ which, onClose, onSwitch }: { which: null | "terms" | "privacy"; onClose: () => void; onSwitch: (w: "terms" | "privacy") => void }) {
   const isTerms = which === "terms";
@@ -1629,6 +1634,7 @@ export function SettingsModal() {
                 <PxHeader>Data & Save Slots</PxHeader>
                 <p className="text-[11px] leading-relaxed text-[#9E93B5]">Everything lives in this browser's local storage — three save slots, switchable from the hub. Settings persist instantly on every change.</p>
                 <SaveSlots />
+                {process.env.NEXT_PUBLIC_OFFLINE === "on" && <Offline/>}
               </div>
             )}
           </div>
@@ -1678,6 +1684,7 @@ function SaveSlots() {
     <div className="flex flex-col gap-4">
       <p className="text-[11px] leading-relaxed text-white/45">Three mages may live on this device. Switch loads a slot's whole story: relics, records and discoveries; Overwrite copies your current mage onto a slot. Both work from the hub only — a live trial keeps its own slot.</p>
       {notice && <p role="status" aria-live="polite" className="rounded-lg border border-[#58D6C2]/30 bg-[#58D6C2]/[0.08] px-3 py-2 text-[11px] leading-relaxed text-[#58D6C2]">{notice}</p>}
+      {process.env.NEXT_PUBLIC_BACKUPS !== "off" && <Backups key={activeSlot} changed={done}/>}
       {peeks.map((peek, i) => {
         const active = i === activeSlot;
         const armed = armedOver === i;

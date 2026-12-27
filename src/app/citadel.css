@@ -428,6 +428,18 @@
   border: 1px solid;
   font-variant-numeric: tabular-nums;
 }
+.party-roster { position: relative; min-width: 0; }
+.party-roster summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 6px; font-weight: 700; }
+.party-roster summary::after { content: "▾"; margin-left: 5px; }
+.party-roster[open] summary::after { content: "▴"; }
+.party-roster > div { position: absolute; top: 100%; left: 0; width: min(245px, 84vw); z-index: 5; }
+[data-party-host] .party-roster > div { inset: auto 0 100% auto; right: -60px; }
+.party-notice { position: absolute; right: 0; bottom: 100%; padding: 3px 8px; background: #091631; }
+.party-roster[open] + .party-notice { display: none; }
+.party-deck[data-mirrored=true] { flex-direction: row-reverse; }
+[data-party-interface] button, .party-deck .px-btn, .party-header .px-btn {
+  min-height: 44px;
+}
 .party-deck .px-btn, .party-header .px-btn {
   min-width: 44px;
   flex-direction: column;

@@ -52,6 +52,12 @@ jobs:
       - name: Connected routes, boss access and legacy seed compatibility
         run: bun scripts/validate-routes.ts
 
+      - name: Movement, casting, models, party recovery and integrations
+        run: |
+          for suite in movement casting rigs tyrants stream services backups; do
+            bun "scripts/validate-$suite.ts" || exit 1
+          done
+
       - name: Run-commit idempotency validator
         run: bun scripts/validate-runcommit.ts
 
@@ -102,6 +108,13 @@ jobs:
           curl --retry 15 --retry-connrefused --retry-delay 1 --fail -sS "$PARTY_TEST_URL" -o /dev/null
           xvfb-run -a bun run test:party
 
+      - name: Import free Zerie game art for Pages
+        if: vars.ZERIE_PACKS != 'off'
+        timeout-minutes: 3
+        run: |
+          python3 scripts/fetch-zerie.py
+          bun scripts/validate-rigs.ts
+
       - name: Production build (GitHub Pages static export)
         run: bun run build:pages
         env:
@@ -110,10 +123,13 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /Archmage
           NEXT_PUBLIC_PARTY_SIGNAL_URL: ${{ vars.PARTY_SIGNAL_URL }}
           NEXT_PUBLIC_PARTY_ICE_SERVERS: ${{ vars.PARTY_ICE_SERVERS }}
+          NEXT_PUBLIC_PARTY_RELAY_URL: ${{ vars.PARTY_RELAY_URL }}
+          OFFLINE_PLAY: ${{ vars.OFFLINE_PLAY }}
 
       - name: Smoke-gate the export
         run: |
           test -f out/index.html
+          test -f out/archmage-offline.js
           test -f out/.nojekyll
           test -d out/_next
           test -f out/assets/manifests/assets.json
@@ -132,6 +148,22 @@ jobs:
           find out -name "*.map" -type f -delete
           test -z "$(find out -name "*.map" -type f)" || { echo "::error::source maps present in export"; exit 1; }
           echo "✓ static export complete — brand + web-identity suite present"
+
+      - name: Test tutorial, layout, save transfers and offline reload
+        timeout-minutes: 12
+        env:
+          TUTORIAL_TEST_URL: http://127.0.0.1:4173/Archmage/
+          OFFLINE_PLAY: ${{ vars.OFFLINE_PLAY }}
+        run: |
+          bunx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/pages"
+          ln -s "$PWD/out" "$RUNNER_TEMP/pages/Archmage"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages" > "$RUNNER_TEMP/pages.log" 2>&1 &
+          pages_pid=$!
+          trap 'kill "$pages_pid" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail -sS "$TUTORIAL_TEST_URL" -o /dev/null
+          bun run test:tutorial
+          if [ "$OFFLINE_PLAY" != "off" ]; then node scripts/check-offline.mjs; fi
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
