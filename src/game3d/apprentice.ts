@@ -33,6 +33,8 @@ export class Apprentice {
   state: Pose = "idle";
   element: ElementId = "fire";
   private clock = 0;
+  private strideWeight = 0;
+  private gaitPhase = 0;
   private poseTime = 0;
   private lastPose: Pose = "idle";
   constructor() {
@@ -234,7 +236,9 @@ export class Apprentice {
     const turn = yaw - this.mesh.rotation.y;
     this.mesh.rotation.y +=
       Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-15 * dt));
-    const gait = moving ? Math.sin(this.clock * 11) : 0;
+    this.strideWeight += (Number(moving) - this.strideWeight) * -Math.expm1(-20 * dt);
+    this.gaitPhase += dt * 11 * this.strideWeight;
+    const gait = Math.sin(this.gaitPhase) * this.strideWeight;
     const cast =
       this.state === "attack"
         ? Math.sin(Math.PI * Math.min(1, this.poseTime / 0.36))
@@ -245,7 +249,7 @@ export class Apprentice {
     const lift = ["earth", "sonic", "time", "void"].includes(this.element);
     const fall = this.state === "death" ? Math.min(1, this.poseTime * 2.5) : 0;
     this.body.position.y =
-      (moving ? 0.075 * Math.abs(gait) : 0.016 * Math.sin(this.clock * 3)) -
+      0.075 * Math.abs(gait) + (1 - this.strideWeight) * 0.016 * Math.sin(this.clock * 3) -
       0.28 * fall;
     this.body.rotation.set(
       -0.08 * Math.abs(gait) + 0.15 * cast,

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { Apprentice } from "./apprentice";
+import { Stride } from "./stride";
 import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
 import { SPELLS, type ElementId } from "./content";
 import type { RiftEngine } from "./engine";
@@ -48,12 +49,14 @@ interface Ally {
   rig: Apprentice;
   ctx: SimContext;
   input: PartyInput;
+  stride: Stride;
   received: number;
   cooldowns: number[];
   pose: number;
   castPulse: boolean;
 }
 export class PartyCombat {
+  revision = 0;
   readonly allies = new Map<number, Ally>();
   constructor(private engine: RiftEngine) {
     engine.ctx.allies = [];
@@ -98,6 +101,7 @@ export class PartyCombat {
       ctx,
       rig,
       input: idleInput(),
+      stride: new Stride(),
       received: 0,
       cooldowns: [0, 0, 0],
       pose: 0,
@@ -129,7 +133,17 @@ export class PartyCombat {
     delete this.engine.ctx.allies;
     delete this.engine.ctx.nearestParty;
   }
-  receive(seat: number, input: PartyInput) {
+  suspend() {
+    this.revision++;
+    for (const a of this.allies.values()) {
+      a.input = idleInput();
+      a.castPulse = false;
+      a.stride.stop();
+    }
+  }
+  receive(seat: number, input: PartyInput, revision = this.revision) {
+    if (revision !== this.revision) return;
+    if (this.engine.phase !== "playing" || this.engine.countdownT > 0) return;
     const a = this.allies.get(seat);
     if (!a || !validInput(input)) return;
     if (input.cast && !a.input.cast) a.castPulse = true;
@@ -178,9 +192,9 @@ export class PartyCombat {
         i.x = i.z = 0;
         i.cast = i.blink = a.castPulse = false;
       }
-      const mag = Math.max(1, Math.hypot(i.x, i.z));
-      p.x += (i.x / mag) * host.speed * dt;
-      p.z += (i.z / mag) * host.speed * dt;
+      a.stride.steer(i.x, i.z, dt);
+      p.x += a.stride.x * host.speed * dt;
+      p.z += a.stride.z * host.speed * dt;
       p.dmgMult = host.dmgMult;
       p.aether = Math.min(p.aetherMax, p.aether + dt * 10);
       p.blinkCd = Math.max(0, p.blinkCd - dt);
@@ -210,6 +224,7 @@ export class PartyCombat {
           e.vfx.spellAccent("blink", p.x, p.z, 2);
           p.x = land.x;
           p.z = land.z;
+          a.stride.stop();
           p.blinkCd = 3;
           e.vfx.spellAccent("blink", p.x, p.z, 3);
         }

@@ -42,6 +42,7 @@ export default function PartyPanel({
   const own = view?.members.find((p) => p.seat === seat);
   const guestPlaying = !!(view?.started && seat > 1);
   const hostPlaying = !!(view?.started && seat === 1);
+  const canPlay = guestPlaying && !!stream && field?.phase === "playing" && !field.countdown;
   function cleanup() {
     room.current?.close();
     room.current = null;
@@ -108,6 +109,10 @@ export default function PartyPanel({
     if (room.current) return;
     setBusy(true);
     setError("");
+    setSelected(0);
+    setCopied(false);
+    setField(null);
+    setSound(false);
     try {
       room.current = new PartyRoom(host, code, limit, name, {
         lobby: (v, s) => {
@@ -126,7 +131,7 @@ export default function PartyPanel({
           setView(null);
           setError(reason);
         },
-        input: (s, i) => engine.current?.party?.receive(s, i),
+        input: (s, i, revision) => engine.current?.party?.receive(s, i, revision),
         drop: (s) => engine.current?.party?.remove(s),
         read: (s) => {
           const e = engine.current!;
@@ -138,6 +143,9 @@ export default function PartyPanel({
             max: e.player.hpMax,
             mana: Math.round(a?.ctx.player.aether ?? 0),
             blink: a?.ctx.player.blinkCd ?? 0,
+            countdown: Math.ceil(e.countdownT),
+            revision: e.party?.revision,
+            cooldowns: a?.cooldowns,
           };
         },
       });
@@ -181,7 +189,7 @@ export default function PartyPanel({
     }
   }
   function send() {
-    room.current?.setInput(input.current);
+    if (canPlay) room.current?.setInput(input.current);
   }
   function keyMove(key: string, down: boolean) {
     if (down) held.current.add(key);
@@ -198,8 +206,10 @@ export default function PartyPanel({
     send();
   }
   useEffect(() => {
-    if (!guestPlaying) return;
+    if (!canPlay) return;
     const event = (e: KeyboardEvent) => {
+      if (e.key === " " && e.target instanceof HTMLButtonElement) return;
+      if (e.repeat) return;
       const k = e.key.toLowerCase(),
         down = e.type === "keydown";
       if (
@@ -246,12 +256,15 @@ export default function PartyPanel({
     window.addEventListener("blur", clear);
     document.addEventListener("visibilitychange", visibility);
     return () => {
+      held.current.clear();
+      input.current = { ...idleInput(), slot: input.current.slot };
+      room.current?.setInput(input.current);
       window.removeEventListener("keydown", event, true);
       window.removeEventListener("keyup", event, true);
       window.removeEventListener("blur", clear);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [guestPlaying]);
+  }, [canPlay, field?.revision]);
   useEffect(() => {
     const v = video.current;
     if (!v || !stream) return;
@@ -273,6 +286,7 @@ export default function PartyPanel({
     return () => clearInterval(timer);
   }, [hostPlaying, engine, exit]);
   function aim(e: React.PointerEvent<HTMLVideoElement>) {
+    if (!canPlay) return;
     const v = e.currentTarget;
     if (!v.videoWidth || !v.videoHeight) return;
     const r = v.getBoundingClientRect(),
@@ -297,6 +311,7 @@ export default function PartyPanel({
       <button
         key={key}
         aria-label={label}
+        disabled={!canPlay}
         className={button + " touch-none"}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -312,13 +327,13 @@ export default function PartyPanel({
   if (hostPlaying)
     return (
       <div
-        className="fixed bottom-2 right-2 z-50 rounded-lg bg-[#161022]/95 p-1.5 text-xs"
+        className="party-strip safe-x safe-b fixed bottom-2 right-2 z-50 text-xs"
         data-party-host
       >
         <span className="mx-2 text-[#ead08b]">
-          Party {view!.members.length}/{view!.limit}
+          Host · Party {view!.members.length}/{view!.limit}
         </span>
-        <button className="px-2 py-1 underline" onClick={leave}>
+        <button className="min-h-11 px-2 underline" onClick={leave}>
           End room
         </button>
       </div>
@@ -338,6 +353,7 @@ export default function PartyPanel({
           ref={video}
           onPointerMove={aim}
           onPointerDown={(e) => {
+            if (!canPlay) return;
             aim(e);
             e.currentTarget.setPointerCapture(e.pointerId);
             input.current.cast = true;
@@ -348,12 +364,12 @@ export default function PartyPanel({
             send();
           }}
         />
-        <div className="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-2 text-xs">
-          <div className="rounded bg-[#181020]/90 px-3 py-2">
-            <b>
+        <div className="party-header safe-t safe-x pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-2 text-xs">
+          <div className="party-strip min-w-0 px-3 py-2">
+            <b className="block truncate" title={own?.name}>
               P{seat} · {own?.name}
             </b>{" "}
-            · Wave {field?.wave ?? 1}
+            Wave {field?.wave ?? "…"} · Party {view!.members.length}/{view!.limit}
             <br />
             Party HP {field?.hp ?? "…"} / {field?.max ?? "…"} · Aether{" "}
             {field?.mana ?? "…"}
@@ -373,7 +389,7 @@ export default function PartyPanel({
             </button>
           </div>
         </div>
-        {(!stream || (field && field.phase !== "playing")) && (
+        {!canPlay && (
           <p
             role="status"
             className="pointer-events-none absolute inset-x-0 top-1/3 text-center"
@@ -381,7 +397,9 @@ export default function PartyPanel({
             <span className="rounded bg-black/80 p-3">
               {!stream
                 ? error || "Connecting battlefield video…"
-                : field?.phase === "gameover"
+                : !field ? "Waiting for host…"
+                : (field.countdown ?? 0) > 0 ? `Resuming in ${field.countdown}`
+                : field.phase === "gameover"
                   ? "Party defeated"
                   : field?.phase === "credits"
                     ? "Rift sealed"
@@ -391,7 +409,7 @@ export default function PartyPanel({
             </span>
           </p>
         )}
-        <div className="absolute inset-x-2 bottom-2 flex flex-wrap items-end justify-between gap-2 text-xs">
+        <div className="party-deck safe-x safe-b absolute inset-x-2 bottom-2 flex flex-wrap items-end justify-between gap-2 text-xs">
           <div className="grid grid-cols-2 gap-1 [@media(pointer:fine)]:hidden">
             {[
               ["↑", "w"],
@@ -400,11 +418,12 @@ export default function PartyPanel({
               ["→", "d"],
             ].map(([l, k]) => touchKey(l, k))}
           </div>
-          <div className="rounded bg-[#181020]/90 p-1">
+          <div className="party-strip min-w-0 p-1">
             <div className="flex gap-1">
               {partyKits[seat].map((el, n) => (
                 <button
                   key={el}
+                  disabled={!canPlay}
                   aria-pressed={selected === n}
                   onClick={() => slot(n)}
                   className={
@@ -413,6 +432,7 @@ export default function PartyPanel({
                   }
                 >
                   {n + 1} {SPELLS[el].name}
+                  {(field?.cooldowns?.[n] ?? 0) > 0 && <small className="block">{field!.cooldowns![n].toFixed(1)}s</small>}
                 </button>
               ))}
             </div>
@@ -424,6 +444,7 @@ export default function PartyPanel({
             {touchKey("Cast", "fire")}
             <button
               className={button}
+              disabled={!canPlay}
               onClick={() => {
                 input.current.blink = true;
                 send();
@@ -431,6 +452,7 @@ export default function PartyPanel({
               }}
             >
               Blink
+              {(field?.blink ?? 0) > 0 && <small className="block">{field!.blink.toFixed(1)}s</small>}
             </button>
           </div>
         </div>
@@ -482,8 +504,9 @@ export default function PartyPanel({
             <ul className="divide-y divide-white/10">
               {view.members.map((m) => (
                 <li key={m.seat} className="flex justify-between py-1.5">
-                  <b>
+                  <b className="min-w-0 truncate pr-2">
                     P{m.seat} · {m.name}
+                    {seat === m.seat && " (You)"}
                   </b>
                   <span>
                     {m.seat === 1 ? "Host" : m.ready ? "Ready" : "Waiting"}

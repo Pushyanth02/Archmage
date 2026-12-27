@@ -21,13 +21,16 @@ export type Field = {
   max: number;
   mana: number;
   blink: number;
+  countdown?: number;
+  cooldowns?: number[];
+  revision?: number;
 };
 type Hooks = {
   lobby: (view: RoomView, seat: number) => void;
   field: (field: Field) => void;
   video: (stream: MediaStream) => void;
   error: (reason: string) => void;
-  input: (seat: number, input: PartyInput) => void;
+  input: (seat: number, input: PartyInput, revision?: number) => void;
   drop: (seat: number) => void;
   read: (seat: number) => Field;
 };
@@ -86,6 +89,7 @@ export class PartyRoom {
   private lastSend = 0;
   private controls = idleInput();
   private castPulse = false;
+  private revision?: number;
   constructor(
     readonly host: boolean,
     code: string,
@@ -209,8 +213,19 @@ export class PartyRoom {
           ["wave", "hp", "max", "mana", "blink"].every(
             (k) => typeof f[k] === "number" && Number.isFinite(f[k]),
           )
-        )
-          this.hooks.field(f as Field);
+        ) {
+          const field = f as Field;
+          if (field.countdown !== undefined && !Number.isFinite(field.countdown)) return;
+          if (field.cooldowns !== undefined && (!Array.isArray(field.cooldowns) ||
+            field.cooldowns.length !== 3 || !field.cooldowns.every(Number.isFinite))) return;
+          if (field.revision !== undefined && !Number.isSafeInteger(field.revision)) return;
+          if (this.revision !== field.revision || field.phase !== "playing" || (field.countdown ?? 0) > 0) {
+            this.controls = idleInput();
+            this.castPulse = false;
+          }
+          this.revision = field.revision;
+          this.hooks.field(field);
+        }
       }
     });
   }
@@ -260,7 +275,7 @@ export class PartyRoom {
         this.view.started &&
         validInput(v.input)
       )
-        this.hooks.input(link.member.seat, v.input);
+        this.hooks.input(link.member.seat, v.input, typeof v.revision === "number" ? v.revision : undefined);
     });
     const drop = () => {
       const l = this.links.get(c.peer);
@@ -348,6 +363,7 @@ export class PartyRoom {
         if (this.view.started) {
           this.hostWire.send({
             type: "controls",
+            revision: this.revision,
             input: {
               ...this.controls,
               cast: this.controls.cast || this.castPulse,

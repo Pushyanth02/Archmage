@@ -524,7 +524,7 @@ export class SpellSystem {
     dx /= d;
     dz /= d;
     const dmg = this.power(def, ctx);
-    ctx.vfx.muzzleFlash(tmpV.set(p.x+dx*.85,1.85,p.z+dz*.85),color);
+    ctx.vfx.muzzleFlash(tmpV.set(p.x+dx*.85,1.85,p.z+dz*.85), color, dx, dz, def.behavior);
     switch (def.behavior) {
       case "orb":
         {

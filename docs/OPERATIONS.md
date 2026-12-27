@@ -13,7 +13,7 @@ The modes never contaminate each other; Pages is selected purely through environ
 
 ## CI and Pages deployment
 
-The CI workflow runs on pull requests, pushes to `main`, and manual dispatch. Lint, TypeScript and the eleven validators run before the builds. CI tests each party size with independent Firefox sessions against the standalone server and a local signaling service. The production Pages export uses the public signaling configuration.
+The CI workflow runs on pull requests, pushes to `main`, and manual dispatch. Lint, TypeScript and the validators run before the builds. CI tests each party size with independent Firefox sessions against the standalone server and a local signaling service. The production Pages export uses the public signaling configuration.
 
 CI checks the project base path, brand assets and metadata, removes source maps, and uploads the checked export on `main`. The deploy job publishes that same artifact after every verification step passes. To redeploy manually, run **Actions → CI → Run workflow** on `main`. The repository Pages source must be **GitHub Actions**.
 
@@ -25,7 +25,8 @@ Run `bun run test:tutorial` against the served build to check the menu widths, l
 bun install
 bun run dev                      # http://localhost:3000
 bun run lint && bunx tsc --noEmit
-bun scripts/validate-saves.ts    # 21 fixtures, 906 checks
+bun scripts/validate-saves.ts
+bun scripts/validate-foundations.ts  # persistence, input and visual regressions
 bun scripts/validate-terrain.ts  # seed determinism, 100 seeds
 bun scripts/validate-runcommit.ts
 bun scripts/validate-enemy-motion.ts

@@ -411,6 +411,7 @@
   min-height: 38px;
 }
 [data-hud-root] .px-panel,
+[data-archmage-game-root] .party-strip,
 [data-party-interface] .px-panel {
   background: linear-gradient(125deg, #081329f5, #10233eed) !important;
   border-color: #cbad7499 !important;
@@ -421,6 +422,37 @@
 }
 [data-hud-root] [data-solo-plate] {
   display: none;
+}
+.party-strip {
+  color: #ffe4ae;
+  border: 1px solid;
+  font-variant-numeric: tabular-nums;
+}
+.party-deck .px-btn, .party-header .px-btn {
+  min-width: 44px;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 10px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(#1e3755, #091631);
+}
+.party-deck .px-btn[aria-pressed="true"] {
+  color: #ffe6ab;
+  background: #483321;
+}
+.party-deck .party-strip button { flex: 1; }
+.party-deck small { font-variant-numeric: tabular-nums; color: #9ceaff; }
+@media (max-width: 760px) {
+  .party-header .px-btn, .party-deck .px-btn {
+    padding-inline: 5px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .party-header > :last-child { flex-shrink: 0; }
+}
+@media (max-width: 585px) {
+  .party-deck .party-strip { order: -1; width: 100%; }
+  .party-header .party-strip { padding-inline: 6px; }
 }
 [data-hud-slots] img {
   filter: drop-shadow(0 0 6px #75dfff3d);

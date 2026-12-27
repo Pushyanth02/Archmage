@@ -47,6 +47,37 @@ function discMesh(color: number, opacity: number, additive: boolean): THREE.Mesh
 /* Optional per-enemy animated assembly (boss halos / shard rings), looked up
    by group in syncVisual — no per-frame scene traversals, no Enemy fields. */
 const spinners = new WeakMap<THREE.Group, THREE.Object3D>();
+// Faceted shards share one mesh per crown. Distinct silhouettes identify
+// each boss at a distance even when an attack masks the sprite.
+function shardCrown(brain: string, color: number, radius: number) {
+  const points: Record<string, number> = {
+    charger: 3, juggernaut: 4, dancer: 5, fortress: 6, storm: 8,
+  };
+  const count = points[brain] ?? 5;
+  const geometry = geo("crown-" + count, () => {
+    const vertices: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const angle = 2 * Math.PI * i / count;
+      const shard = new THREE.OctahedronGeometry(1);
+      shard.scale(0.095, 0.23 + 0.04 * (i % 2), 0.095);
+      shard.rotateZ(0.24);
+      shard.translate(0, 0, 1);
+      shard.rotateY(angle);
+      vertices.push(...shard.getAttribute("position").array);
+      shard.dispose();
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    g.computeVertexNormals();
+    return g;
+  });
+  const crown = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+    color: 0xffe6ba, emissive: color, emissiveIntensity: 0.6, roughness: 0.35,
+  }));
+  crown.name = "Tyrant crown";
+  crown.scale.setScalar(radius);
+  return crown;
+}
 /* Ground-contact fx (blob shadow + underglow) pinned to the floor even while
    the body group hovers (flying foes). */
 const groundFx = new WeakMap<THREE.Group, { shadow: THREE.Mesh; glow: THREE.Mesh }>();
@@ -532,6 +563,12 @@ export function buildEnemyBody(def: EnemyDef, colorHex: number, elite: EliteAffi
    billboard without a full spherical face (the rig never orbits). */
   sprite.mesh.rotation.x = -0.78;
   bodyRoot.add(sprite.mesh);
+  if (isBoss) {
+    const crown = shardCrown(bossBrain ?? "charger", colorHex, def.radius * 1.25);
+    crown.position.y = height * 0.48;
+    bodyRoot.add(crown);
+    spinners.set(group, crown);
+  }
   foeKinds.set(group, kind);
   /* underglow + shadow + elite ring — the underglow is a wide soft aura that
    reads as a threat marker on the floor even when the body is small/far */
@@ -1027,7 +1064,7 @@ export class EnemySystem {
         if (!((attackPulses.get(e.group) ?? 0) > 0)) attackPulses.set(e.group, FOE_MELEE_LEAD + 0.18);
       }
       /* visuals */
-      this.syncVisual(e, dt, player);
+      this.syncVisual(e, dt, player, ctx.vfx.reduced);
     }
   }
   /* ------------------- Stage B: foe↔foe separation ----------------------- */
@@ -1353,10 +1390,10 @@ export class EnemySystem {
     for (const e of this.enemies) {
       e.spawnT = 1;
       e.hp = e.hpMax;
-      this.syncVisual(e, dt, ctx.player);
+      this.syncVisual(e, dt, ctx.player, ctx.vfx.reduced);
     }
   }
-  private syncVisual(e: Enemy, dt: number, player: { x: number; z: number }): void {
+  private syncVisual(e: Enemy, dt: number, player: { x: number; z: number }, reduced: boolean): void {
     e.bobPhase += dt * 3;
     e.hitFlash = Math.max(0, e.hitFlash - dt * 5);
     e.squash = Math.max(0, e.squash - dt * 6);
@@ -1372,7 +1409,7 @@ export class EnemySystem {
     }
     /* boss regalia spin (blade halos / shard rings) */
     const spin = spinners.get(e.group);
-    if (spin) spin.rotation.y += dt * 2.2;
+    if (spin && !reduced) spin.rotation.y += dt * (fireTells.has(e.group) ? 3.8 : 0.65);
     /* face the player — billboards mirror horizontally (no group yaw) */
     const faceRight: 1 | -1 = player.x >= e.x ? 1 : -1;
     /* squash + spawn-in scale */
@@ -1430,6 +1467,19 @@ export class EnemySystem {
     const bodyRoot = bodyRoots.get(e.group);
     if (bodyRoot) {
       const co = coils.get(e.group);
+      // Use the existing wind-up clock. The body pulls back and strikes
+      // without moving the collision circle, shadow or health bar.
+      const left = attackPulses.get(e.group) ?? 0;
+      let reach = 0;
+      if (!reduced && left > 0) {
+        const duration = co?.dur ?? FOE_MELEE_LEAD;
+        const t = Math.min(1, Math.max(0, 1 - (left - 0.18) / duration));
+        reach = left > 0.18 ? -0.1 * Math.sin(t * Math.PI) : 0.17 * Math.sin(Math.PI * left / 0.18);
+      }
+      const dx = player.x - e.x, dz = player.z - e.z;
+      const distance = Math.hypot(dx, dz) || 1;
+      bodyRoot.position.x = dx / distance * reach * e.radius;
+      bodyRoot.position.z = dz / distance * reach * e.radius;
       let sc = 1,
         lean = 0;
       if (co) {
@@ -1500,8 +1550,9 @@ export class EnemySystem {
       spr.state = e.hp <= 0 ? "death" : e.hitFlash > FOE_HIT_TRIGGER ? "hurt" : atkT > 0 ? "attack" : moved > 0.02 ? "walk" : "idle";
       /* V3.1 sheets carry four-direction art — feed the locomotion intent so
        * the correct row plays (idle keeps the last facing). */
-      if (spr instanceof V31Sprite && moved > 0.02) {
-        spr.setMotion(velX, velZ);
+      if (spr instanceof V31Sprite) {
+        if (atkT > 0) spr.setMotion(player.x - e.x, player.z - e.z);
+        else if (moved > 0.02) spr.setMotion(velX, velZ);
       }
       spr.update(dt);
     }

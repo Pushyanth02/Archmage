@@ -1613,9 +1613,21 @@ export class VfxSystem {
     this.spawnParticle(pos.x, pos.y + 0.3, pos.z, 0, 1.5, 0, _c1.r, _c1.g, _c1.b, 1.5, 1.6 * this.lifeMul, 0.9, 0, 2, 0.55, 4.5, Math.random() * Math.PI * 2);
   }
   /** Quick point flash sprite (cast/muzzle feedback). */
-  muzzleFlash(pos: THREE.Vector3, color: number): void {
+  muzzleFlash(pos: THREE.Vector3, color: number, dx = 0, dz = 0, behavior = ""): void {
     if (this.disposed) return;
     _c1.setHex(color).lerp(WHITE, 0.4);
+    // A narrow jet for bolts, three separated prongs for frost, a wider
+    // ember fan for orbs. Reuse the particle pool and keep the core flash.
+    if (!this.reducedMotion && this.quality >= 0.7 && (dx || dz)) {
+      const spread = behavior === "shards" ? 0.24 : behavior === "orb" ? 0.42 : 0.1;
+      const speed = behavior === "orb" ? 6 : 10;
+      for (let i = -1; i <= 1; i++) {
+        const lateral = i * spread;
+        this.spawnParticle(pos.x, pos.y, pos.z,
+          (dx - dz * lateral) * speed, i === 0 ? 0.7 : -0.4, (dz + dx * lateral) * speed,
+          _c1.r, _c1.g, _c1.b, 0.46, 0.19, 1, 0, 2, 0, 0, 0);
+      }
+    }
     const n = this.reducedMotion ? 2 : 3;
     for (let i = 0; i < n; i++) {
       this.spawnParticle(pos.x + randRange(-0.12, 0.12), pos.y + randRange(-0.12, 0.12), pos.z + randRange(-0.12, 0.12), 0, 0, 0, _c1.r, _c1.g, _c1.b, 2 * randRange(0.85, 1.15), 0.12 * this.lifeMul, 1, 0, 0, 0, 0, 0);

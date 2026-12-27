@@ -1831,8 +1831,10 @@ export function readActiveSlot() {
 export function writeActiveSlot(i) {
   try {
     window.localStorage.setItem(ACTIVE_SLOT_KEY, String(parseActiveSlot(String(i))));
+    return true;
   } catch {
-    /* storage unavailable — slot choice lives in memory for this session */}
+    return false;
+  }
 }
 export function loadSlotMeta(i) {
   try {

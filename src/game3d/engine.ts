@@ -6,6 +6,7 @@ import type { SpriteState } from "./pixelsprites";
 import { preloadV31, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS } from "./v31sheets";
 import { preloadGameAssets, type PreloadHandle } from "./preload";
 import type { PartyCombat } from "./party-combat";
+import { Stride } from "./stride";
 import type { PlayerState, SimContext } from "./sim";
 import { Apprentice } from "./apprentice";
 import { SpellSystem } from "./spells";
@@ -495,6 +496,7 @@ export class RiftEngine {
     this.lesson.notify(this.lesson.step);
   }
   party?: PartyCombat;
+  private readonly stride = new Stride();
   /** v3.4.1 (audit, lint react-hooks/immutability): attach/detach the
    *  party bridge through methods instead of external field writes —
    *  PartyPanel no longer mutates the engine object from React land. */
@@ -1238,6 +1240,8 @@ export class RiftEngine {
     if (p === "menu" || p === "gameover" || p === "credits") {
       this.coverGraceUntil = performance.now() + 900;
     }
+    this.stride.stop();
+    this.party?.suspend();
     this.phase = p;
     this.opts.callbacks.onPhase(p);
   }
@@ -1740,6 +1744,7 @@ export class RiftEngine {
           });
           this.player.x = nx;
           this.player.z = nz;
+          this.stride.stop();
           this.player.iframe = Math.max(this.player.iframe, 0.38);
           this.vfx.burst(_fxPos.set(nx, 1, nz), color, 16, {
             speed: 6
@@ -1822,16 +1827,10 @@ export class RiftEngine {
     if (p.dead) return;
     /* movement */
     const inp = this.input;
-    let mx = inp.moveX,
-      mz = inp.moveZ;
-    const md = Math.hypot(mx, mz);
-    if (md > 1) {
-      mx /= md;
-      mz /= md;
-    }
+    this.stride.steer(inp.moveX, inp.moveZ, dt);
     const spd = p.speed * (p.surgeActive > 0 ? 1.12 : 1);
-    p.x += mx * spd * dt;
-    p.z += mz * spd * dt;
+    p.x += this.stride.x * spd * dt;
+    p.z += this.stride.z * spd * dt;
     const d = Math.hypot(p.x, p.z);
     if (d > ARENA_RADIUS - PLAYER_MARGIN) {
       p.x *= (ARENA_RADIUS - PLAYER_MARGIN) / d;

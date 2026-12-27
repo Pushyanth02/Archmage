@@ -1332,6 +1332,29 @@ function buildGlowRings(glow: Bucket): void {
   addFlatRing(glow, R * .995, R * 1.005, FENCE_HEIGHT + .02);
 
 }
+/** Broken constellation paths radiate from the seal. Bake all inlays into
+ * the existing glow mesh. A separate seed keeps props and collision intact. */
+function inlayPaths(glow: Bucket, seed: number, obstacles: Array<{x: number; z: number; r: number}>) {
+  const rng = arenaRng(seed);
+  const spokes = rng.int(5, 8);
+  const offset = rng.range(0, TAU);
+  for (let i = 0; i < spokes; i++) {
+    const angle = offset + i * TAU / spokes;
+    const bend = rng.range(-0.34, 0.34);
+    for (let r = 7.5; r < ARENA_RADIUS * 0.93; r += 1.35) {
+      const a = angle + bend * r / ARENA_RADIUS;
+      const x = Math.sin(a) * r, z = Math.cos(a) * r;
+      if (obstacles.some(o => Math.hypot(o.x - x, o.z - z) < o.r + 1)) continue;
+      const tangent = a + Math.atan(bend * r / ARENA_RADIUS);
+      const node = Math.round((r - 7.5) / 1.35) % 5 === 0;
+      const mark = node
+        ? new THREE.RingGeometry(0.21, 0.31, 4)
+        : new THREE.PlaneGeometry(0.055, rng.range(0.55, 1.05));
+      mark.rotateX(-Math.PI / 2);
+      addPart(glow, mark, x, 0.033, z, 0, tangent, 0, 1, WHITE, WHITE, 0, 1);
+    }
+  }
+}
 export function buildArena(
   act: ActDef,
   rng: RNG,
@@ -1432,6 +1455,8 @@ export function buildArena(
   /* --- rune glow rings (ground runes + fence rims + center sigil) --- */
   const glow = newBucket();
   buildGlowRings(glow);
+  inlayPaths(glow, split ^ 0x174c9, obstacles);
+  // Keep the entire floor pattern in one draw call.
   const glowMat = new THREE.MeshBasicMaterial({
     color: colors.rune,
     transparent: true,
@@ -1441,6 +1466,7 @@ export function buildArena(
     side: THREE.DoubleSide
   });
   const glowMesh = new THREE.Mesh(bucketGeometry(glow), glowMat);
+  glowMesh.name = "Arena inlays";
   glowMesh.renderOrder = 2;
   glowMesh.matrixAutoUpdate = false;
   glowMesh.updateMatrix();
