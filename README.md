@@ -55,6 +55,20 @@ The Play badge opens the live release on GitHub Pages. To try this redesign, run
 
 Touch and gamepad have full equivalents — see **Codex → Controls** in game.
 
+## Connected maps
+
+New seeds begin with `v2-`. Each run visits three route types in a seeded order over the first three acts. Roads lead through open ground. The tactical map shows paths in blue and obstacles in slate. You can still move freely off the roads.
+
+Select the seed on the title screen and enter one of these to try its opening map.
+
+| Seed | First layout | Terrain |
+|---|---|---|
+| `v2-rune-1007` | Broken Causeway | Glacial Archive |
+| `v2-rune-1002` | Ring of Courtyards | Twin Lanes |
+| `v2-rune-1000` | Split Grove | Twin Lanes |
+
+Entering an unversioned seed such as `rune-1234` retains the original terrain generator. Keep the full prefix when copying a new seed.
+
 ## 🎈 Online Party (v3.4.0)
 
 1. Open **Online Party** → enter a mage name → pick **2/3/4 players** → **Host room**.
@@ -98,11 +112,11 @@ BUILD_MODE=pages BASE_PATH=/Archmage bun run build:pages
 
 ## 🧪 Verification
 
-Run the same eleven validators as CI.
+Run the same validators as CI.
 
 ```sh
 bun run lint && bunx tsc --noEmit
-for v in saves terrain runcommit enemy-motion audio-mute blink spell-offer mercy evolutions web assets; do bun scripts/validate-$v.ts; done
+for v in scripts/validate-*.ts; do bun "$v" || exit 1; done
 ```
 
 See [browser tests](scripts/README.md) for tutorial and party checks and [operations](docs/OPERATIONS.md) for CI details.

@@ -3,6 +3,7 @@
 
 import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
+import { ARENA_RADIUS } from "@/game3d/arena-config";
 import { BOSS_DEFS, elementColor } from "@/game3d/content";
 import { ICON, PORTRAIT, bossPortrait, elementIcon } from "@/game3d/palette";
 import { useRiftStore } from "@/game3d/store";
@@ -295,7 +296,7 @@ export function HUD({
           /* faint 10-unit lattice */
           ctx.strokeStyle = "rgba(154,143,181,0.13)";
           ctx.lineWidth = 1;
-          for (let g = -50; g <= 50; g += 10) {
+          for (let g = -ARENA_RADIUS; g <= ARENA_RADIUS; g += 10) {
             ctx.beginPath();
             ctx.moveTo(sx(g), 0);
             ctx.lineTo(sx(g), H);
@@ -305,18 +306,34 @@ export function HUD({
             ctx.lineTo(W, sy(g));
             ctx.stroke();
           }
-          /* arena fence — the circular r=50 boundary as a dim violet arc */
-          const fenceR = (50 / RANGE) * (W / 2);
+          if (s.routes) {
+            ctx.strokeStyle = "#55879d";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (const path of s.routes.paths) {
+              ctx.moveTo(sx(path[0].x), sy(path[0].z));
+              for (let i = 1; i < path.length; i++) ctx.lineTo(sx(path[i].x), sy(path[i].z));
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#786778";
+            for (const o of s.routes.obstacles) {
+              ctx.beginPath();
+              ctx.ellipse(sx(o.x), sy(o.z), o.r * W / (2 * RANGE), o.r * H / (2 * RANGE), 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          /* Use the same horizontal and vertical projection as the blips. */
+          const fenceR = (ARENA_RADIUS / RANGE) * (W / 2);
           ctx.strokeStyle = "rgba(201,160,255,0.5)";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(sx(0), sy(0), fenceR, 0, Math.PI * 2);
+          ctx.ellipse(sx(0), sy(0), fenceR, fenceR * H / W, 0, 0, Math.PI * 2);
           ctx.stroke();
           /* the player's aura ring — a 10-unit reach hint */
           ctx.strokeStyle = "rgba(255,217,122,0.18)";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(W / 2, H / 2, (10 / RANGE) * (W / 2), 0, Math.PI * 2);
+          ctx.ellipse(W / 2, H / 2, 5 * W / RANGE, 5 * H / RANGE, 0, 0, Math.PI * 2);
           ctx.stroke();
           /* blips — foes crimson, elites amber, tyrants violet skulls */
           for (const b of s.blips ?? []) {
@@ -601,7 +618,7 @@ export function HUD({
             <span ref={scoreText} className="font-display block text-base font-black tabular-nums leading-tight text-[#f2e8c9]">0</span>
             <span className="mt-px flex items-center gap-1 truncate text-[7.5px] font-bold uppercase tracking-[0.16em] text-[#9a8fb5]/75">
               <span aria-hidden className="inline-block size-[4px] shrink-0 rotate-45 bg-[#9a8fb5]/60" />
-              <span ref={seedText} className="truncate font-mono tracking-[0.1em]">—</span>
+              <span ref={seedText} className="truncate font-mono normal-case tracking-[0.1em]">—</span>
             </span>
           </span>
         </div>

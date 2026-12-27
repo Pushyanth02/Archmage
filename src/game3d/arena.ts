@@ -4,6 +4,8 @@ import type { ModelKind } from "./assets";
 import { ARENA_RADIUS, GROUND_RADIUS, FENCE_HEIGHT, FENCE_STUD_COUNT, OBSTACLE_R_MIN, OBSTACLE_R_MAX } from "./arena-config";
 
 import { groveScenery } from "./grove-scenery";
+import { planRoutes, type RouteKind, type RoutePlan } from "./routes";
+import { paveRoutes } from "./route-art";
 import { preloadedFloorTexture } from "./preload";
 
 /* F-05: legacy-terrain → layout-kind fallback (old callers passing a
@@ -23,6 +25,7 @@ const TERRAIN_KIND_FALLBACK: Partial<Record<TerrainId, ArenaLayoutKind>> = {
 };
 
 export interface ArenaVisuals {
+  routes?: RoutePlan;
   group: THREE.Group;
   update: (dt: number, t: number) => void; // t = elapsed seconds
   dispose: () => void; // remove from parent + free resources; idempotent
@@ -1358,7 +1361,7 @@ function inlayPaths(glow: Bucket, seed: number, obstacles: Array<{x: number; z: 
 export function buildArena(
   act: ActDef,
   rng: RNG,
-  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; decor?: (kind: ModelKind) => THREE.Group | null },
+  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; route?: RouteKind; decor?: (kind: ModelKind) => THREE.Group | null },
 ): ArenaVisuals {
   const quality = Number.isFinite(opts.quality) ? THREE.MathUtils.clamp(opts.quality, 0.5, 1) : 1;
   const colors = {
@@ -1390,7 +1393,8 @@ export function buildArena(
   const terrain = opts.terrain !== undefined && opts.terrain in TERRAIN_KITS ? opts.terrain : "rubble";
   const kind: ArenaLayoutKind = opts.layout ?? TERRAIN_KIND_FALLBACK[terrain] ?? "scatter";
   const kit = TERRAIN_KITS[terrain];
-  const obstacles = planObstacles(layout, kind, kit.density);
+  const routes = opts.route ? planRoutes(opts.route, layout) : undefined;
+  const obstacles = routes?.obstacles ?? planObstacles(layout, kind, kit.density);
   /* lanes only: recover the seeded row axis by echoing the layout stream's
    lanes pre-draws on a same-seeded mirror (pure; real streams untouched) */
   const laneAxis = kind === "lanes" ? laneRowAxis((split ^ LAYOUT_SALT) >>> 0) : 0;
@@ -1414,11 +1418,12 @@ export function buildArena(
   /* --- ground + merged rock (patches, studs, pillars) --- */
   const ground = buildGround(c);
   group.add(ground);
+  if (routes) group.add(paveRoutes(routes, terrain, arenaRng(split ^ 0x174c9)));
   const rock = newBucket();
   const caps = newBucket();
   let flameClock: {value:number} | undefined;
   if (typeof document !== "undefined") {
-    const scenery = groveScenery(terrain, cosmetic, obstacles, quality);
+    const scenery = groveScenery(terrain, cosmetic, obstacles, quality, !!routes);
     group.add(scenery.group);
     flameClock = scenery.clock;
   } else {
@@ -1455,7 +1460,7 @@ export function buildArena(
   /* --- rune glow rings (ground runes + fence rims + center sigil) --- */
   const glow = newBucket();
   buildGlowRings(glow);
-  inlayPaths(glow, split ^ 0x174c9, obstacles);
+  if (!routes) inlayPaths(glow, split ^ 0x174c9, obstacles);
   // Keep the entire floor pattern in one draw call.
   const glowMat = new THREE.MeshBasicMaterial({
     color: colors.rune,
@@ -1675,6 +1680,7 @@ export function buildArena(
     dispose,
     radius: ARENA_RADIUS,
     lights: [hemi, dir, runeLight],
+    routes,
     obstacles
   };
 }

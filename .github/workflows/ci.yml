@@ -49,6 +49,9 @@ jobs:
       - name: Terrain determinism validator
         run: bun scripts/validate-terrain.ts
 
+      - name: Connected routes, boss access and legacy seed compatibility
+        run: bun scripts/validate-routes.ts
+
       - name: Run-commit idempotency validator
         run: bun scripts/validate-runcommit.ts
 

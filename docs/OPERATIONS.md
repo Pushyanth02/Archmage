@@ -27,6 +27,7 @@ bun run dev                      # http://localhost:3000
 bun run lint && bunx tsc --noEmit
 bun scripts/validate-saves.ts
 bun scripts/validate-foundations.ts  # persistence, input and visual regressions
+bun scripts/validate-routes.ts       # 300 connected maps, classic fixture and quality parity
 bun scripts/validate-terrain.ts  # seed determinism, 100 seeds
 bun scripts/validate-runcommit.ts
 bun scripts/validate-enemy-motion.ts

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { Sculpture } from "./sculpture";
+import { waystone } from "./route-art";
 import type { RNG, TerrainId } from "./content";
 import { ARENA_RADIUS } from "./arena-config";
 import { preloadedSceneryTexture } from "./preload";
@@ -47,6 +48,7 @@ export function groveScenery(
   rng: RNG,
   obstacles: { x: number; z: number; r: number }[],
   quality: number,
+  landmarks = false,
 ) {
   const kit = SETS[terrain];
   const positions: number[] = [];
@@ -213,7 +215,11 @@ export function groveScenery(
     uvs.push(u, v - 0.25, u + 0.25, v - 0.25, u, v, u + 0.25, v);
     indices.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
   }
-  for (const ob of obstacles) {
+  for (const [index, ob] of obstacles.entries()) {
+    if (landmarks && index % 3 === 0) {
+      waystone(masonry, terrain, ob.x, ob.z, ob.r);
+      continue;
+    }
     const prop = kit[rng.int(0, kit.length - 1)];
     const width = Math.max(
       3.6,

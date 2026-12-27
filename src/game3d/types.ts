@@ -134,6 +134,7 @@ export interface HudSnapshot {
    * 2 boss), capped, plus the player's own position. Player-relative so
    * the minimap can center on the archmage without another transform. */
   blips: { x: number; z: number; k: 0 | 1 | 2 }[];
+  routes?: import("./routes").RoutePlan;
   px: number;
   pz: number;
 }

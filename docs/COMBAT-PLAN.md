@@ -8,10 +8,16 @@ The goal is a battlefield players can read during a crowded wave on either side 
 |---|---|---|
 | Persistence | Refused saves or pointer writes block switching. A failed copy reports failure. | Offer a recovery slot and export when storage is unavailable. |
 | Party | The host clears queued actions on phase transitions. New clients exchange phase revisions, countdown and personal cooldowns. Guest controls respect these states. Both roles share Citadel panel styling. | Legacy clients lack revision protection. Add a compatibility handshake, first-frame timeout, stalled-track recovery and mirrored touch layouts. |
-| Map | Seeded arcs of diamond inlays branch from the central seal, skip obstacles and share the glow mesh. No changes to collision or gameplay randomness. | New playable layouts and biome-specific landmarks. |
+| Map | Classic seeds retain their original layouts. Phase 2 adds three connected layouts for new seeds, biome waystones, road paving and matching radar paths. | Device profiling, late-wave readability and further layout tuning. |
 | Movement | A shared, time-based steering response eases starts and turns. Release stops immediately. Walking blends into idle on the articulated mage. | Device tuning, obstacle sliding and analog gait speed. |
 | Spells and effects | Directional release particles distinguish frost, orbs and narrow casts. Lower quality and reduced motion suppress extra particles. | Attack-specific release poses, impact shapes and field boundaries for every spell family. |
 | Enemies and bosses | Attacks face the target, pull back and strike on the existing attack clock. Five distinct faceted crowns accelerate as bosses charge. | Replace individual enemy bodies in small batches. Give each boss a unique anticipation, strike and recovery sequence. |
+
+## Phase 2 · connected terrain
+
+The [example seeds](../README.md#connected-maps) open on each route family. Each act uses the same geometry for scenery anchors, player collision, enemy movement and radar. Paving adds one static mesh. Waystones join the existing scenery batch. The host renders the new maps for the party through the existing video stream.
+
+Run `bun scripts/validate-routes.ts` to compare 100 seeds across three acts at low and high quality. The test flood-fills the collision grid, checks routes and spawn points for player and boss access, probes blink placement and pins an unversioned layout. The release checks below still apply.
 
 ## Delivery order and acceptance tests
 

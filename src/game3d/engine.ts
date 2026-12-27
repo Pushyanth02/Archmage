@@ -17,6 +17,8 @@ interface BatteryLike extends EventTarget {
   level: number;
 }
 import { buildArena } from "./arena";
+import { routeForAct } from "./content";
+import { routeNames, type RoutePlan } from "./routes";
 import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
 import { VfxSystem } from "./vfx";
 import { makeInputState } from "./types";
@@ -45,6 +47,7 @@ const PICKUP_RING_GEO = new THREE.RingGeometry(0.42, 0.58, 24);
 const SIM_STEP = 1 / 60;
 /** Terrain display-name lookup for the auto-mode "New ground:" banner (10-a). */
 const TERRAIN_NAME = Object.fromEntries(TERRAINS.map(t => [t.id, t.name]));
+const BOSS_CLEARANCE = Math.max(...BOSS_DEFS.map(b => b.radius)) + 0.15;
 /** Tone-mapping base exposure (10-a: lifted 1.1 → 1.25 with the default
     brightness 100 → 130 — user order "the maps are too dark"; exposure =
     this × brightness/100, brightness an integer percent 50..250). */
@@ -1175,7 +1178,9 @@ export class RiftEngine {
     this.ctx.time = 0;
     this.time = 0;
     /* arena & first wave */
-    this.buildArenaForAct(actForWave(1));
+    const openingAct = actForWave(1);
+    this.buildArenaForAct(openingAct);
+    this.currentActId = openingAct.id;
     this.wave = 0;
     this.waveActive = false;
     this.waveDelay = 1.6;
@@ -1185,7 +1190,13 @@ export class RiftEngine {
       knight.hp = knight.hpMax = 100000;
       this.player.aimX = this.input.aimX = knight.x;
       this.player.aimZ = this.input.aimZ = knight.z;
-    } else this.opts.callbacks.onBanner("THE RIFT OPENS", actForWave(1).flavor, "#f5c96b");
+    } else {
+      const routes: RoutePlan | undefined = this.arena.routes;
+      const flavor = routes
+        ? `${TERRAIN_NAME[this.actTerrain]} · ${routeNames[routes.kind]}`
+        : openingAct.flavor;
+      this.opts.callbacks.onBanner("THE RIFT OPENS", flavor, "#f5c96b");
+    }
     this.opts.sfx.musicCombat();
     this.updateStaffColor();
     /* v2.2: hold the screen awake for the trial (best-effort). */
@@ -2020,7 +2031,10 @@ export class RiftEngine {
       this.currentActId = virtualActId;
       /* 10-a/11-a: the rift shifts ground every act (every 10 waves) —
       name the new ground in the banner so the seed-driven change reads. */
-      const flavor = `${act.flavor} · New ground: ${TERRAIN_NAME[this.actTerrain]}`;
+      const routes: RoutePlan | undefined = this.arena.routes;
+      const flavor = routes
+        ? `${TERRAIN_NAME[this.actTerrain]} · ${routeNames[routes.kind]}`
+        : `${act.flavor} · New ground: ${TERRAIN_NAME[this.actTerrain]}`;
       this.opts.callbacks.onBanner(act.name.toUpperCase(), flavor, "#f5c96b");
     }
     const isBoss = n % 10 === 0;
@@ -2120,7 +2134,8 @@ export class RiftEngine {
   *  distance + obstacle predicate; there is NO unchecked fallback. `relax`
   *  widens the search for boss congestion retries (see pendingBoss). */
   spawnPosition(boss = false, relax = 0) {
-    return safeSpawnSweep(this.player.x, this.player.z, boss, (x, z) => this.obstacleClear(x, z, 1.0), () => this.rng.next(), {
+    const clearance = boss && this.arena?.routes ? BOSS_CLEARANCE : 1;
+    return safeSpawnSweep(this.player.x, this.player.z, boss, (x, z) => this.obstacleClear(x, z, clearance), () => this.rng.next(), {
       relax
     });
   }
@@ -2956,6 +2971,7 @@ export class RiftEngine {
       quality: this.opts.settings.quality,
       terrain,
       layout: layoutKind,
+      route: routeForAct(this.runSeed, virtualActId),
       decor: k => this.assets.spawnModel(k)
     });
     /* rune rubble collision circles (plan §7) — gameplay reads these for the
@@ -3063,6 +3079,7 @@ export class RiftEngine {
       seed: this.runSeed,
       /* v3.0 minimap — live foe dots + the player's ground position */
       blips: this.computeBlips(),
+      routes: this.arena?.routes,
       px: p.x,
       pz: p.z
     };
