@@ -1127,8 +1127,8 @@ export class VfxSystem {
   }
   /* ------------------------------ per-frame ----------------------------- */
 
-  spellAccent(element: string, x: number, z: number, size: number): void {
-    this.spellArt.show(element, x, z, size, this.quality);
+  spellAccent(element: string, x: number, z: number, size: number, heading?: number): void {
+    this.spellArt.show(element, x, z, size, this.quality, heading);
   }
 
   /** Advance all pools. Call once per frame with the frame delta (seconds). */
@@ -1619,7 +1619,8 @@ export class VfxSystem {
     // A narrow jet for bolts, three separated prongs for frost, a wider
     // ember fan for orbs. Reuse the particle pool and keep the core flash.
     if (!this.reducedMotion && this.quality >= 0.7 && (dx || dz)) {
-      const spread = behavior === "shards" ? 0.24 : behavior === "orb" ? 0.42 : 0.1;
+      const spread = behavior === "shards" ? 0.24 : behavior === "orb" ? 0.42 :
+        behavior === "fan" || behavior === "crescents" ? .65 : 0.1;
       const speed = behavior === "orb" ? 6 : 10;
       for (let i = -1; i <= 1; i++) {
         const lateral = i * spread;

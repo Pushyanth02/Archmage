@@ -464,6 +464,7 @@ export class SpellSystem {
       dmg: p.dmg ?? 10,
       radius: p.radius ?? 0.4,
       color: p.color,
+      fromBoss: p.fromBoss,
       fromPlayer: p.fromPlayer ?? true,
       pierce: p.pierce ?? 0,
       homing: p.homing ?? 0,
@@ -600,7 +601,7 @@ export class SpellSystem {
               life: 0.2
             });
             ctx.vfx.impact(tmpV.set(best.x, 1.2, best.z), color, undefined, 0.9);
-            ctx.vfx.spellAccent(element, best.x, best.z, 3.8);
+            ctx.vfx.spellAccent(element, best.x, best.z, 3.8, Math.atan2(best.x - prev.x, best.z - prev.z));
             ctx.damageEnemy(best, curDmg, {
               color,
               isSpell: true
@@ -717,7 +718,7 @@ export class SpellSystem {
                 isSpell: true
               });
               ctx.vfx.impact(tmpV.set(e.x, 1.2, e.z), color, undefined, 1.3);
-              ctx.vfx.spellAccent(element, e.x, e.z, 4);
+              ctx.vfx.spellAccent(element, e.x, e.z, 4, Math.atan2(dx, dz));
               ctx.vfx.glint(tmpV.set(e.x, 1.5, e.z), 0xffffff, 1.1);
             }
           }
@@ -911,7 +912,7 @@ export class SpellSystem {
     const target = ctx.enemies.find(e => !e.dead);
     /* shared launch flash at the staff + small bloom ring at the mage */
     const aimA = Math.atan2(p.aimX - p.x, p.aimZ - p.z);
-    ctx.vfx.muzzleFlash(tmpV.set(p.x + Math.sin(aimA) * 1.1, 1.5, p.z + Math.cos(aimA) * 1.1), color);
+    ctx.vfx.muzzleFlash(tmpV.set(p.x + Math.sin(aimA) * 1.1, 1.5, p.z + Math.cos(aimA) * 1.1), color, Math.sin(aimA), Math.cos(aimA), "fan");
     ctx.vfx.ring(tmpV2.set(p.x, 0, p.z), color, 1.7, {
       life: 0.35,
       thickness: 0.35
@@ -1101,6 +1102,11 @@ export class SpellSystem {
     inner.position.y = 0.55;
     inner.renderOrder = 8;
     g.add(inner);
+    const boundary = new THREE.Mesh(rimGeo, mkAdditive(0xb1ef77, 0.58));
+    boundary.rotation.x = -Math.PI / 2;
+    boundary.position.y = 0.08;
+    boundary.renderOrder = 8;
+    g.add(boundary);
     return g;
   }
   buildTimefieldVis(): THREE.Group {
@@ -1215,7 +1221,7 @@ export class SpellSystem {
           c[0].scale.set(radius, 1, radius);
           c[1].scale.setScalar(radius * 0.32);
           c[2].scale.setScalar(radius * 0.62);
-          c[3].scale.setScalar(radius * 0.98);
+          c[3].scale.setScalar(radius);
           break;
         }
       case "cloud":
@@ -1223,6 +1229,7 @@ export class SpellSystem {
           const c = g.children;
           c[0].scale.set(radius, radius * 0.5, radius);
           c[1].scale.setScalar(radius * 0.92);
+          c[3].scale.setScalar(radius);
           c[2].scale.set(radius * 0.6, radius * 0.34, radius * 0.6);
           break;
         }
@@ -1393,12 +1400,19 @@ export class SpellSystem {
     ctx.banner("A VORTEX OPENS", "Break free before it collapses", "#d05bff");
   }
   /* ------------------------------ enemy bolts ---------------------------- */
-  spawnEnemyBolt(x: number, y: number, z: number, tx: number, tz: number, speed: number, dmg: number, color: number, radius = 0.3): void {
+  // Death can occur while iterating a projectile or a friendly field.
+  // Mark for expiry, never splice either collection during a damage callback.
+  cancelBossAttacks() {
+    for (const p of this.projectiles) if (p.fromBoss) p.life = 0;
+    for (const h of this.hazards) if (h.kind === "rift" || h.kind === "shockring") h.life = 0;
+  }
+  spawnEnemyBolt(x: number, y: number, z: number, tx: number, tz: number, speed: number, dmg: number, color: number, radius = 0.3, fromBoss = false): void {
     const dx = tx - x,
       dz = tz - z;
     const d = Math.hypot(dx, dz) || 1;
     this.spawnProjectile({
       kind: "ebolt",
+      fromBoss,
       x,
       y,
       z,
@@ -1555,7 +1569,7 @@ export class SpellSystem {
             }
             ctx.vfx.impact(tmpV.set(pr.x, pr.y, pr.z), pr.color, tmpV2.set(pr.vx, 0, pr.vz).normalize(), 1);
             if (pr.explodeRadius <= .1) {
-              ctx.vfx.spellAccent(pr.element, pr.x, pr.z, 3.6 + pr.radius);
+              ctx.vfx.spellAccent(pr.element, pr.x, pr.z, 3.6 + pr.radius, Math.atan2(pr.vx, pr.vz));
               ctx.sfx.play("impact."+pr.element,{intensity:.38});
             }
             if (pr.explodeRadius > 0.1) {
@@ -1650,7 +1664,7 @@ export class SpellSystem {
       ctx.vfx.trailPuff(tmpV.set(pr.x, 0.6, pr.z), 0x9ee670, 10, T_POD_SPORES);
     }
     ctx.shake(0.22);
-    ctx.vfx.spellAccent(pr.element,pr.x,pr.z,pr.explodeRadius*1.8);
+    ctx.vfx.spellAccent(pr.element,pr.x,pr.z,pr.explodeRadius*1.8, Math.atan2(pr.vx, pr.vz));
     ctx.sfx.play("impact."+pr.element, {
       intensity: 0.6
     });
@@ -1699,6 +1713,11 @@ export class SpellSystem {
     const p = ctx.player;
     for (let i = this.hazards.length - 1; i >= 0; i--) {
       const h = this.hazards[i];
+      if (!h.friendly && h.life <= 0) {
+        this.disposeHazard(h);
+        this.hazards.splice(i,1);
+        continue;
+      }
       h.life -= dt;
       switch (h.kind) {
         case "ward":

@@ -151,6 +151,7 @@ export type ProjKind =
   | "volley" | "ebolt" | "bossbolt";
 
 export interface Projectile {
+  fromBoss?: boolean;
   kind: ProjKind;
   x: number;
   y: number;
@@ -228,7 +229,7 @@ export interface SimContext {
   damagePlayer(amount: number, sourceX?: number, sourceZ?: number, cause?: string): void;
   damageEnemy(e: Enemy, amount: number, opts?: DamageOpts): void;
   killEnemy(e: Enemy, byPlayer: boolean): void;
-  spawnEnemyBolt(x: number, y: number, z: number, tx: number, tz: number, speed: number, dmg: number, color: number, radius?: number): void;
+  spawnEnemyBolt(x: number, y: number, z: number, tx: number, tz: number, speed: number, dmg: number, color: number, radius?: number, fromBoss?: boolean): void;
   spawnMinion(type: EnemyType, x: number, z: number): void;
   addHazard(h: Hazard): void;
   spawnBossShockring(x: number, z: number, color: number, dmg: number, speed: number): void;

@@ -1,3 +1,4 @@
+import { Tyrant } from "./tyrant";
 import * as THREE from "three";
 import { hexNum, ENEMY_DEFS, scaleEnemy, ELITE_DEFS, FOE_MOVE_SPEED_SCALE, MERCY_HP, MERCY_SPD, type EliteAffix, type EnemyDef, type EnemyType, type BossDef } from "./content";
 import type { AssetSystem } from "./assets";
@@ -13,11 +14,8 @@ export type EntitySprite = BillboardSprite | V31Sprite;
 /* ARCHMAGE: RIFTBOUND (3D Edition) — EnemySystem: 19 foe types (8 AI archetypes) + 5 tyrant brains.
    Owns enemy entities, their 3D bodies, status effects (burn/poison/slow),
    separation, ward blocking and boss state machines. Consumes SimContext.
-   Visual layers (audit P2-8): Rig_Medium foes (knight/caster bodies + the
-   Sylthara tyrant) play the shared KayKit clip bank via per-foe
-   AnimationMixers (foeAnims); every foe coils + releases on its pre-fire
-   tell (bodyRoots/coils under the enemy group). All other rigs keep their
-   intentional procedural motion. NOTE: this module never *kills* enemies —
+   Imported pixel animations share the combat clock at every quality.
+   NOTE: this module never *kills* enemies —
    it only drains HP (ctx.damageEnemy) or self-destructs (bomber, e.dead =
    true). The engine sweeps deaths. */
 
@@ -172,6 +170,8 @@ const FOE_MELEE_RANGE = 1.45; // swing anticipation starts inside this range
 const FOE_MELEE_LEAD = 0.15; // strike lands this far ahead of the wind-up
 /* v3.0 — the shared maps/types the pixel-sprite system still needs
    (formerly interleaved with the retired clip machinery). */
+const tyrants = new WeakMap<THREE.Group, Tyrant>();
+const attackLengths = new WeakMap<THREE.Group, number>();
 const foeKinds = new WeakMap<THREE.Group, PixelKind>();
 /** V3.1 asset id per foe group ("enemy_wraith"…) — null for procedural kinds. */
 const v31Ids = new WeakMap<THREE.Group, string | null>();
@@ -258,6 +258,8 @@ function beginDyingBody(sys: EnemySystem, e: Enemy): void {
   let style: DyingBody["style"] = "fall";
   if (mk === "wraith" || vid === "enemy_wraith" || vid === "boss_rift_leviathan") style = "ghost";else if (mk === "ooze" || mk === "swarm") style = "slime";else if (mk === "plant") style = "plant";
   /* clear the interaction layers so no tell/coil/bar survives on the corpse */
+  const tyrant = tyrants.get(e.group);
+  if (tyrant) tyrant.floor.visible = false;
   fireTells.delete(e.group);
   coils.delete(e.group);
   attackPulses.delete(e.group);
@@ -289,7 +291,8 @@ function updateDyingBody(b: DyingBody, dt: number): boolean {
   if (u >= 1) return false; // finished
   const e = b.e;
   /* the sprite's death frames keep advancing under the sequence */
-  if (e.sprite) e.sprite.update(dt);
+  if (e.sprite instanceof V31Sprite) e.sprite.update(dt, u);
+  else e.sprite?.update(dt);
   /* shared fade/sink window (final DYING_FADE_SPAN of the sequence) */
   const f = Math.max(0, Math.min(1, (u - b.fadeAt) / DYING_FADE_SPAN));
   const fade = 1 - f;
@@ -564,6 +567,9 @@ export function buildEnemyBody(def: EnemyDef, colorHex: number, elite: EliteAffi
   sprite.mesh.rotation.x = -0.78;
   bodyRoot.add(sprite.mesh);
   if (isBoss) {
+    const tyrant = new Tyrant();
+    tyrants.set(group, tyrant);
+    group.add(tyrant.floor);
     const crown = shardCrown(bossBrain ?? "charger", colorHex, def.radius * 1.25);
     crown.position.y = height * 0.48;
     bodyRoot.add(crown);
@@ -1052,19 +1058,20 @@ export class EnemySystem {
     /* ---- Stage F: visuals from the RESOLVED positions ---- */
     for (const e of this.enemies) {
       if (e.dead) continue;
+      const targetPlayer = ctx.nearestParty?.(e.x, e.z)?.player ?? player;
       /* melee swing anticipation (9-e attack policy, touch route): clip-driven
       melee foes start the swing as they close to strike range so the STRIKE
       lands right on the touch hit (~0.15s later); a whiff reads naturally
       if the player escapes. Re-arms at the 0.7s touch cadence. Bosses swing
       only via their told patterns (their tells carry the timing). */
-      const pdx = player.x - e.x,
-        pdz = player.z - e.z;
+      const pdx = targetPlayer.x - e.x,
+        pdz = targetPlayer.z - e.z;
       const pd = Math.hypot(pdx, pdz);
-      if (!e.boss && !player.dead && e.touchCd <= 0 && pd < e.radius + FOE_MELEE_RANGE) {
+      if (!e.boss && !targetPlayer.dead && e.touchCd <= 0 && pd < e.radius + FOE_MELEE_RANGE) {
         if (!((attackPulses.get(e.group) ?? 0) > 0)) attackPulses.set(e.group, FOE_MELEE_LEAD + 0.18);
       }
       /* visuals */
-      this.syncVisual(e, dt, player, ctx.vfx.reduced);
+      this.syncVisual(e, dt, targetPlayer, ctx.vfx.reduced);
     }
   }
   /* ------------------- Stage B: foe↔foe separation ----------------------- */
@@ -1131,6 +1138,7 @@ export class EnemySystem {
       intro/enrage grace. */
       if (pd < e.radius + PLAYER_TOUCH && e.touchCd <= 0 && !player.dead && !bossGraced) {
         e.touchCd = 0.7;
+        if (!e.boss && !fireTells.has(e.group)) attackPulses.set(e.group, .18);
         /* 10-d: the strike-land beat — a curved slash arc (kenney-crescent
         sprite, vfx.slashArc) exactly on the committed hit moment the clip
         swing was timed to (foeAttackWindup lands strikes on the touch
@@ -1554,7 +1562,25 @@ export class EnemySystem {
         if (atkT > 0) spr.setMotion(player.x - e.x, player.z - e.z);
         else if (moved > 0.02) spr.setMotion(velX, velZ);
       }
-      spr.update(dt);
+      let progress: number | undefined;
+      if (atkT > 0) {
+        const length = Math.max(atkT, attackLengths.get(e.group) ?? 0.33);
+        attackLengths.set(e.group, length);
+        // Wind up until the simulation releases, then finish the swing.
+        progress = atkT > 0.18 ? 0.6 * (length - atkT) / (length - 0.18) : 1 - 0.4 * atkT / 0.18;
+      } else attackLengths.delete(e.group);
+      const tyrant = tyrants.get(e.group);
+      if (tyrant && e.boss && spin) {
+        tyrant.floor.scale.set(1/e.group.scale.x,1/e.group.scale.y,1/e.group.scale.z);
+        const cue = tyrant.update(e.boss, Math.atan2(player.x-e.x,player.z-e.z), fireTells.get(e.group) ?? 0, reduced, spin);
+        if (bossGraces.has(e.boss)) tyrant.floor.visible = false;
+        else if (cue !== undefined && e.hp > 0) {
+          spr.state = "attack";
+          progress = cue;
+        }
+      }
+      if (spr instanceof V31Sprite) spr.update(dt, spr.state === "attack" ? progress : undefined);
+      else spr.update(dt);
     }
     /* vitals bar — visible once the foe has taken a hit (elites always).
     The body group YAWS to face the player, which would swing the bar
@@ -2044,7 +2070,7 @@ function bossVolleyFan(b: BossState, e: Enemy, ctx: SimContext, color: number, c
   for (let i = 0; i < count; i++) {
     const off = (i / Math.max(1, count - 1) - 0.5) * (spreadDeg * Math.PI / 180);
     const a = baseA + off;
-    ctx.spawnEnemyBolt(e.x, 1.8, e.z, e.x + Math.sin(a) * 30, e.z + Math.cos(a) * 30, speed, e.dmg * dmgFrac, color, 0.42);
+    ctx.spawnEnemyBolt(e.x, 1.8, e.z, e.x + Math.sin(a) * 30, e.z + Math.cos(a) * 30, speed, e.dmg * dmgFrac, color, 0.42, true);
   }
   ctx.vfx.muzzleFlash(_tellPos.set(e.x, 1.9, e.z), color); // release flash
   ctx.sfx.play("volley", {
@@ -2058,7 +2084,7 @@ function bossSpiralArm(b: BossState, e: Enemy, ctx: SimContext, color: number, d
     b.volleyT = interval;
     for (let arm = 0; arm < armCount; arm++) {
       const a = b.angle + arm / armCount * Math.PI * 2;
-      ctx.spawnEnemyBolt(e.x, 1.8, e.z, e.x + Math.sin(a) * 30, e.z + Math.cos(a) * 30, 9.5, e.dmg * 0.32, color, 0.4);
+      ctx.spawnEnemyBolt(e.x, 1.8, e.z, e.x + Math.sin(a) * 30, e.z + Math.cos(a) * 30, 9.5, e.dmg * 0.32, color, 0.4, true);
     }
   }
 }

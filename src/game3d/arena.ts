@@ -1423,7 +1423,8 @@ export function buildArena(
   const caps = newBucket();
   let flameClock: {value:number} | undefined;
   if (typeof document !== "undefined") {
-    const scenery = groveScenery(terrain, cosmetic, obstacles, quality, !!routes);
+    const scenery = groveScenery(terrain, cosmetic, obstacles, quality, !!routes, opts.decor, decorClones);
+    for (const prop of decorClones) group.add(prop);
     group.add(scenery.group);
     flameClock = scenery.clock;
   } else {

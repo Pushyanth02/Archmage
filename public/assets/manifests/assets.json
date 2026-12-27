@@ -1,6 +1,6 @@
 {
-  "generator": "Archmage Moonlit Grove art library",
-  "version": "2.0.0",
+  "generator": "Archmage asset inventory",
+  "version": "2.1.0",
   "packs": [
     {
       "id": "archmage-grove",
@@ -16,12 +16,7 @@
       "licenseReviewer": "Archmage art integration",
       "reviewedAt": "2026-12-09",
       "files": [
-        "particles/flare.png",
-        "particles/glow-soft.png",
         "particles/glow.png",
-        "particles/kenney-crescent.png",
-        "particles/kenney-ripple.png",
-        "particles/lightrays.png",
         "particles/muzzle.png",
         "particles/ring.png",
         "particles/smoke.png",
@@ -90,32 +85,8 @@
         "v31/preview/biome_rubble.webp",
         "v31/preview/biome_thornwild.webp",
         "v31/preview/biome_undead_crypt.webp",
-        "v31/preview/boss_blight_colossus.webp",
-        "v31/preview/boss_bone_regent.webp",
-        "v31/preview/boss_pyre_behemoth.webp",
-        "v31/preview/boss_rift_leviathan.webp",
-        "v31/preview/boss_void_seraph.webp",
-        "v31/preview/enemy_bone_archer.webp",
-        "v31/preview/enemy_cultist_acolyte.webp",
-        "v31/preview/enemy_fire_imp.webp",
-        "v31/preview/enemy_flesh_construct.webp",
-        "v31/preview/enemy_ghoul.webp",
-        "v31/preview/enemy_herald.webp",
-        "v31/preview/enemy_lancer.webp",
-        "v31/preview/enemy_necromancer.webp",
-        "v31/preview/enemy_null_beast.webp",
         "v31/preview/enemy_orb.webp",
-        "v31/preview/enemy_plaguebearer.webp",
-        "v31/preview/enemy_shade.webp",
-        "v31/preview/enemy_shieldbone_knight.webp",
         "v31/preview/enemy_skeleton_warrior.webp",
-        "v31/preview/enemy_skitter.webp",
-        "v31/preview/enemy_stalker.webp",
-        "v31/preview/enemy_swarm.webp",
-        "v31/preview/enemy_timewalker.webp",
-        "v31/preview/enemy_void_golem.webp",
-        "v31/preview/enemy_weaver.webp",
-        "v31/preview/enemy_wraith.webp",
         "v31/preview/mage_aethermancer.webp",
         "v31/preview/mage_chronomancer.webp",
         "v31/preview/mage_cryomancer.webp",
@@ -134,32 +105,8 @@
         "v31/relics/staff_storm.png",
         "v31/relics/staff_void.png",
         "v31/relics/tome.png",
-        "v31/sprites/boss_blight_colossus.png",
-        "v31/sprites/boss_bone_regent.png",
-        "v31/sprites/boss_pyre_behemoth.png",
-        "v31/sprites/boss_rift_leviathan.png",
-        "v31/sprites/boss_void_seraph.png",
-        "v31/sprites/enemy_bone_archer.png",
-        "v31/sprites/enemy_cultist_acolyte.png",
-        "v31/sprites/enemy_fire_imp.png",
-        "v31/sprites/enemy_flesh_construct.png",
-        "v31/sprites/enemy_ghoul.png",
-        "v31/sprites/enemy_herald.png",
-        "v31/sprites/enemy_lancer.png",
-        "v31/sprites/enemy_necromancer.png",
-        "v31/sprites/enemy_null_beast.png",
         "v31/sprites/enemy_orb.png",
-        "v31/sprites/enemy_plaguebearer.png",
-        "v31/sprites/enemy_shade.png",
-        "v31/sprites/enemy_shieldbone_knight.png",
         "v31/sprites/enemy_skeleton_warrior.png",
-        "v31/sprites/enemy_skitter.png",
-        "v31/sprites/enemy_stalker.png",
-        "v31/sprites/enemy_swarm.png",
-        "v31/sprites/enemy_timewalker.png",
-        "v31/sprites/enemy_void_golem.png",
-        "v31/sprites/enemy_weaver.png",
-        "v31/sprites/enemy_wraith.png",
         "v31/sprites/icons_pickups_schools.png",
         "v31/sprites/mage_aethermancer.png",
         "v31/sprites/mage_chronomancer.png",
@@ -195,6 +142,147 @@
         "v31/tilesets/tileset_cursed_grove.png",
         "v31/tilesets/tileset_undead_crypt.png"
       ]
+    },
+    {
+      "id": "adventurers",
+      "pack": "KayKit Adventurers",
+      "author": "Kay Lousberg",
+      "sourceUrl": "https://kaylousberg.itch.io/kaykit-adventurers",
+      "licenseId": "CC0-1.0",
+      "attributionRequired": false,
+      "commercialUseVerified": true,
+      "reviewedAt": "2026-12-27",
+      "licenseStatus": "verified",
+      "licenseEvidenceUrl": "https://kaylousberg.itch.io/kaykit-adventurers",
+      "licenseEvidenceType": "license-page",
+      "archiveUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "files": [
+        "models/mage.glb"
+      ]
+    },
+    {
+      "id": "kenney",
+      "pack": "Graveyard Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+      "licenseId": "CC0-1.0",
+      "attributionRequired": false,
+      "commercialUseVerified": true,
+      "reviewedAt": "2026-12-27",
+      "licenseStatus": "verified",
+      "licenseEvidenceUrl": "https://opengameart.org/content/graveyard-kit",
+      "licenseEvidenceType": "license-page",
+      "archiveUrl": "https://github.com/Pushyanth02/Archmage/tree/20ddce6ec83d82fdd4085d5521960638ff26394b/public/assets/models",
+      "files": [
+        "models/terrain-crypt.glb",
+        "models/terrain-sarcophagus.glb",
+        "models/terrain-pillar.glb",
+        "models/terrain-tree.glb",
+        "models/terrain-tomb.glb",
+        "models/terrain-cross.glb",
+        "models/terrain-lantern.glb"
+      ]
+    },
+    {
+      "id": "kronbits",
+      "pack": "Particle Pack",
+      "author": "Kronbits",
+      "sourceUrl": "https://kronbits.itch.io/particle-pack",
+      "licenseId": "CC0-1.0",
+      "attributionRequired": false,
+      "commercialUseVerified": true,
+      "reviewedAt": "2026-12-27",
+      "licenseStatus": "verified",
+      "licenseEvidenceUrl": "https://kronbits.itch.io/particle-pack",
+      "licenseEvidenceType": "license-page",
+      "archiveUrl": "https://github.com/Pushyanth02/Archmage/tree/20ddce6ec83d82fdd4085d5521960638ff26394b/public/assets/particles",
+      "files": [
+        "particles/flare.png",
+        "particles/glow-soft.png",
+        "particles/lightrays.png"
+      ]
+    },
+    {
+      "id": "kenney-fx",
+      "pack": "Particle Pack",
+      "author": "Kenney",
+      "sourceUrl": "https://opengameart.org/content/particle-pack-80-sprites",
+      "licenseId": "CC0-1.0",
+      "attributionRequired": false,
+      "commercialUseVerified": true,
+      "reviewedAt": "2026-12-27",
+      "licenseStatus": "verified",
+      "licenseEvidenceUrl": "https://opengameart.org/content/particle-pack-80-sprites",
+      "licenseEvidenceType": "license-page",
+      "archiveUrl": "https://github.com/Pushyanth02/Archmage/tree/20ddce6ec83d82fdd4085d5521960638ff26394b/public/assets/particles",
+      "files": [
+        "particles/kenney-crescent.png",
+        "particles/kenney-ripple.png"
+      ]
+    },
+    {
+      "id": "duelyst",
+      "pack": "OpenDuelyst · pixel combatants",
+      "author": "Counterplay Games",
+      "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+      "licenseId": "CC0-1.0",
+      "attributionRequired": false,
+      "commercialUseVerified": true,
+      "reviewedAt": "2026-12-27",
+      "licenseStatus": "verified",
+      "licenseEvidenceUrl": "https://github.com/open-duelyst/duelyst/blob/df697549cad25dae6f7a2a863989e2e380841a5b/LICENSE",
+      "licenseEvidenceType": "license-file",
+      "archiveUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+      "files": [
+        "v31/sprites/enemy_ghoul.png",
+        "v31/preview/enemy_ghoul.webp",
+        "v31/sprites/enemy_bone_archer.png",
+        "v31/preview/enemy_bone_archer.webp",
+        "v31/sprites/enemy_swarm.png",
+        "v31/preview/enemy_swarm.webp",
+        "v31/sprites/enemy_fire_imp.png",
+        "v31/preview/enemy_fire_imp.webp",
+        "v31/sprites/enemy_skitter.png",
+        "v31/preview/enemy_skitter.webp",
+        "v31/sprites/enemy_shieldbone_knight.png",
+        "v31/preview/enemy_shieldbone_knight.webp",
+        "v31/sprites/enemy_stalker.png",
+        "v31/preview/enemy_stalker.webp",
+        "v31/sprites/enemy_plaguebearer.png",
+        "v31/preview/enemy_plaguebearer.webp",
+        "v31/sprites/enemy_cultist_acolyte.png",
+        "v31/preview/enemy_cultist_acolyte.webp",
+        "v31/sprites/enemy_flesh_construct.png",
+        "v31/preview/enemy_flesh_construct.webp",
+        "v31/sprites/enemy_lancer.png",
+        "v31/preview/enemy_lancer.webp",
+        "v31/sprites/enemy_wraith.png",
+        "v31/preview/enemy_wraith.webp",
+        "v31/sprites/enemy_necromancer.png",
+        "v31/preview/enemy_necromancer.webp",
+        "v31/sprites/enemy_herald.png",
+        "v31/preview/enemy_herald.webp",
+        "v31/sprites/enemy_shade.png",
+        "v31/preview/enemy_shade.webp",
+        "v31/sprites/enemy_timewalker.png",
+        "v31/preview/enemy_timewalker.webp",
+        "v31/sprites/enemy_weaver.png",
+        "v31/preview/enemy_weaver.webp",
+        "v31/sprites/enemy_void_golem.png",
+        "v31/preview/enemy_void_golem.webp",
+        "v31/sprites/enemy_null_beast.png",
+        "v31/preview/enemy_null_beast.webp",
+        "v31/sprites/boss_bone_regent.png",
+        "v31/preview/boss_bone_regent.webp",
+        "v31/sprites/boss_pyre_behemoth.png",
+        "v31/preview/boss_pyre_behemoth.webp",
+        "v31/sprites/boss_void_seraph.png",
+        "v31/preview/boss_void_seraph.webp",
+        "v31/sprites/boss_blight_colossus.png",
+        "v31/preview/boss_blight_colossus.webp",
+        "v31/sprites/boss_rift_leviathan.png",
+        "v31/preview/boss_rift_leviathan.webp"
+      ]
     }
   ],
   "assets": [
@@ -203,38 +291,32 @@
       "uri": "particles/flare.png",
       "kind": "sprite",
       "format": "png",
-      "byteSize": 490,
+      "byteSize": 23128,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Kronbits",
+        "sourceUrl": "https://kronbits.itch.io/particle-pack",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a0c10bfaecd311fca20a00e71203ef957bdca068553930f3cdfa28494896165a"
     },
     {
       "id": "sprite.glow-soft",
       "uri": "particles/glow-soft.png",
       "kind": "sprite",
       "format": "png",
-      "byteSize": 464,
+      "byteSize": 20247,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Kronbits",
+        "sourceUrl": "https://kronbits.itch.io/particle-pack",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "bfcb62cdb9a7be6c9233f155f9dac5c590420ab2e199c6468bf0d8c05a5411be"
     },
     {
       "id": "sprite.glow",
@@ -260,57 +342,48 @@
       "uri": "particles/kenney-crescent.png",
       "kind": "sprite",
       "format": "png",
-      "byteSize": 796,
+      "byteSize": 33547,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/particle-pack-80-sprites",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "662fb425ce5b590da8c4b265fe2f3b7e7b99c3eb3b0089e4c31dee3ef69f3465"
     },
     {
       "id": "sprite.kenney-ripple",
       "uri": "particles/kenney-ripple.png",
       "kind": "sprite",
       "format": "png",
-      "byteSize": 1441,
+      "byteSize": 51186,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/particle-pack-80-sprites",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "585f5942b413912ae9446d17210ec428cd48666b5e1c3b220df66d7ee8b4c65f"
     },
     {
       "id": "sprite.lightrays",
       "uri": "particles/lightrays.png",
       "kind": "sprite",
       "format": "png",
-      "byteSize": 708,
+      "byteSize": 35503,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Kronbits",
+        "sourceUrl": "https://kronbits.itch.io/particle-pack",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a4dc8f868d28d75bcc947a3a18b9aa9875e5539e0d55db9b1889882b7a568e03"
     },
     {
       "id": "sprite.muzzle",
@@ -1609,266 +1682,280 @@
       "uri": "v31/preview/boss_blight_colossus.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 24784,
+      "byteSize": 1236,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "292ee41b6d7f47c44cb75f3c399232d93ac20e5116d6e88bb2ccd7ee50a49348",
+      "sourceFiles": [
+        "boss_borealjuggernaut.png",
+        "boss_borealjuggernaut.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.boss_bone_regent",
       "uri": "v31/preview/boss_bone_regent.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 18608,
+      "byteSize": 1296,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "dada9aef5d96125a31b56b81d47cf555be1a7c38981439cf4a96069a615d46c1",
+      "sourceFiles": [
+        "neutral_golemdragonbone.png",
+        "neutral_golemdragonbone.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.boss_pyre_behemoth",
       "uri": "v31/preview/boss_pyre_behemoth.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 19230,
+      "byteSize": 1836,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "f8c13330a0a60d8a6ab94af92bc89b81914fa28ff45c9b447e34eb3d09651fc4",
+      "sourceFiles": [
+        "neutral_moltengolem.png",
+        "neutral_moltengolem.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.boss_rift_leviathan",
       "uri": "v31/preview/boss_rift_leviathan.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 20954,
+      "byteSize": 1022,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "7720f68f26d033d4db7ceff8fdc819d2122d2cb59a032bcc44231f8d4b84f1d1",
+      "sourceFiles": [
+        "f6_whitewyvern.png",
+        "f6_whitewyvern.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.boss_void_seraph",
       "uri": "v31/preview/boss_void_seraph.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 22516,
+      "byteSize": 850,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "df946ebc9f158c7b04e6c086d5c41ca81c3879c2e1d76df5d1d47ed241b30d25",
+      "sourceFiles": [
+        "f6_ghostseraphim.png",
+        "f6_ghostseraphim.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_bone_archer",
       "uri": "v31/preview/enemy_bone_archer.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 14524,
+      "byteSize": 760,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "ecc42155f676bc5e54c94c89ae39f9abf289cbb1a1210332330bbb26dde8f3d3",
+      "sourceFiles": [
+        "f1_backlinearcher.png",
+        "f1_backlinearcher.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_cultist_acolyte",
       "uri": "v31/preview/enemy_cultist_acolyte.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 17016,
+      "byteSize": 938,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "c845b70fc3068fd0565dbf682bff6df5b978ef45eb3044e74c8392b01b7ed182",
+      "sourceFiles": [
+        "f4_skullcaster.png",
+        "f4_skullcaster.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_fire_imp",
       "uri": "v31/preview/enemy_fire_imp.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 20018,
+      "byteSize": 1008,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "3b0854730620c3551b5091703f3a9bcac611778e744fcfeb0662e162ae8eb2f3",
+      "sourceFiles": [
+        "neutral_monsterflamewing.png",
+        "neutral_monsterflamewing.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_flesh_construct",
       "uri": "v31/preview/enemy_flesh_construct.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 17464,
+      "byteSize": 834,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b6329bfc9b9f44bb03ba54e92bdff11814cb9a4a7fc6b5d266e8296d3fd1fe00",
+      "sourceFiles": [
+        "f4_underworldbrute.png",
+        "f4_underworldbrute.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_ghoul",
       "uri": "v31/preview/enemy_ghoul.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 15394,
+      "byteSize": 616,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "3cd300efeb72fcd58902da6db6ea7adf35ed707b9d317b2ada92199ec9369f9c",
+      "sourceFiles": [
+        "neutral_ghoulie.png",
+        "neutral_ghoulie.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_herald",
       "uri": "v31/preview/enemy_herald.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 14580,
+      "byteSize": 1162,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "1ea66456a145215c7f3236910b02990581fb1e398282c55935223575c3c101d7",
+      "sourceFiles": [
+        "f6_treant.png",
+        "f6_treant.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_lancer",
       "uri": "v31/preview/enemy_lancer.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 15274,
+      "byteSize": 958,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "27901393f36ad06ec19b66f099962cd9878128f8e19376c56a9bae6ca3c08600",
+      "sourceFiles": [
+        "f1_sunforgelancer.png",
+        "f1_sunforgelancer.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_necromancer",
       "uri": "v31/preview/enemy_necromancer.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 19208,
+      "byteSize": 974,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "db8095f5701e178a0c598b417982bea5aca80386c728e5ca4b00e25546d26c14",
+      "sourceFiles": [
+        "f4_deathknell.png",
+        "f4_deathknell.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_null_beast",
       "uri": "v31/preview/enemy_null_beast.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 16796,
+      "byteSize": 410,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "213737bc372ee16d8c6c8ed4f9f379f88ed82fef1fa019a948473398d1377cd6",
+      "sourceFiles": [
+        "neutral_beastphasehound.png",
+        "neutral_beastphasehound.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_orb",
@@ -1894,57 +1981,60 @@
       "uri": "v31/preview/enemy_plaguebearer.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 16096,
+      "byteSize": 628,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "54c4b87b2ac04b7a5a008a3afc2d2ba24e8c1aa0373230d749f6056ed3ed0aca",
+      "sourceFiles": [
+        "neutral_monsterexplodingdemon.png",
+        "neutral_monsterexplodingdemon.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_shade",
       "uri": "v31/preview/enemy_shade.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 17698,
+      "byteSize": 534,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "12f50009c803582f7707ff05a773386ebd6cb907769b4f607214452469def726",
+      "sourceFiles": [
+        "f4_shadowdancer.png",
+        "f4_shadowdancer.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_shieldbone_knight",
       "uri": "v31/preview/enemy_shieldbone_knight.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 16058,
+      "byteSize": 1450,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "e741d522da8eb43672e0d91120c427c39bc1aa4b1d2499afebf45346f916bc6c",
+      "sourceFiles": [
+        "boss_chaosknight.png",
+        "boss_chaosknight.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_skeleton_warrior",
@@ -1970,133 +2060,140 @@
       "uri": "v31/preview/enemy_skitter.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 15878,
+      "byteSize": 452,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "8464b867c5243ea211ddaead2f06a19daec1b212eafbaf5303563f70b8f8a78e",
+      "sourceFiles": [
+        "f4_crawler.png",
+        "f4_crawler.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_stalker",
       "uri": "v31/preview/enemy_stalker.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 13508,
+      "byteSize": 566,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "402d6f238081ca83ab5c0833f4cc4fc6ea510c920e7eb6bbfc0b1696b6903e19",
+      "sourceFiles": [
+        "f4_nightsorrow.png",
+        "f4_nightsorrow.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_swarm",
       "uri": "v31/preview/enemy_swarm.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 12972,
+      "byteSize": 600,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "fa0dd8c91e40dbb722a9e26bc3bb7f831f0a6a13575f150ec6578ac4f11f5947",
+      "sourceFiles": [
+        "f4_miniminion.png",
+        "f4_miniminion.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_timewalker",
       "uri": "v31/preview/enemy_timewalker.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 19470,
+      "byteSize": 750,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d94ca42b0b71fec051028d305425c7ce88128a5a987a1c7cfe217613817c17ef",
+      "sourceFiles": [
+        "neutral_timekeeper.png",
+        "neutral_timekeeper.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_void_golem",
       "uri": "v31/preview/enemy_void_golem.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 15940,
+      "byteSize": 620,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "4656c4d0ca63088b6f9b6b9a06f491e6ca6931458af26dbf0ee1da020edad821",
+      "sourceFiles": [
+        "neutral_golemstone.png",
+        "neutral_golemstone.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_weaver",
       "uri": "v31/preview/enemy_weaver.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 20644,
+      "byteSize": 978,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "1b4831d0dc4a44367424febeda37a747e0c6c78040ee3c2f914ecdf97e3cc06c",
+      "sourceFiles": [
+        "neutral_healingmystic.png",
+        "neutral_healingmystic.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.enemy_wraith",
       "uri": "v31/preview/enemy_wraith.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 15678,
+      "byteSize": 770,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "4d0ca0539ab5ae7a572fbf2e3942bed052ba17f819fc897d9559ed1e127d8900",
+      "sourceFiles": [
+        "f6_waterelemental.png",
+        "f6_waterelemental.plist"
+      ]
     },
     {
       "id": "icon.v31.preview.mage_aethermancer",
@@ -2445,266 +2542,280 @@
       "uri": "v31/sprites/boss_blight_colossus.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 146146,
+      "byteSize": 74040,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "6ddfa9fa5070aaab2decf13821970c05ee04809de11a84a3008be59e2ba4fe8b",
+      "sourceFiles": [
+        "boss_borealjuggernaut.png",
+        "boss_borealjuggernaut.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.boss_bone_regent",
       "uri": "v31/sprites/boss_bone_regent.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 134308,
+      "byteSize": 28516,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "02e3860a9d873246baaf87662c0f3e53a6e0fb5f82ce0c163816fc7d434292b6",
+      "sourceFiles": [
+        "neutral_golemdragonbone.png",
+        "neutral_golemdragonbone.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.boss_pyre_behemoth",
       "uri": "v31/sprites/boss_pyre_behemoth.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 135160,
+      "byteSize": 111190,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "dc3868c0c7ed659a421f64008a4af2813588553b89c2eb477b9e04701a670eeb",
+      "sourceFiles": [
+        "neutral_moltengolem.png",
+        "neutral_moltengolem.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.boss_rift_leviathan",
       "uri": "v31/sprites/boss_rift_leviathan.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 136241,
+      "byteSize": 40298,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "da9e15d2ceef33088d1f573bdcb978ef3a7585149a6d4547079c4c2e95efaca8",
+      "sourceFiles": [
+        "f6_whitewyvern.png",
+        "f6_whitewyvern.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.boss_void_seraph",
       "uri": "v31/sprites/boss_void_seraph.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 135250,
+      "byteSize": 59609,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "12d5fca51da38ebf5da7eb406081fa1f065e688c3b4c349d803de5a87e322eb2",
+      "sourceFiles": [
+        "f6_ghostseraphim.png",
+        "f6_ghostseraphim.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_bone_archer",
       "uri": "v31/sprites/enemy_bone_archer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 34713,
+      "byteSize": 36528,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a4c0c79efacd7be0b58059ed5502e8a1b2f7adb842b88ea78d3c52e642521bff",
+      "sourceFiles": [
+        "f1_backlinearcher.png",
+        "f1_backlinearcher.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_cultist_acolyte",
       "uri": "v31/sprites/enemy_cultist_acolyte.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 39112,
+      "byteSize": 62869,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "ee2e9a88a3d02914fc7b2910b068876e3bf579cf9f5d36646e29f6c8d5700b80",
+      "sourceFiles": [
+        "f4_skullcaster.png",
+        "f4_skullcaster.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_fire_imp",
       "uri": "v31/sprites/enemy_fire_imp.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 43619,
+      "byteSize": 25789,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "135c5696723cb1747c1bf93d422648188496b7f614e81f006597289db93a0ce8",
+      "sourceFiles": [
+        "neutral_monsterflamewing.png",
+        "neutral_monsterflamewing.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_flesh_construct",
       "uri": "v31/sprites/enemy_flesh_construct.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 42758,
+      "byteSize": 36196,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "3213758a0ac75fe2b553fb66f48499783c1b7ef98192e696215ee901ec1fd85f",
+      "sourceFiles": [
+        "f4_underworldbrute.png",
+        "f4_underworldbrute.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_ghoul",
       "uri": "v31/sprites/enemy_ghoul.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 38376,
+      "byteSize": 36204,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "32598f517b4b3c6f6ccf5a5369546a433e922dcda1ea7c3f0d8e4ef5a1f6f665",
+      "sourceFiles": [
+        "neutral_ghoulie.png",
+        "neutral_ghoulie.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_herald",
       "uri": "v31/sprites/enemy_herald.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 41029,
+      "byteSize": 36537,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "7f9cf9421bae0762cc41db3bdcb2e12d2df47a5330ee9a67c72aaa8db9dd4d67",
+      "sourceFiles": [
+        "f6_treant.png",
+        "f6_treant.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_lancer",
       "uri": "v31/sprites/enemy_lancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 35296,
+      "byteSize": 32176,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a11d087e9467bdcda6d5413b6c85462fe17cfb5197adf1d5f26d98a45c8d3c77",
+      "sourceFiles": [
+        "f1_sunforgelancer.png",
+        "f1_sunforgelancer.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_necromancer",
       "uri": "v31/sprites/enemy_necromancer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 43499,
+      "byteSize": 58435,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "ada70a943bdb9df1e8eb7c8d9d7608a494d55dadc5958baf1b2c4e4c7727eea6",
+      "sourceFiles": [
+        "f4_deathknell.png",
+        "f4_deathknell.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_null_beast",
       "uri": "v31/sprites/enemy_null_beast.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 43446,
+      "byteSize": 11838,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "dc1750ff1979e9405634693677f43a89859f85996b50962563df01907509be9f",
+      "sourceFiles": [
+        "neutral_beastphasehound.png",
+        "neutral_beastphasehound.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_orb",
@@ -2730,57 +2841,60 @@
       "uri": "v31/sprites/enemy_plaguebearer.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 42465,
+      "byteSize": 20179,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a2a516a62579a71505f315404166d9b39182eb1584f7d57cb5cdadc359a749f9",
+      "sourceFiles": [
+        "neutral_monsterexplodingdemon.png",
+        "neutral_monsterexplodingdemon.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_shade",
       "uri": "v31/sprites/enemy_shade.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 36814,
+      "byteSize": 12988,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d0c1ff264eac6a0930da310c6e430d41fd79ebb9007ee86bacbb3249f41bfdf2",
+      "sourceFiles": [
+        "f4_shadowdancer.png",
+        "f4_shadowdancer.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_shieldbone_knight",
       "uri": "v31/sprites/enemy_shieldbone_knight.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 39170,
+      "byteSize": 94082,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "81bb0c2ff1d3967c5aab03b462b14b126d299fed83e7054f816fe3323134e2b4",
+      "sourceFiles": [
+        "boss_chaosknight.png",
+        "boss_chaosknight.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_skeleton_warrior",
@@ -2806,133 +2920,140 @@
       "uri": "v31/sprites/enemy_skitter.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 36700,
+      "byteSize": 8321,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b17784cf5d9fd6c4eae492cb3d6c73d086c395caa9c0d89e2cc0810b7b6fd4a3",
+      "sourceFiles": [
+        "f4_crawler.png",
+        "f4_crawler.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_stalker",
       "uri": "v31/sprites/enemy_stalker.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 34834,
+      "byteSize": 13633,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d8ec9da39151dc88beb2b30b32a910aaa7b3fa93a68a1ad782d0eb9e0ae06b2c",
+      "sourceFiles": [
+        "f4_nightsorrow.png",
+        "f4_nightsorrow.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_swarm",
       "uri": "v31/sprites/enemy_swarm.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 33660,
+      "byteSize": 26750,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "55a265f08b723679943ff1235c0f2b57f8b7e88dd3e91e192f97e656edcca258",
+      "sourceFiles": [
+        "f4_miniminion.png",
+        "f4_miniminion.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_timewalker",
       "uri": "v31/sprites/enemy_timewalker.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 44467,
+      "byteSize": 43490,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b1e278d3aa0f543bf66def3baf5ef9f8f56ea60a93397bbc75c99a736d7c7d9d",
+      "sourceFiles": [
+        "neutral_timekeeper.png",
+        "neutral_timekeeper.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_void_golem",
       "uri": "v31/sprites/enemy_void_golem.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 45135,
+      "byteSize": 13095,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "fe5010ec1cc3ed35c16046d9b3723d6fdf15242bdfd077db3472d99f5506233b",
+      "sourceFiles": [
+        "neutral_golemstone.png",
+        "neutral_golemstone.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_weaver",
       "uri": "v31/sprites/enemy_weaver.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 45360,
+      "byteSize": 36678,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "82c9126a80f12d195c5aeef227895d881ab2f72039cdb5ac26e9e0a7f740d00d",
+      "sourceFiles": [
+        "neutral_healingmystic.png",
+        "neutral_healingmystic.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.enemy_wraith",
       "uri": "v31/sprites/enemy_wraith.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 35123,
+      "byteSize": 18798,
       "license": {
-        "author": "Archmage contributors",
-        "sourceUrl": "https://github.com/Pushyanth02/Archmage",
-        "licenseId": "MIT",
-        "attributionRequired": true,
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
         "commercialUseVerified": true,
-        "licenseStatus": "verified",
-        "licenseEvidenceUrl": "https://github.com/Pushyanth02/Archmage/blob/main/LICENSE",
-        "licenseEvidenceType": "license-file",
-        "licenseReviewer": "Archmage art integration",
-        "reviewedAt": "2026-12-09"
-      }
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "48d5884ceea41f5fe2861aec765e71157d9e92f4c749cd57a2fdd0ff80e59370",
+      "sourceFiles": [
+        "f6_waterelemental.png",
+        "f6_waterelemental.plist"
+      ]
     },
     {
       "id": "icon.v31.sprites.icons_pickups_schools",
@@ -3579,6 +3700,207 @@
         "licenseReviewer": "Archmage art integration",
         "reviewedAt": "2026-12-09"
       }
+    },
+    {
+      "id": "model.mage",
+      "uri": "models/mage.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 563736,
+      "sha256": "a27d6cd7d49f4a320a7ca7f46ef1c25d425d5f4cb52ac97ef79b32e6e3065e96",
+      "sourceFiles": [
+        "Mage.glb"
+      ],
+      "license": {
+        "author": "Kay Lousberg",
+        "sourceUrl": "https://kaylousberg.itch.io/kaykit-adventurers",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": [
+        "Death_A",
+        "Hit_A",
+        "Idle",
+        "Running_A",
+        "Spellcast_Long",
+        "Spellcast_Raise",
+        "Spellcast_Shoot",
+        "Throw"
+      ]
+    },
+    {
+      "id": "model.terrain-crypt",
+      "uri": "models/terrain-crypt.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 47916,
+      "sha256": "d109b24d0302e4ceca33264b8ea461ce4d32bbfa88f9dfcb0cbb90932ab98b76",
+      "sourceFiles": [
+        "terrain-crypt.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-sarcophagus",
+      "uri": "models/terrain-sarcophagus.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 21948,
+      "sha256": "2e146a264f145e9f0df258af24ea3c859f2d3354b0338b4f6a44da10373ec127",
+      "sourceFiles": [
+        "terrain-sarcophagus.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-pillar",
+      "uri": "models/terrain-pillar.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 19600,
+      "sha256": "848e962eb362cedcbd4c790472352eab3ab7e4aa7e44801b49f498890103da48",
+      "sourceFiles": [
+        "terrain-pillar.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-tree",
+      "uri": "models/terrain-tree.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 41872,
+      "sha256": "4b4926df250bbda2326d66b5f20bbb539b9aa450910bc9539449d6bdb362ecc7",
+      "sourceFiles": [
+        "terrain-tree.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-tomb",
+      "uri": "models/terrain-tomb.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 26900,
+      "sha256": "fe58c36cf6caa0ab3f65639c079d799fbeeab8ad67e3658b6c6ee803ffd64023",
+      "sourceFiles": [
+        "terrain-tomb.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-cross",
+      "uri": "models/terrain-cross.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 31632,
+      "sha256": "c681bd5985be2d5a406b91fed8186912c3c0b77866adf0dad0ff8194e4cc199e",
+      "sourceFiles": [
+        "terrain-cross.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
+    },
+    {
+      "id": "model.terrain-lantern",
+      "uri": "models/terrain-lantern.glb",
+      "kind": "model",
+      "format": "glb",
+      "byteSize": 45488,
+      "sha256": "cef5eec257c4f5706781289c36e495cb844b58323c2372bd2ad042c83aa8b876",
+      "sourceFiles": [
+        "terrain-lantern.glb"
+      ],
+      "license": {
+        "author": "Kenney",
+        "sourceUrl": "https://opengameart.org/content/graveyard-kit",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "budget": {
+        "maxMaterials": 1,
+        "lodsRequired": false
+      },
+      "animations": []
     }
   ]
 }

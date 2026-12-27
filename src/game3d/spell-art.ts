@@ -62,6 +62,7 @@ export class SpellArt {
     age: number;
     size: number;
     seed: number;
+    arc: number;
     color: THREE.Color;
   }[];
   private cursor = 0;
@@ -122,11 +123,12 @@ export class SpellArt {
         age: 0,
         size: 1,
         seed: 0,
+        arc: 0,
         color: new THREE.Color(),
       };
     });
   }
-  show(name: string, x: number, z: number, size: number, quality: number) {
+  show(name: string, x: number, z: number, size: number, quality: number, heading?: number) {
     const pattern = PATTERNS[name];
     if (!pattern) return;
     const slot =
@@ -134,7 +136,10 @@ export class SpellArt {
     slot.pattern = pattern;
     slot.age = 0;
     slot.size = size;
-    slot.seed = this.cursor * 2.39996;
+    // Anchor fractures to the incoming trajectory. Fire keeps a radial blast.
+    slot.arc = heading === undefined ? 0 : name === "ice" ? 1.75 :
+      name === "lightning" ? 2.6 : name === "blood" || name === "light" ? .85 : 0;
+    slot.seed = heading ?? this.cursor * 2.39996;
     slot.color.set(utilityColors[name] ?? elementColor(name as ElementId));
     const seal = slot.seal;
     seal.position.set(x, 0.105, z);
@@ -166,14 +171,15 @@ export class SpellArt {
     for (const slot of this.slots) {
       const { mesh, pattern, size } = slot;
       if (!mesh.visible) continue;
-      const t = (slot.age += dt) / pattern.life;
-      slot.seal.visible = slot.seal.visible && !reduced && t < 1;
+      const age = (slot.age += dt) / pattern.life;
+      const t = reduced ? .32 : age;
+      slot.seal.visible = slot.seal.visible && !reduced && age < 1;
       slot.seal.material.uniforms.age.value = t;
-      if (t >= 1) {
+      if (age >= 1) {
         mesh.visible = false;
         continue;
       }
-      const fade = Math.min(1, (1 - t) * 3.5);
+      const fade = Math.min(1, (1 - age) * 3.5);
       mesh.material.opacity = fade * (reduced ? 0.62 : 0.94);
       for (let i = 0; i < mesh.count; i++) {
         const f = (i + 0.5) / mesh.count;
@@ -182,7 +188,7 @@ export class SpellArt {
           pattern.motion === "spiral" || pattern.motion === "implosion"
             ? t * 3
             : 0;
-        const a = f * Math.PI * 2 + slot.seed + spin;
+        const a = slot.seed + (slot.arc ? (f - .5) * slot.arc : f * Math.PI * 2) + spin;
         let radius = size * (0.12 + 0.36 * t);
         let height = size * 0.05;
         let length = size * (0.08 + 0.09 * jitter) * fade;
@@ -200,7 +206,8 @@ export class SpellArt {
           height += size * (1 - t) * jitter * 0.25;
         }
         o.position.set(Math.sin(a) * radius, height, Math.cos(a) * radius);
-        o.rotation.set(Math.cos(a) * 0.45, a, -Math.sin(a) * 0.45);
+        if (slot.arc) o.rotation.set(.4 + t * .8, a, 0, "YXZ");
+        else o.rotation.set(Math.cos(a) * 0.45, a, -Math.sin(a) * 0.45, "XYZ");
         if (pattern.shape === "ring") {
           const r = size * (0.12 + 0.42 * t) * (0.5 + f);
           o.position.set(

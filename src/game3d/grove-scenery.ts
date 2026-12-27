@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { Sculpture } from "./sculpture";
-import { waystone } from "./route-art";
+import { props } from "./model-roster";
+import type { ModelKind } from "./assets";
 import type { RNG, TerrainId } from "./content";
 import { ARENA_RADIUS } from "./arena-config";
 import { preloadedSceneryTexture } from "./preload";
@@ -49,6 +50,8 @@ export function groveScenery(
   obstacles: { x: number; z: number; r: number }[],
   quality: number,
   landmarks = false,
+  decor?: (kind: ModelKind) => THREE.Group | null,
+  clones?: THREE.Group[],
 ) {
   const kit = SETS[terrain];
   const positions: number[] = [];
@@ -216,9 +219,19 @@ export function groveScenery(
     indices.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
   }
   for (const [index, ob] of obstacles.entries()) {
-    if (landmarks && index % 3 === 0) {
-      waystone(masonry, terrain, ob.x, ob.z, ob.r);
-      continue;
+    // Each prop sits at the same collision anchor used by the radar.
+    if (landmarks && decor && clones) {
+      const offset = Object.keys(SETS).indexOf(terrain);
+      const prop = decor(props[(index + offset) % props.length]);
+      if (prop) {
+        const box = new THREE.Box3().setFromObject(prop);
+        const size = box.getSize(new THREE.Vector3());
+        const scale = Math.min(1.85 * ob.r / Math.max(size.x,size.z), 2.15 * ob.r / size.y);
+        prop.scale.setScalar(scale);
+        prop.position.set(ob.x, -box.min.y*scale, ob.z);
+        clones.push(prop);
+        continue;
+      }
     }
     const prop = kit[rng.int(0, kit.length - 1)];
     const width = Math.max(

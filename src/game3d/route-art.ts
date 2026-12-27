@@ -1,22 +1,21 @@
 import * as THREE from "three";
 import type { RNG, TerrainId } from "./content";
 import type { Point, RoutePlan } from "./routes";
-import type { Sculpture } from "./sculpture";
 
-// The accent ties each biome's waystones to its road markings.
+// Biome-specific accents for the existing road markings.
 const themes = {
-  rubble: [0xd6af77, "spire"], plaza: [0xffce83, "sun"],
-  ring: [0xb59aef, "sun"], lanes: [0xffaa88, "spire"],
-  chaos: [0xe684bc, "shards"], graveyard: [0x86c9b6, "spire"],
-  astral: [0xa995ff, "sun"], glacial: [0x78ddff, "shards"],
-  caldera: [0xff804d, "shards"], thornwild: [0x9adc79, "boughs"],
+  rubble: 0xd6af77, plaza: 0xffce83,
+  ring: 0xb59aef, lanes: 0xffaa88,
+  chaos: 0xe684bc, graveyard: 0x86c9b6,
+  astral: 0xa995ff, glacial: 0x78ddff,
+  caldera: 0xff804d, thornwild: 0x9adc79,
 } as const;
 
 /** Flat, broken paving with brass edge stones. Batch the entire road into
  * one mesh, with no textures to generate or per-frame uniforms to update. */
 export function paveRoutes(plan: RoutePlan, terrain: TerrainId, rng: RNG) {
   const positions: number[] = [], colors: number[] = [];
-  const accent = new THREE.Color(themes[terrain][0]);
+  const accent = new THREE.Color(themes[terrain]);
   const stone = new THREE.Color(0x34344b).lerp(accent, 0.12);
   const tint = new THREE.Color();
   // Shared points are the junctions. Stamp each once even where three
@@ -83,34 +82,4 @@ export function paveRoutes(plan: RoutePlan, terrain: TerrainId, rng: RNG) {
   mesh.name = "Route paving";
   mesh.renderOrder = 1;
   return mesh;
-}
-
-/** Bake each landmark into the existing scenery mesh at a collision site. */
-export function waystone(stone: Sculpture, terrain: TerrainId, x: number, z: number, r: number) {
-  const [accent, shape] = themes[terrain];
-  const slate = 0x39364b, brass = 0xbb925b;
-  stone.taper(slate, [x, r * 0.13, z], 0.88*r, r, 0.26*r, undefined, 8);
-  stone.taper(brass, [x, r * 0.28, z], 0.83*r, 0.88*r, 0.08*r, undefined, 8);
-  if (shape === "shards") {
-    for (const k of [-1, 0, 1]) {
-      const h = (k === 0 ? 1.05 : 0.64) * r;
-      stone.add(new THREE.OctahedronGeometry(), accent, [x + k * 0.49*r, h + 0.2*r, z],
-        [0.3*r, h, 0.32*r], [0, k, -k * 0.32]);
-    }
-  } else if (shape === "boughs") {
-    stone.taper(0x624340, [x, r, z], 0.16*r, 0.38*r, 1.6*r);
-    for (const k of [-1, 0, 1]) {
-      stone.round(k ? 0x45866e : accent, [x + k*0.49*r, (k ? 1.46 : 1.95)*r, z],
-        [0.6*r, 0.62*r, 0.58*r]);
-    }
-  } else if (shape === "sun") {
-    stone.taper(slate, [x, 0.6*r, z], 0.32*r, 0.56*r, 0.6*r);
-    stone.add(new THREE.TorusGeometry(0.69, 0.08, 6, 24), brass,
-      [x, 1.36*r, z], [r, r, r], [-0.52, 0, 0]);
-    stone.add(new THREE.OctahedronGeometry(), accent, [x, 1.36*r, z], [0.29*r, 0.56*r, 0.29*r]);
-  } else {
-    stone.box(slate, [x, r, z], [0.9*r, 1.5*r, 0.9*r]);
-    stone.taper(brass, [x, 1.97*r, z], 0, 0.72*r, 0.51*r, [0, Math.PI / 4, 0], 4);
-    stone.box(accent, [x, r, z + 0.46*r], [0.4*r, 0.4*r, 0.06*r], [0, 0, Math.PI / 4]);
-  }
 }

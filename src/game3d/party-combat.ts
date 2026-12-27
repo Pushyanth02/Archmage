@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { Apprentice } from "./apprentice";
 import { Stride } from "./stride";
-import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
 import { SPELLS, type ElementId } from "./content";
 import type { RiftEngine } from "./engine";
 import type { SimContext } from "./sim";
@@ -65,7 +64,7 @@ export class PartyCombat {
   add(seat: number, name: string) {
     if (!partyKits[seat] || this.allies.has(seat)) return;
     const e = this.engine;
-    const rig = new Apprentice();
+    const rig = new Apprentice(e.assets);
     rig.setClass(["", "", "cryomancer", "pyromancer", "voidweaver"][seat]);
     const canvas = document.createElement("canvas");
     canvas.width = 256;
@@ -113,6 +112,7 @@ export class PartyCombat {
   remove(seat: number) {
     const a = this.allies.get(seat);
     if (!a) return;
+    a.rig.dispose();
     a.rig.mesh.removeFromParent();
     a.rig.mesh.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -193,8 +193,7 @@ export class PartyCombat {
         i.cast = i.blink = a.castPulse = false;
       }
       a.stride.steer(i.x, i.z, dt);
-      p.x += a.stride.x * host.speed * dt;
-      p.z += a.stride.z * host.speed * dt;
+      a.stride.advance(p, host.speed * dt, e.obstacles);
       p.dmgMult = host.dmgMult;
       p.aether = Math.min(p.aetherMax, p.aether + dt * 10);
       p.blinkCd = Math.max(0, p.blinkCd - dt);
@@ -208,7 +207,7 @@ export class PartyCombat {
       } else {
         let nearest = Infinity;
         p.aimX = p.x + i.x;
-        p.aimZ = p.z + (i.z || 1);
+        p.aimZ = p.z + (i.x || i.z ? i.z : 1);
         for (const enemy of e.enemies.enemies) {
           const d = Math.hypot(enemy.x - p.x, enemy.z - p.z);
           if (!enemy.dead && d < nearest) {
@@ -236,11 +235,7 @@ export class PartyCombat {
         p.x = host.x + ((p.x - host.x) * reach) / dist;
         p.z = host.z + ((p.z - host.z) * reach) / dist;
       }
-      const radius = Math.hypot(p.x, p.z);
-      if (radius > ARENA_RADIUS - PLAYER_MARGIN) {
-        p.x *= (ARENA_RADIUS - PLAYER_MARGIN) / radius;
-        p.z *= (ARENA_RADIUS - PLAYER_MARGIN) / radius;
-      }
+      a.stride.clamp(p);
       e.obstaclePushout(p, 0.55);
       for (let n = 0; n < 3; n++)
         a.cooldowns[n] = Math.max(0, a.cooldowns[n] - dt);
@@ -259,9 +254,9 @@ export class PartyCombat {
         a.pose = 0.36;
       }
       a.castPulse = false;
-      if (a.pose <= 0) a.rig.state = i.x || i.z ? "walk" : "idle";
+      if (a.pose <= 0) a.rig.state = a.stride.pace > 0.02 ? "walk" : "idle";
       a.rig.mesh.position.set(p.x, 0, p.z);
-      a.rig.update(dt, Math.atan2(p.aimX - p.x, p.aimZ - p.z), !!(i.x || i.z));
+      a.rig.update(dt, Math.atan2(p.aimX - p.x, p.aimZ - p.z), a.stride.pace);
     }
   }
 }

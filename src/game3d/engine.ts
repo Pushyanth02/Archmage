@@ -6,7 +6,7 @@ import type { SpriteState } from "./pixelsprites";
 import { preloadV31, MAGE_BY_ELEMENT, MAGE_DEFAULT, V31_COMBAT_SHEETS } from "./v31sheets";
 import { preloadGameAssets, type PreloadHandle } from "./preload";
 import type { PartyCombat } from "./party-combat";
-import { Stride } from "./stride";
+import { Stride, stickScale } from "./stride";
 import type { PlayerState, SimContext } from "./sim";
 import { Apprentice } from "./apprentice";
 import { SpellSystem } from "./spells";
@@ -255,8 +255,8 @@ export function readGamepad(pad, out) {
   const lx = pad.axes[0] ?? 0;
   const ly = pad.axes[1] ?? 0;
   const lm = Math.hypot(lx, ly);
-  if (lm >= GAMEPAD_DEADZONE) {
-    const k = Math.min(1, (lm - GAMEPAD_DEADZONE) / (1 - GAMEPAD_DEADZONE)) / lm;
+  if (lm > GAMEPAD_DEADZONE) {
+    const k = stickScale(lm, GAMEPAD_DEADZONE);
     out.moveX = lx * k;
     out.moveZ = ly * k;
     out.moveActive = true;
@@ -264,8 +264,8 @@ export function readGamepad(pad, out) {
   const rx = pad.axes[2] ?? 0;
   const ry = pad.axes[3] ?? 0;
   const rm = Math.hypot(rx, ry);
-  if (rm >= GAMEPAD_DEADZONE) {
-    const k = Math.min(1, (rm - GAMEPAD_DEADZONE) / (1 - GAMEPAD_DEADZONE)) / rm;
+  if (rm > GAMEPAD_DEADZONE) {
+    const k = stickScale(rm, GAMEPAD_DEADZONE);
     out.aimDX = rx * k;
     out.aimDZ = ry * k;
     out.aimActive = true;
@@ -598,7 +598,6 @@ export class RiftEngine {
   /* player */
   player;
   playerGroup;
-  staffOrb;
   /* --- acquired itch.io asset layer (docs/AUDITS.md) ---
    Loads async from /assets/*; every consumer falls back to procedural art
    until (or unless) its model/texture arrives. Public so the shell can
@@ -900,7 +899,7 @@ export class RiftEngine {
     this.spells = new SpellSystem(this.scene);
     this.buildPlayerModel();
     this.buildAimRing();
-    preloadV31(V31_COMBAT_SHEETS).then(() => { this.combatArtReady = true; });
+    preloadV31([MAGE_DEFAULT, ...V31_COMBAT_SHEETS]).then(() => { this.combatArtReady = true; });
     this.preloadHandle = preloadGameAssets();
     this.assets.load().then(() => {
       if (this.disposed) return;
@@ -1809,7 +1808,10 @@ export class RiftEngine {
           this.spells.volley(this.ctx);
           if (this.throwAnimCd <= 0 && this.playerSprite) {
             this.throwAnimCd = 0.5;
-            this.playerPose("attack", 0.4);
+            if (!this.playerPoseLock && this.playerSprite.state !== "hurt") {
+              this.playerSprite.cast("arcane");
+              this.playerPoseT = .36;
+            }
           }
         } else if (this.castDenyT <= 0) {
           this.castDenyT = 0.35;
@@ -1840,17 +1842,7 @@ export class RiftEngine {
     const inp = this.input;
     this.stride.steer(inp.moveX, inp.moveZ, dt);
     const spd = p.speed * (p.surgeActive > 0 ? 1.12 : 1);
-    p.x += this.stride.x * spd * dt;
-    p.z += this.stride.z * spd * dt;
-    const d = Math.hypot(p.x, p.z);
-    if (d > ARENA_RADIUS - PLAYER_MARGIN) {
-      p.x *= (ARENA_RADIUS - PLAYER_MARGIN) / d;
-      p.z *= (ARENA_RADIUS - PLAYER_MARGIN) / d;
-    }
-    /* gentle circle-vs-circle pushout vs the rune rubble — pure position
-    projection along the normal, so there is no velocity to kill (blink
-    and future dashes keep working; the player slides around rubble) */
-    this.obstaclePushout(p, 0.55);
+    this.stride.advance(p, spd * dt, this.obstacles);
     /* timers */
     p.iframe = Math.max(0, p.iframe - dt);
     p.blinkCd = Math.max(0, p.blinkCd - dt);
@@ -2346,7 +2338,7 @@ export class RiftEngine {
         void byPlayer;
         if (e.hp <= 0) this.killEnemy(e);
       },
-      spawnEnemyBolt: (x, y, z, tx, tz, speed, dmg, color, radius) => this.spells.spawnEnemyBolt(x, y, z, tx, tz, speed, dmg, color, radius),
+      spawnEnemyBolt: (x, y, z, tx, tz, speed, dmg, color, radius, boss) => this.spells.spawnEnemyBolt(x, y, z, tx, tz, speed, dmg, color, radius, boss),
       spawnMinion: (type, x, z) => this.enemies.queueSpawn(type, x, z, null),
       addHazard: h => this.spells.hazards.push(h),
       spawnBossShockring: (x, z, color, dmg, speed) => this.spells.createBossShockring(x, z, color, dmg, speed, this.ctx),
@@ -2447,6 +2439,7 @@ export class RiftEngine {
     if (e.dead) return;
     e.dead = true;
     const isBoss = !!e.boss;
+    if (isBoss) this.spells.cancelBossAttacks();
     this.stats.kills++;
     const scoreGain = Math.round(e.score * (e.elite ? 1.5 : 1));
     this.stats.score += scoreGain;
@@ -2696,10 +2689,9 @@ export class RiftEngine {
     }
   }
   buildPlayerModel() {
-    this.playerSprite = new Apprentice();
+    this.playerSprite = new Apprentice(this.assets);
     this.playerSprite.mesh.scale.setScalar(1.14);
     this.playerGroup.add(this.playerSprite.mesh);
-    this.staffOrb = this.playerSprite.crystal;
     this.refreshPlayerMage();
     this.resetPlayerAnim();
     this.addPlayerAuraFx(this.playerGroup);
@@ -2804,6 +2796,7 @@ export class RiftEngine {
   }
   /** Tear down the player model + aim ring (geometries AND materials). */
   disposePlayerModel() {
+    this.playerSprite?.dispose();
     this.playerSprite = null;
     this.playerMageAsset = null;
     this.scene.remove(this.playerGroup);
@@ -2837,7 +2830,6 @@ export class RiftEngine {
     /* v2.2: evolved identity color first, then the colorblind palette. */
     const css = el ? (this.evolved[el] && this.evolved[el] !== "seen" ? evolvedSpellDef(el, this.evolved[el]).color : elementColor(el)) : "#f5c96b";
     const color = hexNum(css);
-    this.staffOrb.material.color.setHex(color);
     this.aimRing.material.color.setHex(color);
     /* v3.1: the loadout's dominant element also picks the archmage body —
      * hot-swap when a draft/merge changed the identity. */
@@ -2851,7 +2843,8 @@ export class RiftEngine {
     /* living details: rune shards orbit + breathe, staff crystal spins + pulses */
     this.runeShards.rotation.y += dt * 1.5;
     this.runeShards.position.y = 1.5 + Math.sin(this.time * 2.2 + 0.8) * 0.08;
-    const movingNow = !p.dead && (this.input.moveX !== 0 || this.input.moveZ !== 0);
+    const pace = p.dead ? 0 : this.stride.pace;
+    const movingNow = pace > 0.02;
     const spr = this.playerSprite;
     if (spr) {
       if (!this.playerPoseLock) {
@@ -2862,10 +2855,10 @@ export class RiftEngine {
           spr.state = movingNow ? "walk" : "idle";
         }
       }
-      spr.update(dt, Math.atan2(p.aimX-p.x, p.aimZ-p.z), movingNow);
+      spr.update(dt, Math.atan2(p.aimX-p.x, p.aimZ-p.z), pace);
     }
     if (movingNow) {
-      this.stepDustT -= dt;
+      this.stepDustT -= dt * pace;
       if (this.stepDustT <= 0) {
         this.stepDustT = 0.22;
         this.vfx.burst(_fxPos.set(p.x, 0.12, p.z), 0x9a7bff, 2, {

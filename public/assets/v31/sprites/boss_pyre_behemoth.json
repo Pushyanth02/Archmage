@@ -1,585 +1,99 @@
 {
- "assetId": "boss_pyre_behemoth",
- "frameWidth": 144,
- "frameHeight": 144,
- "rows": 8,
- "columns": 5,
- "animations": [
-  {
-   "state": "idle",
-   "direction": "down",
-   "row": 0,
-   "frameCount": 4,
-   "fps": 6,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "idle",
-   "direction": "left",
-   "row": 0,
-   "frameCount": 4,
-   "fps": 6,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "idle",
-   "direction": "right",
-   "row": 0,
-   "frameCount": 4,
-   "fps": 6,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "idle",
-   "direction": "up",
-   "row": 0,
-   "frameCount": 4,
-   "fps": 6,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "walk",
-   "direction": "down",
-   "row": 1,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "walk",
-   "direction": "left",
-   "row": 1,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "walk",
-   "direction": "right",
-   "row": 1,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "walk",
-   "direction": "up",
-   "row": 1,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": true,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "windup",
-   "direction": "down",
-   "row": 2,
-   "frameCount": 4,
-   "fps": 9,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "windup",
-   "direction": "left",
-   "row": 2,
-   "frameCount": 4,
-   "fps": 9,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "windup",
-   "direction": "right",
-   "row": 2,
-   "frameCount": 4,
-   "fps": 9,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "windup",
-   "direction": "up",
-   "row": 2,
-   "frameCount": 4,
-   "fps": 9,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "attack",
-   "direction": "down",
-   "row": 3,
-   "frameCount": 5,
-   "fps": 11,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "attack",
-   "direction": "left",
-   "row": 3,
-   "frameCount": 5,
-   "fps": 11,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "attack",
-   "direction": "right",
-   "row": 3,
-   "frameCount": 5,
-   "fps": 11,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "attack",
-   "direction": "up",
-   "row": 3,
-   "frameCount": 5,
-   "fps": 11,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "phase_transition",
-   "direction": "down",
-   "row": 4,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "phase_transition",
-   "direction": "left",
-   "row": 4,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "phase_transition",
-   "direction": "right",
-   "row": 4,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "phase_transition",
-   "direction": "up",
-   "row": 4,
-   "frameCount": 5,
-   "fps": 8,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "signature",
-   "direction": "down",
-   "row": 5,
-   "frameCount": 5,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "signature",
-   "direction": "left",
-   "row": 5,
-   "frameCount": 5,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "signature",
-   "direction": "right",
-   "row": 5,
-   "frameCount": 5,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "signature",
-   "direction": "up",
-   "row": 5,
-   "frameCount": 5,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "hit",
-   "direction": "down",
-   "row": 6,
-   "frameCount": 3,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "hit",
-   "direction": "left",
-   "row": 6,
-   "frameCount": 3,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "hit",
-   "direction": "right",
-   "row": 6,
-   "frameCount": 3,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "hit",
-   "direction": "up",
-   "row": 6,
-   "frameCount": 3,
-   "fps": 10,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "death",
-   "direction": "down",
-   "row": 7,
-   "frameCount": 5,
-   "fps": 7,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "death",
-   "direction": "left",
-   "row": 7,
-   "frameCount": 5,
-   "fps": 7,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "death",
-   "direction": "right",
-   "row": 7,
-   "frameCount": 5,
-   "fps": 7,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  },
-  {
-   "state": "death",
-   "direction": "up",
-   "row": 7,
-   "frameCount": 5,
-   "fps": 7,
-   "loop": false,
-   "pivot": {
-    "x": 72,
-    "y": 127
-   },
-   "hitbox": {
-    "x": 0,
-    "y": 25,
-    "w": 105,
-    "h": 102
-   }
-  }
- ]
+  "assetId": "boss_pyre_behemoth",
+  "frameWidth": 130,
+  "frameHeight": 130,
+  "columns": 10,
+  "rows": 10,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 16,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 65,
+        "y": 115
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 50,
+        "w": 84,
+        "h": 65
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 12,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 65,
+        "y": 115
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 50,
+        "w": 84,
+        "h": 65
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 4,
+      "frameCount": 28,
+      "fps": 66.66666666666667,
+      "loop": false,
+      "pivot": {
+        "x": 65,
+        "y": 115
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 50,
+        "w": 84,
+        "h": 65
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 7,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 65,
+        "y": 115
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 50,
+        "w": 84,
+        "h": 65
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 8,
+      "frameCount": 20,
+      "fps": 36.36363636363636,
+      "loop": false,
+      "pivot": {
+        "x": 65,
+        "y": 115
+      },
+      "hitbox": {
+        "x": 20,
+        "y": 50,
+        "w": 84,
+        "h": 65
+      }
+    }
+  ]
 }

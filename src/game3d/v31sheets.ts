@@ -1,3 +1,4 @@
+import { tinyRpg } from "./zerie";
 import * as THREE from "three";
 import { assetPath } from "../lib/asset-path";
 
@@ -84,16 +85,17 @@ export function loadV31Sheet(assetId: string, folder: "sprites" | "tilesets" = "
   if (IS_HEADLESS) return Promise.resolve(null);
   const job = (async (): Promise<V31Sheet | null> => {
     try {
+      const imported = folder === "sprites" ? tinyRpg[assetId] : undefined;
       const [tex, manifestRaw] = await Promise.all([
         new Promise<THREE.Texture>((resolve, reject) => {
           new THREE.TextureLoader().load(
-            assetPath(`/assets/v31/${folder}/${assetId}.png`),
+            imported?.image ?? assetPath(`/assets/v31/${folder}/${assetId}.png`),
             t => resolve(t),
             undefined,
             () => reject(new Error(`${assetId}.png load failed`)),
           );
         }),
-        fetch(assetPath(`/assets/v31/${folder}/${assetId}.json`)).then(r => {
+        imported?.manifest ?? fetch(assetPath(`/assets/v31/${folder}/${assetId}.json`)).then(r => {
           if (!r.ok) throw new Error(`${assetId}.json → ${r.status}`);
           return r.json();
         }),
@@ -107,7 +109,7 @@ export function loadV31Sheet(assetId: string, folder: "sprites" | "tilesets" = "
       /* body fraction from the first idle — every anim shares pivot+hitbox */
       const probe = manifest.animations.find(a => a.state === "idle") ?? manifest.animations[0];
       const bodyFraction = probe
-        ? Math.max(0.25, Math.min(0.95, (probe.pivot.y - probe.hitbox.y) / manifest.frameHeight))
+        ? Math.max(0.1, Math.min(0.95, (probe.pivot.y - probe.hitbox.y) / manifest.frameHeight))
         : 0.6;
       const sheet: V31Sheet = {
         assetId,
@@ -358,7 +360,7 @@ export class V31Sprite {
   }
 
   /** advance the animation; call once per frame with dt. */
-  update(dt: number): void {
+  update(dt: number, progress?: number): void {
     if (this.disposed) return;
     if (this.poseT > 0) {
       this.poseT -= dt;
@@ -375,7 +377,11 @@ export class V31Sprite {
     const span = Math.max(1, a.frameCount);
     let col = Math.floor(this.animT) % span;
     if (!a.loop) col = Math.min(span - 1, Math.floor(this.animT)); /* play once, hold */
-    this.writeFrame(col, a.row);
+    if (progress !== undefined && !a.loop)
+      col = Math.max(0, Math.min(span - 1, Math.floor(progress * span)));
+    // Long attack and death sequences wrap across multiple atlas rows.
+    const columns = this.sheet.manifest.columns;
+    this.writeFrame(col % columns, a.row + Math.floor(col / columns));
     /* tint: base color lerped toward white by the hit flash */
     this.material.color.copy(this.baseColor);
     if (this.flash > 0) this.material.color.lerp(WHITE, Math.min(1, this.flash));
