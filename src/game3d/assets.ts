@@ -1,4 +1,3 @@
-import { tinyRpg } from "./zerie";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as skeletonClone } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -121,13 +120,6 @@ function parsePacks(m: { packs?: unknown }): PackCredits[] {
       licenseId: typeof p.licenseId === "string" && p.licenseId.length > 0 ? p.licenseId : "unspecified",
       attributionRequired: p.attributionRequired === true,
       licenseStatus: typeof p.licenseStatus === "string" && p.licenseStatus.length > 0 ? p.licenseStatus : "unknown"
-    });
-  }
-  if (Object.keys(tinyRpg).length) {
-    for (const suffix of ["", "-02"]) out.push({
-      id: "zerie" + suffix, pack: "Tiny RPG Character Asset Pack " + (suffix ? "02" : "01"),
-      author: "Zerie", licenseId: "Game use only", attributionRequired: false, licenseStatus: "verified",
-      sourceUrl: "https://zerie.itch.io/tiny-rpg-character-asset-pack" + suffix,
     });
   }
   return out;

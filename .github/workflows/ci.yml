@@ -54,7 +54,7 @@ jobs:
 
       - name: Movement, casting, models, party recovery and integrations
         run: |
-          for suite in movement casting rigs tyrants stream services backups; do
+          for suite in movement casting rigs bestiary tyrants stream services backups; do
             bun "scripts/validate-$suite.ts" || exit 1
           done
 
@@ -107,13 +107,6 @@ jobs:
           trap 'kill "$signal_pid" "$game_pid" 2>/dev/null || true' EXIT
           curl --retry 15 --retry-connrefused --retry-delay 1 --fail -sS "$PARTY_TEST_URL" -o /dev/null
           xvfb-run -a bun run test:party
-
-      - name: Import free Zerie game art for Pages
-        if: vars.ZERIE_PACKS != 'off'
-        timeout-minutes: 3
-        run: |
-          python3 scripts/fetch-zerie.py
-          bun scripts/validate-rigs.ts
 
       - name: Production build (GitHub Pages static export)
         run: bun run build:pages

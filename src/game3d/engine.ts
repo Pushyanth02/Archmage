@@ -1842,7 +1842,10 @@ export class RiftEngine {
     const inp = this.input;
     this.stride.steer(inp.moveX, inp.moveZ, dt);
     const spd = p.speed * (p.surgeActive > 0 ? 1.12 : 1);
+    const oldX=p.x, oldZ=p.z;
     this.stride.advance(p, spd * dt, this.obstacles);
+    p.travelX=(p.x-oldX)/Math.max(dt,.001);
+    p.travelZ=(p.z-oldZ)/Math.max(dt,.001);
     /* timers */
     p.iframe = Math.max(0, p.iframe - dt);
     p.blinkCd = Math.max(0, p.blinkCd - dt);
@@ -2058,7 +2061,9 @@ export class RiftEngine {
     this.waveQueue = [];
     const types = availableTypes(n);
     if (types.length > 0) {
-      let spent = 0;
+      const debut = types.find(t=>ENEMY_DEFS[t].unlockWave===n && ENEMY_DEFS[t].cost <= budget);
+      if(debut && !isBoss) this.waveQueue.push({type:debut,elite:null});
+      let spent = debut && !isBoss ? ENEMY_COST(debut) : 0;
       let guard = 0;
       while (spent < budget && guard++ < 200) {
         /* weighted pick by seed ecology */let total = 0;
@@ -2398,6 +2403,7 @@ export class RiftEngine {
       crit = true;
       final *= 1.75;
     }
+    if(e.type==="knight" && e.hp>e.hpMax*.65 && !crit && !opts?.resonance) final*=.78;
     e.hp -= final;
     e.hitFlash = 1;
     e.squash = Math.max(e.squash, 0.4);
@@ -2440,6 +2446,7 @@ export class RiftEngine {
     e.dead = true;
     const isBoss = !!e.boss;
     if (isBoss) this.spells.cancelBossAttacks();
+    else this.opts.sfx.play("fall."+e.type,{intensity:e.elite?.88:.38});
     this.stats.kills++;
     const scoreGain = Math.round(e.score * (e.elite ? 1.5 : 1));
     this.stats.score += scoreGain;

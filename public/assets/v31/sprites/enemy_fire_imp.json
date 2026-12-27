@@ -1,9 +1,9 @@
 {
   "assetId": "enemy_fire_imp",
-  "frameWidth": 80,
-  "frameHeight": 80,
+  "frameWidth": 110,
+  "frameHeight": 110,
   "columns": 10,
-  "rows": 6,
+  "rows": 9,
   "animations": [
     {
       "state": "idle",
@@ -13,14 +13,14 @@
       "fps": 10,
       "loop": true,
       "pivot": {
-        "x": 40,
-        "y": 64
+        "x": 55,
+        "y": 94
       },
       "hitbox": {
-        "x": 13,
-        "y": 18,
-        "w": 50,
-        "h": 46
+        "x": 36,
+        "y": 44,
+        "w": 35,
+        "h": 50
       }
     },
     {
@@ -31,68 +31,68 @@
       "fps": 13,
       "loop": true,
       "pivot": {
-        "x": 40,
-        "y": 64
+        "x": 55,
+        "y": 94
       },
       "hitbox": {
-        "x": 13,
-        "y": 18,
-        "w": 50,
-        "h": 46
+        "x": 36,
+        "y": 44,
+        "w": 35,
+        "h": 50
       }
     },
     {
       "state": "attack",
       "direction": "down",
       "row": 2,
-      "frameCount": 14,
-      "fps": 33.333333333333336,
+      "frameCount": 27,
+      "fps": 64.28571428571429,
       "loop": false,
       "pivot": {
-        "x": 40,
-        "y": 64
+        "x": 55,
+        "y": 94
       },
       "hitbox": {
-        "x": 13,
-        "y": 18,
-        "w": 50,
-        "h": 46
+        "x": 36,
+        "y": 44,
+        "w": 35,
+        "h": 50
       }
     },
     {
       "state": "hit",
       "direction": "down",
-      "row": 4,
+      "row": 5,
       "frameCount": 3,
       "fps": 22,
       "loop": false,
       "pivot": {
-        "x": 40,
-        "y": 64
+        "x": 55,
+        "y": 94
       },
       "hitbox": {
-        "x": 13,
-        "y": 18,
-        "w": 50,
-        "h": 46
+        "x": 36,
+        "y": 44,
+        "w": 35,
+        "h": 50
       }
     },
     {
       "state": "death",
       "direction": "down",
-      "row": 5,
-      "frameCount": 10,
-      "fps": 18.18181818181818,
+      "row": 6,
+      "frameCount": 21,
+      "fps": 38.18181818181818,
       "loop": false,
       "pivot": {
-        "x": 40,
-        "y": 64
+        "x": 55,
+        "y": 94
       },
       "hitbox": {
-        "x": 13,
-        "y": 18,
-        "w": 50,
-        "h": 46
+        "x": 36,
+        "y": 44,
+        "w": 35,
+        "h": 50
       }
     }
   ]

@@ -1,4 +1,3 @@
-import { tinyRpg } from "./zerie";
 import * as THREE from "three";
 import { assetPath } from "../lib/asset-path";
 
@@ -85,17 +84,16 @@ export function loadV31Sheet(assetId: string, folder: "sprites" | "tilesets" = "
   if (IS_HEADLESS) return Promise.resolve(null);
   const job = (async (): Promise<V31Sheet | null> => {
     try {
-      const imported = folder === "sprites" ? tinyRpg[assetId] : undefined;
       const [tex, manifestRaw] = await Promise.all([
         new Promise<THREE.Texture>((resolve, reject) => {
           new THREE.TextureLoader().load(
-            imported?.image ?? assetPath(`/assets/v31/${folder}/${assetId}.png`),
+            assetPath(`/assets/v31/${folder}/${assetId}.png`),
             t => resolve(t),
             undefined,
             () => reject(new Error(`${assetId}.png load failed`)),
           );
         }),
-        imported?.manifest ?? fetch(assetPath(`/assets/v31/${folder}/${assetId}.json`)).then(r => {
+        fetch(assetPath(`/assets/v31/${folder}/${assetId}.json`)).then(r => {
           if (!r.ok) throw new Error(`${assetId}.json → ${r.status}`);
           return r.json();
         }),
@@ -176,6 +174,23 @@ export const V31_ENEMY_BY_BODY: Record<string, string | null> = {
 /** enemy TYPE overrides (name-flavored picks beat generic body picks). */
 export const V31_ENEMY_BY_TYPE: Record<string, string | null> = {
   goblin: "enemy_ghoul",
+  saberspine: "enemy_saberspine",
+  spiritwolf: "enemy_spiritwolf",
+  wolfraven: "enemy_wolfraven",
+  frostdrake: "enemy_frostdrake",
+  mirkwood: "enemy_mirkwood",
+  warbeast: "enemy_warbeast",
+  mandrake: "enemy_mandrake",
+  mantis: "enemy_mantis",
+  abyssal: "enemy_abyssal",
+  skyfall: "enemy_skyfall",
+  reaper: "enemy_reaper",
+  naga: "enemy_naga",
+  bloodshard: "enemy_bloodshard",
+  icegolem: "enemy_icegolem",
+  groveguardian: "enemy_groveguardian",
+  juggernaut: "enemy_juggernaut",
+
   archer: "enemy_bone_archer",
   swarm: "enemy_swarm",
   imp: "enemy_fire_imp",

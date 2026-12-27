@@ -1,5 +1,5 @@
 /* ARCHMAGE: RIFTBOUND (3D Edition) — static game content.
-   Seeded RNG, 13 elements, 78 resonances, 19 foes, 5 tyrants, 6 biomes,
+   Seeded RNG, 13 elements, 78 resonances, 35 foes, 5 tyrants, 6 biomes,
    scaling curves, tribute rewards, Reliquary, meta save.
    Imports types.ts ONLY. */
 
@@ -47,7 +47,8 @@ export interface SpellDef {
     | "nova";      // radial knockback nova around player (sonic)
 }
 export interface ComboDef { name: string; lore: string }
-export type EnemyType =
+import { roster, type CreatureId } from "./bestiary";
+export type EnemyType = CreatureId
   | "goblin" | "archer" | "swarm" | "imp" | "skitter" | "knight" | "assassin"
   | "bomber" | "mage" | "tank" | "lancer" | "elemental" | "necromancer"
   | "warden" | "shadow" | "timewalker" | "mender" | "golem" | "voidbeast"
@@ -753,21 +754,7 @@ export const ALL_PAIRS = (() => {
   return out;
 })();
 export const ENEMY_DEFS: Record<EnemyType, EnemyDef> = {
-  goblin: {
-    type: "goblin",
-    name: "Ghoul",
-    hp: 26,
-    speed: 6.3,
-    damage: 8,
-    radius: 0.65,
-    color: "#7ed957",
-    glow: "#b9f29a",
-    score: 10,
-    cost: 1,
-    unlockWave: 1,
-    brain: "chaser",
-    body: "imp"
-  },
+  ...roster,
   archer: {
     type: "archer",
     name: "Bone Archer",
@@ -799,52 +786,6 @@ export const ENEMY_DEFS: Record<EnemyType, EnemyDef> = {
     brain: "flyer",
     flying: true,
     body: "swarmlet"
-  },
-  imp: {
-    type: "imp",
-    name: "Fire Imp",
-    hp: 18,
-    speed: 5.8,
-    damage: 6,
-    radius: 0.55,
-    color: "#ff8a5c",
-    glow: "#ffc4a3",
-    score: 12,
-    cost: 1.3,
-    unlockWave: 4,
-    brain: "flyer",
-    flying: true,
-    body: "imp"
-  },
-  skitter: {
-    type: "skitter",
-    name: "Skitter",
-    hp: 10,
-    speed: 8.4,
-    damage: 3,
-    radius: 0.45,
-    color: "#e8c46b",
-    glow: "#ffe9a8",
-    score: 6,
-    cost: 0.5,
-    unlockWave: 5,
-    brain: "fast",
-    body: "swarmlet"
-  },
-  knight: {
-    type: "knight",
-    name: "Rust Knight",
-    hp: 72,
-    speed: 3.1,
-    damage: 14,
-    radius: 0.85,
-    color: "#9aa7c9",
-    glow: "#d4ddf2",
-    score: 24,
-    cost: 2.4,
-    unlockWave: 6,
-    brain: "tank",
-    body: "knight"
   },
   assassin: {
     type: "assassin",

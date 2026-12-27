@@ -12,7 +12,7 @@ import {
 import { ModelActor } from "../src/game3d/mage-rig";
 import { gestures } from "../src/game3d/casting";
 import { V31Sprite, V31_BOSS_BY_BRAIN, V31_ENEMY_BY_TYPE, type V31Manifest } from "../src/game3d/v31sheets";
-import { existsSync } from "node:fs";
+
 
 // Parse real GLBs, including the original animation tracks. Browser tests
 // cover image decode, which has no native equivalent in the headless suite.
@@ -113,7 +113,7 @@ function verify(m: V31Manifest, png: Buffer) {
   texture.dispose();
 }
 const ids = [...Object.values(V31_ENEMY_BY_TYPE), ...Object.values(V31_BOSS_BY_BRAIN)];
-assert.equal(new Set(ids).size, 24);
+assert.equal(new Set(ids).size, 40);
 for (const id of ids) {
   for (const uri of ["v31/sprites/" + id + ".png", "v31/preview/" + id + ".webp"]) {
     const row = manifest.assets.find(a => a.uri === uri);
@@ -123,13 +123,4 @@ for (const id of ids) {
     if (uri.endsWith(".png")) verify(JSON.parse(readFileSync("public/assets/" + uri.replace(".png", ".json"), "utf8")), bytes);
   }
 }
-if (existsSync(".zerie.local.json")) {
-  const imported = JSON.parse(readFileSync(".zerie.local.json", "utf8"));
-  assert.equal(Object.keys(imported).length, 4);
-  for (const id of Object.keys(imported)) {
-    assert.ok(ids.includes(id));
-    verify(imported[id].manifest, Buffer.from(imported[id].image.split(",")[1], "base64"));
-  }
-  console.log("PASS both Zerie packs and all four game-only imports");
-}
-console.log("PASS licensed particles, mage, scenery, 19 enemies and 5 bosses");
+console.log("PASS licensed particles, mage, scenery, 35 enemies and 5 bosses");

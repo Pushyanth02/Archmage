@@ -1,7 +1,7 @@
 {
   "assetId": "enemy_ghoul",
-  "frameWidth": 110,
-  "frameHeight": 110,
+  "frameWidth": 100,
+  "frameHeight": 100,
   "columns": 10,
   "rows": 9,
   "animations": [
@@ -9,18 +9,18 @@
       "state": "idle",
       "direction": "down",
       "row": 0,
-      "frameCount": 14,
+      "frameCount": 13,
       "fps": 10,
       "loop": true,
       "pivot": {
-        "x": 55,
-        "y": 94
+        "x": 50,
+        "y": 84
       },
       "hitbox": {
-        "x": 40,
-        "y": 26,
-        "w": 31,
-        "h": 68
+        "x": 33,
+        "y": 36,
+        "w": 43,
+        "h": 48
       }
     },
     {
@@ -31,68 +31,68 @@
       "fps": 13,
       "loop": true,
       "pivot": {
-        "x": 55,
-        "y": 94
+        "x": 50,
+        "y": 84
       },
       "hitbox": {
-        "x": 40,
-        "y": 26,
-        "w": 31,
-        "h": 68
+        "x": 33,
+        "y": 36,
+        "w": 43,
+        "h": 48
       }
     },
     {
       "state": "attack",
       "direction": "down",
       "row": 3,
-      "frameCount": 17,
-      "fps": 40.476190476190474,
+      "frameCount": 23,
+      "fps": 54.761904761904766,
       "loop": false,
       "pivot": {
-        "x": 55,
-        "y": 94
+        "x": 50,
+        "y": 84
       },
       "hitbox": {
-        "x": 40,
-        "y": 26,
-        "w": 31,
-        "h": 68
+        "x": 33,
+        "y": 36,
+        "w": 43,
+        "h": 48
       }
     },
     {
       "state": "hit",
       "direction": "down",
-      "row": 5,
+      "row": 6,
       "frameCount": 3,
       "fps": 22,
       "loop": false,
       "pivot": {
-        "x": 55,
-        "y": 94
+        "x": 50,
+        "y": 84
       },
       "hitbox": {
-        "x": 40,
-        "y": 26,
-        "w": 31,
-        "h": 68
+        "x": 33,
+        "y": 36,
+        "w": 43,
+        "h": 48
       }
     },
     {
       "state": "death",
       "direction": "down",
-      "row": 6,
-      "frameCount": 28,
-      "fps": 50.90909090909091,
+      "row": 7,
+      "frameCount": 18,
+      "fps": 32.72727272727273,
       "loop": false,
       "pivot": {
-        "x": 55,
-        "y": 94
+        "x": 50,
+        "y": 84
       },
       "hitbox": {
-        "x": 40,
-        "y": 26,
-        "w": 31,
-        "h": 68
+        "x": 33,
+        "y": 36,
+        "w": 43,
+        "h": 48
       }
     }
   ]

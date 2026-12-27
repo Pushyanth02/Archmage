@@ -1,3 +1,4 @@
+import { profile, fans } from "./bestiary";
 import { Tyrant } from "./tyrant";
 import * as THREE from "three";
 import { hexNum, ENEMY_DEFS, scaleEnemy, ELITE_DEFS, FOE_MOVE_SPEED_SCALE, MERCY_HP, MERCY_SPD, type EliteAffix, type EnemyDef, type EnemyType, type BossDef } from "./content";
@@ -11,7 +12,7 @@ import type { BossState, Enemy, SimContext, Hazard } from "./sim";
  *  same surface: state/face/flash + update/faceCamera/tint/setOpacity. */
 export type EntitySprite = BillboardSprite | V31Sprite;
 
-/* ARCHMAGE: RIFTBOUND (3D Edition) — EnemySystem: 19 foe types (8 AI archetypes) + 5 tyrant brains.
+/* ARCHMAGE: RIFTBOUND (3D Edition) — EnemySystem: 35 foe types (8 AI archetypes) + 5 tyrant brains.
    Owns enemy entities, their 3D bodies, status effects (burn/poison/slow),
    separation, ward blocking and boss state machines. Consumes SimContext.
    Imported pixel animations share the combat clock at every quality.
@@ -125,7 +126,20 @@ const CRIMSON = new THREE.Color(0xff2447);
 const _tellPos = new THREE.Vector3();
 /** Register a pre-fire tell on a shooter (ground tick-ring + charge motes;
     the emissive pulse is driven by syncVisual while the channel counts down). */
+function firePattern(e:Enemy, ctx:SimContext, speed:number, radius:number, height:number) {
+  const shape = profile(e.type)?.pattern ?? "single";
+  const offsets = fans[shape];
+  const lead = shape === "lead" ? Math.min(.45, Math.hypot(ctx.player.x-e.x,ctx.player.z-e.z)/speed) : 0;
+  const x = ctx.player.x-e.x + (ctx.player.travelX ?? 0)*lead;
+  const z = ctx.player.z-e.z + (ctx.player.travelZ ?? 0)*lead;
+  const yaw = Math.atan2(x,z);
+  for (const offset of offsets) {
+    ctx.spawnEnemyBolt(e.x,height,e.z,e.x+Math.sin(yaw+offset)*25,e.z+Math.cos(yaw+offset)*25,
+      speed*(shape==="lead"?1.28:offsets.length>=4?.82:1),e.dmg*(offsets.length>1?.8:1),hexNum(e.def.color),radius);
+  }
+}
 function tellFire(e: Enemy, ctx: SimContext, dur: number): void {
+  if(profile(e.type)) ctx.sfx.play("foe."+e.type,{intensity:.47});
   fireTells.set(e.group, dur);
   coils.set(e.group, {
     phase: 1,
@@ -1137,7 +1151,8 @@ export class EnemySystem {
       by staying embedded inside them. Suppressed while a boss is in its
       intro/enrage grace. */
       if (pd < e.radius + PLAYER_TOUCH && e.touchCd <= 0 && !player.dead && !bossGraced) {
-        e.touchCd = 0.7;
+        e.touchCd = e.type === "mantis" ? .52 : .7;
+        if(profile(e.type))ctx.sfx.play("foe."+e.type,{intensity:.7});
         if (!e.boss && !fireTells.has(e.group)) attackPulses.set(e.group, .18);
         /* 10-d: the strike-land beat — a curved slash arc (kenney-crescent
         sprite, vfx.slashArc) exactly on the committed hit moment the clip
@@ -1255,6 +1270,18 @@ export class EnemySystem {
         for (const e of arr) {
           if (!e.dead) this.separateFromPlayer(e, ctx);
         }
+      }
+    }
+    // The last pair correction can push a foe back through a solid.
+    // Finish with hard constraints alone, without another pair impulse.
+    for (const e of arr) {
+      if(e.dead) continue;
+      for(let pass=0;pass<3;pass++) {
+        const x=e.x,z=e.z;
+        this.clampToArena(e,ctx.arenaRadius);
+        this.pushOutOfObstacles(e);
+        if(e.x===x && e.z===z)break;
+        if(!ctx.player.dead)this.separateFromPlayer(e,ctx);
       }
     }
     /* diagnostics: residual violations after the final displacement */
@@ -1604,15 +1631,17 @@ export class EnemySystem {
     const dist = Math.hypot(dx, dz) || 1;
     const nx = dx / dist,
       nz = dz / dist;
+    const rush = e.type === "goblin" && dist < 3 ? 1.16 : e.type === "juggernaut" && e.hp < e.hpMax/2 ? 1.65 : 1;
     switch (e.def.brain) {
       case "chaser":
       case "tank":
-        e.x += nx * spd * dt;
-        e.z += nz * spd * dt;
+        e.x += nx * spd * rush * dt;
+        e.z += nz * spd * rush * dt;
         break;
       case "fast":
         {
-          const wob = Math.sin(e.bobPhase * 2.1) * 0.45;
+          const wob = e.type === "spiritwolf" ? (e.id%2 ? 1 : -1)*Math.min(.72,dist/10)
+            : e.type === "mantis" ? Math.sin(e.bobPhase * 3.5)*.8 : Math.sin(e.bobPhase * 2.1) * 0.45;
           e.x += (nx + -nz * wob) * spd * dt;
           e.z += (nz + nx * wob) * spd * dt;
           break;
@@ -1646,7 +1675,7 @@ export class EnemySystem {
           } else if (e.shootCd <= 0) {
             e.state = 0;
             e.shootCd = e.def.shootsEvery ?? 3;
-            ctx.spawnEnemyBolt(e.x, 1.2, e.z, player.x, player.z, 10, e.dmg, hexNum(e.def.color), 0.28);
+            firePattern(e,ctx,10,.28,1.2);
           }
           break;
         }
@@ -1668,7 +1697,7 @@ export class EnemySystem {
           } else if (e.shootCd <= 0) {
             e.state = 0;
             e.shootCd = e.def.shootsEvery ?? 3.2;
-            ctx.spawnEnemyBolt(e.x, 1.6, e.z, player.x, player.z, 12, e.dmg, hexNum(e.def.color), 0.3);
+            firePattern(e,ctx,12,.3,1.6);
           }
           break;
         }
@@ -1702,25 +1731,27 @@ export class EnemySystem {
             e.x += nx * spd * dt;
             e.z += nz * spd * dt;
             if (dist < 10 && e.stateT > 1.2) {
+              e.chargeDx=nx;
+              e.chargeDz=nz;
+              tellFire(e,ctx,e.type==="bloodshard" ? .46 : .65);
               e.state = 1;
               e.stateT = 0;
             }
           } else if (e.state === 1) {
             e.hitFlash = Math.max(e.hitFlash, 0.5 + Math.sin(e.stateT * 25) * 0.3);
-            if (e.stateT > 0.65) {
+            if (e.stateT > (e.type==="bloodshard" ? .46 : .65)) {
               e.state = 2;
               e.stateT = 0;
-              e.chargeDx = nx;
-              e.chargeDz = nz;
+              // Direction was committed when the tell started.
             }
           } else if (e.state === 2) {
-            e.x += e.chargeDx * spd * 4.2 * dt;
-            e.z += e.chargeDz * spd * 4.2 * dt;
+            e.x += e.chargeDx * spd * (e.type==="saberspine"?4.65:4.2) * dt;
+            e.z += e.chargeDz * spd * (e.type==="saberspine"?4.65:4.2) * dt;
             if (e.stateT > 0.45) {
               e.state = 3;
               e.stateT = 0;
             }
-          } else if (e.stateT > 1.0) {
+          } else if (e.stateT > (e.type==="bloodshard"?1.48:1.0)) {
             e.state = 0;
             e.stateT = 0;
           }
@@ -1746,7 +1777,8 @@ export class EnemySystem {
               }
             }
             if (target) {
-              target.hp = Math.min(target.hpMax, target.hp + target.hpMax * 0.22);
+              tellFire(e,ctx,.18);
+              target.hp = Math.min(target.hpMax, target.hp + target.hpMax * (e.type==="groveguardian"?.33:.22));
               target.hitFlash = Math.max(target.hitFlash, 0.35);
               const from = new THREE.Vector3(e.x, 1.4, e.z);
               const to = new THREE.Vector3(target.x, 1, target.z);

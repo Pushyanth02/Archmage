@@ -281,7 +281,39 @@
         "v31/sprites/boss_blight_colossus.png",
         "v31/preview/boss_blight_colossus.webp",
         "v31/sprites/boss_rift_leviathan.png",
-        "v31/preview/boss_rift_leviathan.webp"
+        "v31/preview/boss_rift_leviathan.webp",
+        "v31/sprites/enemy_saberspine.png",
+        "v31/preview/enemy_saberspine.webp",
+        "v31/sprites/enemy_spiritwolf.png",
+        "v31/preview/enemy_spiritwolf.webp",
+        "v31/sprites/enemy_wolfraven.png",
+        "v31/preview/enemy_wolfraven.webp",
+        "v31/sprites/enemy_frostdrake.png",
+        "v31/preview/enemy_frostdrake.webp",
+        "v31/sprites/enemy_mirkwood.png",
+        "v31/preview/enemy_mirkwood.webp",
+        "v31/sprites/enemy_warbeast.png",
+        "v31/preview/enemy_warbeast.webp",
+        "v31/sprites/enemy_mandrake.png",
+        "v31/preview/enemy_mandrake.webp",
+        "v31/sprites/enemy_mantis.png",
+        "v31/preview/enemy_mantis.webp",
+        "v31/sprites/enemy_abyssal.png",
+        "v31/preview/enemy_abyssal.webp",
+        "v31/sprites/enemy_skyfall.png",
+        "v31/preview/enemy_skyfall.webp",
+        "v31/sprites/enemy_reaper.png",
+        "v31/preview/enemy_reaper.webp",
+        "v31/sprites/enemy_naga.png",
+        "v31/preview/enemy_naga.webp",
+        "v31/sprites/enemy_bloodshard.png",
+        "v31/preview/enemy_bloodshard.webp",
+        "v31/sprites/enemy_icegolem.png",
+        "v31/preview/enemy_icegolem.webp",
+        "v31/sprites/enemy_groveguardian.png",
+        "v31/preview/enemy_groveguardian.webp",
+        "v31/sprites/enemy_juggernaut.png",
+        "v31/preview/enemy_juggernaut.webp"
       ]
     }
   ],
@@ -1822,7 +1854,7 @@
       "uri": "v31/preview/enemy_fire_imp.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 1008,
+      "byteSize": 754,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -1831,10 +1863,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "3b0854730620c3551b5091703f3a9bcac611778e744fcfeb0662e162ae8eb2f3",
+      "sha256": "8f89a6e836ed1a4020ed7764c5b297fd4b6df72b5499a703a9402f40ff95696a",
       "sourceFiles": [
-        "neutral_monsterflamewing.png",
-        "neutral_monsterflamewing.plist"
+        "f2_firewyrm.png",
+        "f2_firewyrm.plist"
       ]
     },
     {
@@ -1862,7 +1894,7 @@
       "uri": "v31/preview/enemy_ghoul.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 616,
+      "byteSize": 1056,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -1871,10 +1903,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "3cd300efeb72fcd58902da6db6ea7adf35ed707b9d317b2ada92199ec9369f9c",
+      "sha256": "aaac12c2b34c11034f474b942dbe929206a1ca051887adac371a92d899c17fd7",
       "sourceFiles": [
-        "neutral_ghoulie.png",
-        "neutral_ghoulie.plist"
+        "f4_nightfiend.png",
+        "f4_nightfiend.plist"
       ]
     },
     {
@@ -2060,7 +2092,7 @@
       "uri": "v31/preview/enemy_skitter.webp",
       "kind": "icon",
       "format": "webp",
-      "byteSize": 452,
+      "byteSize": 712,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -2069,10 +2101,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "8464b867c5243ea211ddaead2f06a19daec1b212eafbaf5303563f70b8f8a78e",
+      "sha256": "062c0e16b5ca0e05f6ea898441fe3264876e98b681bb7783385b7b1989e20aba",
       "sourceFiles": [
-        "f4_crawler.png",
-        "f4_crawler.plist"
+        "neutral_monsteronyxscorpion.png",
+        "neutral_monsteronyxscorpion.plist"
       ]
     },
     {
@@ -2682,7 +2714,7 @@
       "uri": "v31/sprites/enemy_fire_imp.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 25789,
+      "byteSize": 38915,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -2691,10 +2723,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "135c5696723cb1747c1bf93d422648188496b7f614e81f006597289db93a0ce8",
+      "sha256": "470535a66dd1e640b656a91aacc6607b7f014c0a7a31e9d424c6ea7a0dc442db",
       "sourceFiles": [
-        "neutral_monsterflamewing.png",
-        "neutral_monsterflamewing.plist"
+        "f2_firewyrm.png",
+        "f2_firewyrm.plist"
       ]
     },
     {
@@ -2722,7 +2754,7 @@
       "uri": "v31/sprites/enemy_ghoul.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 36204,
+      "byteSize": 42225,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -2731,10 +2763,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "32598f517b4b3c6f6ccf5a5369546a433e922dcda1ea7c3f0d8e4ef5a1f6f665",
+      "sha256": "8dd24ccc0c8cf8d3bbc87b89daa37848a35366bd598da56e429c43fc975d48ea",
       "sourceFiles": [
-        "neutral_ghoulie.png",
-        "neutral_ghoulie.plist"
+        "f4_nightfiend.png",
+        "f4_nightfiend.plist"
       ]
     },
     {
@@ -2920,7 +2952,7 @@
       "uri": "v31/sprites/enemy_skitter.png",
       "kind": "icon",
       "format": "png",
-      "byteSize": 8321,
+      "byteSize": 17924,
       "license": {
         "author": "Counterplay Games",
         "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
@@ -2929,10 +2961,10 @@
         "commercialUseVerified": true,
         "reviewedAt": "2026-12-27"
       },
-      "sha256": "b17784cf5d9fd6c4eae492cb3d6c73d086c395caa9c0d89e2cc0810b7b6fd4a3",
+      "sha256": "eda7a2d87f1695b02a12e755b00431b517ec006d1743d6bb5d982360faffb8e2",
       "sourceFiles": [
-        "f4_crawler.png",
-        "f4_crawler.plist"
+        "neutral_monsteronyxscorpion.png",
+        "neutral_monsteronyxscorpion.plist"
       ]
     },
     {
@@ -3901,6 +3933,646 @@
         "lodsRequired": false
       },
       "animations": []
+    },
+    {
+      "uri": "v31/sprites/enemy_saberspine.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_saberspine",
+      "byteSize": 44608,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "e0d28921c6f9897d6eb199456464a3ad0eab2b79c2e69d8316a104cd2d0582f0",
+      "sourceFiles": [
+        "f6_eldersaberspine.png",
+        "f6_eldersaberspine.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_saberspine.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_saberspine",
+      "byteSize": 996,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b3185a0527bcc82c3a974c08fc03f23d4da586b1ecd8f3ee6f0ec4872e567187",
+      "sourceFiles": [
+        "f6_eldersaberspine.png",
+        "f6_eldersaberspine.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_spiritwolf.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_spiritwolf",
+      "byteSize": 29634,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "c0ff2a04de9fc4620dd0674a6f4795041724808583d9db97aaeec6c1966e2f8a",
+      "sourceFiles": [
+        "f6_spiritwolf.png",
+        "f6_spiritwolf.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_spiritwolf.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_spiritwolf",
+      "byteSize": 776,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "511184a95507d52a5ab784bd3cc66bc81988eafb0e70455dc7476cc5d66dbf80",
+      "sourceFiles": [
+        "f6_spiritwolf.png",
+        "f6_spiritwolf.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_wolfraven.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_wolfraven",
+      "byteSize": 21879,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "dbb5f5ca6b86cbe45428704d9a62acb6b3f1e395d7a4f114d36826209bdfd7da",
+      "sourceFiles": [
+        "f6_wolfraven.png",
+        "f6_wolfraven.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_wolfraven.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_wolfraven",
+      "byteSize": 848,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "177bf0aab2bd85d0083ecc96c9995db8e9b710136086228d60d2461f2ef49490",
+      "sourceFiles": [
+        "f6_wolfraven.png",
+        "f6_wolfraven.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_frostdrake.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_frostdrake",
+      "byteSize": 30078,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "a89e8307f16adbc1dd9934c660d891bf8f2cd026677fc9649451f896d32fd22a",
+      "sourceFiles": [
+        "f6_frostdrake.png",
+        "f6_frostdrake.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_frostdrake.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_frostdrake",
+      "byteSize": 794,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "3ca809d5e8feedaa7c2748de76ec53cf4d87a8f9628b0bf21484bbaca7e6fabc",
+      "sourceFiles": [
+        "f6_frostdrake.png",
+        "f6_frostdrake.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_mirkwood.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_mirkwood",
+      "byteSize": 19782,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "f5fb03d18921b08a505186b9216b1810232cae6fb1d93842add4b1c60d5ac754",
+      "sourceFiles": [
+        "neutral_beastmirkwooddevourer.png",
+        "neutral_beastmirkwooddevourer.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_mirkwood.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_mirkwood",
+      "byteSize": 740,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "47e053564f520ec3fcb819b16f9c7e5db1430d7b79844f9b9187f3647e5f5075",
+      "sourceFiles": [
+        "neutral_beastmirkwooddevourer.png",
+        "neutral_beastmirkwooddevourer.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_warbeast.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_warbeast",
+      "byteSize": 24613,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "bb35b39c5f7015945ffcc7fe435d66eab6a3d7d1289c717a5c47628c49d5d11d",
+      "sourceFiles": [
+        "f5_mankatorwarbeast.png",
+        "f5_mankatorwarbeast.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_warbeast.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_warbeast",
+      "byteSize": 880,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d98aa648d0a16c2e90b6edf7c31444496c4eff019136ddbfc58c08517a941c21",
+      "sourceFiles": [
+        "f5_mankatorwarbeast.png",
+        "f5_mankatorwarbeast.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_mandrake.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_mandrake",
+      "byteSize": 52290,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "662c6040e48e7ea03b3fbe70f8480182a00114060acb8742034bd67d16f2fd4f",
+      "sourceFiles": [
+        "f5_mandrake.png",
+        "f5_mandrake.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_mandrake.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_mandrake",
+      "byteSize": 1200,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "7a61dc4fd4065973a68341dc082c71029331e9bc60f0f09b404dd8900c5c6bb0",
+      "sourceFiles": [
+        "f5_mandrake.png",
+        "f5_mandrake.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_mantis.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_mantis",
+      "byteSize": 14758,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b178e57fe8372b13acf3b433ef0bda827dd460cbe8fdce81c07b25da6a02bcf9",
+      "sourceFiles": [
+        "neutral_monstershreddingmantis.png",
+        "neutral_monstershreddingmantis.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_mantis.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_mantis",
+      "byteSize": 656,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "eedf8602fdb890fafde404fcc148673e5e7a8c40d136dd1625ece4d2c63d287e",
+      "sourceFiles": [
+        "neutral_monstershreddingmantis.png",
+        "neutral_monstershreddingmantis.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_abyssal.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_abyssal",
+      "byteSize": 63706,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "b8b8943e5af53953cba683a80ee56666eb42d0f8726e0185189480e3c13c766e",
+      "sourceFiles": [
+        "f4_demonofeternity.png",
+        "f4_demonofeternity.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_abyssal.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_abyssal",
+      "byteSize": 1428,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "01295b5d851a660cb3c7cc816f16cc85c7271e7e6fba339b65126bc72c906439",
+      "sourceFiles": [
+        "f4_demonofeternity.png",
+        "f4_demonofeternity.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_skyfall.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_skyfall",
+      "byteSize": 69652,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "13a16f6847f47def04f4776059c50e2c6e944d830862096b22f99e75e5fd2e99",
+      "sourceFiles": [
+        "boss_skyfalltyrant.png",
+        "boss_skyfalltyrant.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_skyfall.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_skyfall",
+      "byteSize": 1188,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "580a2fc89c485e4a030340d2d9456767361adf9963750991c36f9f3dc32e4e97",
+      "sourceFiles": [
+        "boss_skyfalltyrant.png",
+        "boss_skyfalltyrant.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_reaper.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_reaper",
+      "byteSize": 39321,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "8e469f4acfc595d82fe6817045b930da256cc23f3ca257717eb7827ecf94c48f",
+      "sourceFiles": [
+        "neutral_bonereaper.png",
+        "neutral_bonereaper.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_reaper.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_reaper",
+      "byteSize": 728,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d22c12f1699bfdebc5a32c57a491789ea3073e7dbd3bd5d3e5ecc630adc8ad47",
+      "sourceFiles": [
+        "neutral_bonereaper.png",
+        "neutral_bonereaper.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_naga.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_naga",
+      "byteSize": 24584,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "1571840fdac4adaebe45669e22b3e01c36afe258d5e98498f725492c42fc6a06",
+      "sourceFiles": [
+        "neutral_mercfrostbonenaga.png",
+        "neutral_mercfrostbonenaga.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_naga.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_naga",
+      "byteSize": 768,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "f5fa1cd54d87204c7610cf9f3bc076d944a3e0055b31ad1eac76c67f04a404ab",
+      "sourceFiles": [
+        "neutral_mercfrostbonenaga.png",
+        "neutral_mercfrostbonenaga.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_bloodshard.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_bloodshard",
+      "byteSize": 18526,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "aad985d2be004a3193ebe656dec607eb9d1a886fa5d7a31d421cb09ab039f1b6",
+      "sourceFiles": [
+        "neutral_golembloodshard.png",
+        "neutral_golembloodshard.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_bloodshard.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_bloodshard",
+      "byteSize": 788,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "86bd02923fe8f97158946e093bf8132cee1574eadacadb85ab013335bc25e851",
+      "sourceFiles": [
+        "neutral_golembloodshard.png",
+        "neutral_golembloodshard.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_icegolem.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_icegolem",
+      "byteSize": 16794,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "d47a2d5c54e85a8dd6320da0a88b63ccbd0a4592dc6809604987ac04aca2740d",
+      "sourceFiles": [
+        "neutral_golemice.png",
+        "neutral_golemice.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_icegolem.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_icegolem",
+      "byteSize": 782,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "ff7efee2edba568803792f38cacb5d3c96d0b69d0c3f60e1a2b20970205740cb",
+      "sourceFiles": [
+        "neutral_golemice.png",
+        "neutral_golemice.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_groveguardian.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_groveguardian",
+      "byteSize": 19110,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "bb92b791c9f0487b6d19150370586544282cbfd3f716beb129c5c66815067ff0",
+      "sourceFiles": [
+        "neutral_golemnature.png",
+        "neutral_golemnature.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_groveguardian.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_groveguardian",
+      "byteSize": 1114,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "370c8b5e5478d9831578aaced730a1e8fed877b7a082ce32346666743d019c02",
+      "sourceFiles": [
+        "neutral_golemnature.png",
+        "neutral_golemnature.plist"
+      ]
+    },
+    {
+      "uri": "v31/sprites/enemy_juggernaut.png",
+      "kind": "icon",
+      "format": "png",
+      "id": "icon.v31.sprites.enemy_juggernaut",
+      "byteSize": 28835,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "9a30185678024894f3688eda1d853d8a101e1539d8e1b4c02b4722c8bcd8f2da",
+      "sourceFiles": [
+        "f4_juggernaut.png",
+        "f4_juggernaut.plist"
+      ]
+    },
+    {
+      "uri": "v31/preview/enemy_juggernaut.webp",
+      "kind": "icon",
+      "format": "webp",
+      "id": "icon.v31.preview.enemy_juggernaut",
+      "byteSize": 994,
+      "license": {
+        "author": "Counterplay Games",
+        "sourceUrl": "https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units",
+        "licenseId": "CC0-1.0",
+        "attributionRequired": false,
+        "commercialUseVerified": true,
+        "reviewedAt": "2026-12-27"
+      },
+      "sha256": "341447022c1aa2dc1d20241a13a0c66a37199d5a410a2be1f38bed12f4229503",
+      "sourceFiles": [
+        "f4_juggernaut.png",
+        "f4_juggernaut.plist"
+      ]
     }
   ]
 }

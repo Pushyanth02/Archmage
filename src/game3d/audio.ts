@@ -330,7 +330,9 @@ interface AmbienceLayer extends LayerCore {
 
 /* ================================= Sfx ================================== */
 
+import { profile } from "./bestiary";
 export class Sfx {
+  private lastFoe = -1;
   /* -- audio graph (created lazily on first resume()) -- */
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -582,6 +584,18 @@ export class Sfx {
     const i = clamp01(opts && opts.intensity !== undefined ? opts.intensity : 0.65);
     const t = ctx.currentTime;
     const k = 0.55 + 0.6 * i; // intensity → gain/brightness scalar
+    if(name.startsWith("foe.") || name.startsWith("fall.")){
+      const info=profile(name.split(".")[1]);
+      if(!info || t-this.lastFoe<.075)return;
+      this.lastFoe=t;
+      const fall=name.startsWith("fall.");
+      const freq=info.pitch*(fall?.7:1);
+      this.tone({at:t,type:info.flying?"sine":info.hp>85?"sawtooth":"triangle",
+        f0:freq, f1:freq*(fall?.31:info.shootsEvery?1.64:.59), dur:fall?.21:.14,a:.008,g:.052*k,
+        filter:{type:"lowpass",f0:freq*4,f1:freq*2}});
+      this.noise({at:t,dur:fall?.16:.082,a:.004,g:.056*k,filter:{type:"bandpass",f0:freq*5,f1:freq*2,q:1.8}});
+      return;
+    }
     if (name.startsWith("spell.") || name.startsWith("impact.")) {
       const hit = name.startsWith("impact.");
       const voice = SPELL_VOICES[name.slice(name.indexOf(".")+1)];

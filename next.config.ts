@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
 /* R-08/R-09 (v2.0): TWO independent build modes — they never contaminate
@@ -35,7 +34,6 @@ const nextConfig: NextConfig = {
      version in every response header. */
   poweredByHeader: false,
   env: {
-    NEXT_PUBLIC_ZERIE: existsSync(".zerie.local.json") ? readFileSync(".zerie.local.json", "utf8") : "{}",
     NEXT_PUBLIC_OFFLINE: PAGES_MODE && process.env.OFFLINE_PLAY !== "off" ? "on" : "off" },
   ...(PAGES_MODE
     ? {

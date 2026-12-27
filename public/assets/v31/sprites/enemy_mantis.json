@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_mantis",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "columns": 10,
+  "rows": 8,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 13,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 24,
+        "y": 23,
+        "w": 42,
+        "h": 41
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 7,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 24,
+        "y": 23,
+        "w": 42,
+        "h": 41
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 12,
+      "fps": 28.571428571428573,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 24,
+        "y": 23,
+        "w": 42,
+        "h": 41
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 5,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 24,
+        "y": 23,
+        "w": 42,
+        "h": 41
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 11,
+      "fps": 20,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 24,
+        "y": 23,
+        "w": 42,
+        "h": 41
+      }
+    }
+  ]
+}

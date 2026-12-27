@@ -9,6 +9,7 @@ import type { SfxLike } from "./types";
 
 /* ------------------------------- Player --------------------------------- */
 export interface PlayerState {
+  travelX?: number; travelZ?: number;
   x: number;
   z: number;
   hp: number;
@@ -201,6 +202,7 @@ export interface Pickup {
 
 /* ------------------------------ SimContext ------------------------------ */
 export interface DamageOpts {
+  resonance?: boolean;
   crit?: boolean;
   color?: number;
   isSpell?: boolean;

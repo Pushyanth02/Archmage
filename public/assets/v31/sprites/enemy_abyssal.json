@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_abyssal",
+  "frameWidth": 100,
+  "frameHeight": 100,
+  "columns": 10,
+  "rows": 9,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 20,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 86
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 24,
+        "w": 59,
+        "h": 62
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 10,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 86
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 24,
+        "w": 59,
+        "h": 62
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 28,
+      "fps": 66.66666666666667,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 86
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 24,
+        "w": 59,
+        "h": 62
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 86
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 24,
+        "w": 59,
+        "h": 62
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 7,
+      "frameCount": 15,
+      "fps": 27.27272727272727,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 86
+      },
+      "hitbox": {
+        "x": 22,
+        "y": 24,
+        "w": 59,
+        "h": 62
+      }
+    }
+  ]
+}

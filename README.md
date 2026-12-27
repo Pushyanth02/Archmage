@@ -29,7 +29,7 @@ Guide a young mage through **fifty waves** of a seeded, dark-fantasy roguelite. 
 
 The Play badge opens the live release on GitHub Pages. To try this redesign, run this branch locally. [See the wireframes and layout rules](docs/WIREFRAMES.md).
 
-All **19 enemy types and five bosses** use animated pixel art. The Pages build includes Zerie’s Orc, Soldier, Demon A and Blood Monster A alongside the OpenDuelyst roster. The mage uses KayKit animations and the new routes use Kenney scenery. See [asset sources and import instructions](docs/ASSETS.md) and the [development and test plan](docs/COMBAT-PLAN.md).
+All **35 enemy types and five bosses** use animated pixel art. The 35 monsters and five bosses use the OpenDuelyst roster. The mage uses KayKit animations and the new routes use Kenney scenery. See [asset sources and import instructions](docs/ASSETS.md) and the [development and test plan](docs/COMBAT-PLAN.md).
 
 Choose **Daily seed** for the same UTC date-based map as other players. Open **Settings → Data** from the menu to export progress or preview an import into an inactive slot. On the Pages build, **Save for offline play** downloads the solo game. Online rooms require a connection.
 
@@ -99,7 +99,6 @@ Requires [Bun](https://bun.sh) and a WebGL 2 browser:
 
 ```sh
 bun install
-python3 scripts/fetch-zerie.py  # optional, enables the four Tiny RPG characters locally
 bun run dev        # → http://localhost:3000
 ```
 

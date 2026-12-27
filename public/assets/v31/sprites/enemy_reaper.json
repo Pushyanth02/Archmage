@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_reaper",
+  "frameWidth": 100,
+  "frameHeight": 100,
+  "columns": 10,
+  "rows": 11,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 14,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 29,
+        "y": 29,
+        "w": 34,
+        "h": 56
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 29,
+        "y": 29,
+        "w": 34,
+        "h": 56
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 22,
+      "fps": 52.38095238095238,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 29,
+        "y": 29,
+        "w": 34,
+        "h": 56
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 29,
+        "y": 29,
+        "w": 34,
+        "h": 56
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 7,
+      "frameCount": 38,
+      "fps": 69.09090909090908,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 85
+      },
+      "hitbox": {
+        "x": 29,
+        "y": 29,
+        "w": 34,
+        "h": 56
+      }
+    }
+  ]
+}

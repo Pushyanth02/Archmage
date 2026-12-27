@@ -23,6 +23,8 @@ import { dailySeed } from "@/game3d/backup";
 import { useRiftStore, peekSlots } from "@/game3d/store";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
+import { profile } from "@/game3d/bestiary";
+const tactics = {chaser:"Kite in a wide arc.",tank:"Keep its slow strikes at range.",fast:"Aim ahead of its path.",flyer:"Keep moving. Terrain offers no protection.",ranged:"Sidestep the charge ring.",charger:"Move sideways when the dash locks.",healer:"Focus the healer before its allies.",bomber:"Leave the blast circle at the first flash.",orbit:"Cut across the orbit to dodge bolts."};
 import { ACTS, computeBonuses, RELIQUARY, RELIQUARY_MAX_LEVEL, reliquaryCost, SPELL_ORDER, ALL_PAIRS, comboKey, COMBOS, SPELLS, ELITE_ORDER, ELITE_DEFS, ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, CHANGELOG, GAME_VERSION, MERCY_MAX_TIER, mercyTierBase, VICTORY_WAVE, TERRAINS, PALETTE_IDS, PALETTE_LABELS, elementColor, elementGlow, DEFAULT_SETTINGS, type ReliquaryKey, type GameSettings } from "@/game3d/content";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Slider } from "@/components/ui/slider";
@@ -1109,6 +1111,7 @@ function CodexContent() {
                     </div>
                     <span className="shrink-0 font-mono text-[9px] uppercase tabular-nums tracking-wider text-white/30">W{d.unlockWave}</span>
                   </div>
+                  {seen && <p className="text-xs text-teal-100">{profile(type)?.hint ?? tactics[d.brain]}</p>}
                   {seen && (
                     <div className="grid grid-cols-3 gap-2 border-t border-[#3D3152]/50 pt-2 text-center">
                       <div><div className="text-[9px] uppercase tracking-wider text-white/30">HP</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.hp}</div></div>

@@ -1002,7 +1002,7 @@ export class SpellSystem {
         const falloff = 1 - Math.min(0.45, d / radius * 0.45);
         dealt += dmg * falloff;
         ctx.damageEnemy(e, dmg * falloff, {
-          color: colorA,
+          resonance:true, color: colorA,
           isSpell: true,
           knock: 5,
           sourceX: x,
