@@ -101,6 +101,7 @@ async function exercise(capacity) {
         }
       }
       if (capacity === 2) {
+        await guest.bringToFront();
         await guest.locator(".party-roster summary").click();
         await guest.locator(".party-roster").getByText("Host", { exact: true }).waitFor();
         await guest.locator(".party-roster summary").click();
