@@ -43,6 +43,9 @@ jobs:
       - name: Save-migration validator
         run: bun scripts/validate-saves.ts
 
+      - name: Combat and persistence regressions
+        run: bun scripts/validate-foundations.ts
+
       - name: Terrain determinism validator
         run: bun scripts/validate-terrain.ts
 
