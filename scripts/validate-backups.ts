@@ -37,7 +37,8 @@ for (const text of [
   "{}",
   " ".repeat(300000),
   exportSave(mage).replace("321", "-25"),
-  exportSave(mage).replace('"version":1', '"version":2'),
+  exportSave(mage).replace('"version":2', '"version":3'),
+  exportSave(mage).replace('"shards":321', '"shards":322'),
   exportSave(mage).replace('"shards"', '"extra":1,"shards"'),
 ])
   assert.throws(() => previewSave(text));

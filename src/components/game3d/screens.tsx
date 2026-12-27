@@ -39,6 +39,7 @@ export
 /*  the ui bridge — GameShell assigns real handlers at mount           */
 /* ------------------------------------------------------------------ */
 const ui = {
+  trials:()=>{},
   onTutorial: (_seed: string) => {},
   onStartRun: (_seed: string) => {},
   onGameOverRetry: (_seed: string) => {},
@@ -331,6 +332,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
     { label: "Vault", icon: ICON.chest(), act: () => setScreen("reliquary") },
     { label: "Runes", icon: RELIC.amulet(), act: () => setScreen("arcanum") },
     { label: "Codex", icon: RELIC.grimoire(), act: () => setScreen("codex") },
+    {label:"Trials",icon:RELIC.crown(),act:()=>ui.trials()},
   ];
   return (
     <motion.main
@@ -1040,6 +1042,7 @@ function CodexContent() {
             <SectionLabel>Elemental pairs — cast back to back to weave</SectionLabel>
             <span className="font-mono text-xs tabular-nums text-white/60"><span className="font-bold text-[#A991F7]">{wovenCombos.length}</span> / {ALL_PAIRS.length} woven</span>
           </div>
+          <p className="mb-3 text-xs text-[#cfdbec]">Best wave {meta.bestWave} · Best score {meta.bestScore} · Recent discoveries {meta.combosFound.slice(-5).reverse().map(k=>COMBOS[k]?.name).filter(Boolean).join(" · ")||"—"}</p>
           <div className="grid grid-cols-2 gap-2 pb-2 sm:grid-cols-3 lg:grid-cols-4">
             {ALL_PAIRS.filter(([a, b]) => match(a, b, COMBOS[comboKey(a, b)]?.name ?? "")).map(([a, b]) => {
               const key = comboKey(a, b);
@@ -1074,6 +1077,7 @@ function CodexContent() {
       )}
       {tab === "bestiary" && (
         <div className="rn-scroll">
+          <p className="mb-3 text-xs text-[#bbd4ed]">Contracting ring · sidestep the shot. Bright lane · leave the charge path. Expanding circle · clear the slam radius.</p>
           {/* elite affixes */}
           <div className="flex shrink-0 flex-wrap items-center gap-2 pb-3">
             <SectionLabel className="mr-1">Elite affixes</SectionLabel>
@@ -2055,6 +2059,7 @@ export function PauseOverlay({ onResume, onAbandon, onSettings, hud }: { onResum
               <button type="button" onClick={() => { sfx.click(); onResume(); }} className="px-btn px-btn--primary px-breathe w-full">
                 <Play className="size-4" /> Resume
               </button>
+              <button className="px-btn w-full" onClick={()=>ui.trials()}>Loadout &amp; timeline</button>
               <button type="button" onClick={() => { sfx.click(); onSettings(); }} className="px-btn w-full">
                 <span className="uppercase tracking-[0.12em]">Settings</span>
               </button>

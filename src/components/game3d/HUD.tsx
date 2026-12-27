@@ -4,7 +4,8 @@
 import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
 import { ARENA_RADIUS } from "@/game3d/arena-config";
-import { BOSS_DEFS, elementColor } from "@/game3d/content";
+import {modes,type Trial} from "@/game3d/trials";
+import { BOSS_DEFS, ENEMY_DEFS, elementColor } from "@/game3d/content";
 import { ICON, PORTRAIT, bossPortrait, elementIcon } from "@/game3d/palette";
 import { useRiftStore } from "@/game3d/store";
 
@@ -49,14 +50,17 @@ function HudKeycap({ children, wide = false }: { children: React.ReactNode; wide
 }
 
 export function HUD({
-  register,
+  trial, bindings, register,
   vignetteScale = 1
 }: {
+  trial:Trial|null;
+  bindings:Record<string,string>;
   register: (apply: HudApply | null) => void;
   /* v2.2: low-HP/hit-flash vignette intensity (settings.vignette, 0..1) */
   vignetteScale?: number;
 }) {
   /* the nameplate level — a lifetime metric, read once per meta change */
+  const keyLabel=(action:string)=>bindings[action]===' '?'Space':bindings[action].toUpperCase();
   const meta = useRiftStore(s => s.meta);
   const level = Math.floor((meta.totalKills * 2 + meta.bestWave * 30 + meta.combosFound.length * 120 + meta.victories * 800 + meta.runs * 40) / 1000) + 1;
 
@@ -403,6 +407,18 @@ export function HUD({
         [s.wave > nextBossWave || (s.wave === nextBossWave && !s.boss), `Defeat the ${tyrantName}`],
         [s.glyphs >= 150, `Collect Glyphs ${Math.min(s.glyphs, 150)}/150`]
       ];
+      if(trial?.mode==="training"){
+        const name=BOSS_DEFS.find(b=>b.id===trial.target)?.name??ENEMY_DEFS[trial.target as keyof typeof ENEMY_DEFS].name;
+        objs[0]=[false,"Practice · "+name];
+        objs[1]=[trial.assist,trial.assist?"Auto-cast active":"Cast to attack"];
+        objs[2]=[false,"Pause to leave"];
+      }else if(trial?.mode==="rush"){
+        objs[0]=[false,"Tyrant "+Math.max(1,s.wave)+" / "+trial.bosses.length];
+        objs[1]=[false,s.boss?.name??"Prepare for battle"];
+        objs[2]=[false,"Heal after each win"];
+      }else if(trial){
+        objs[2]=[false,({single:"One element only",grounded:"Survive without blink",glass:"Half HP · 2× damage",resonance:"Chain two elements",custom:"Local rules",standard:"Adventure"})[trial.mode]];
+      }
       for (let i = 0; i < 3; i++) {
         const row = objRows[i].current;
         if (!row) continue;
@@ -437,7 +453,7 @@ export function HUD({
     };
     register(apply);
     return () => register(null);
-  }, [register, vignetteScale]);
+  }, [register, vignetteScale, trial]);
 
   return (
     <div data-hud-root className="pointer-events-none absolute inset-0 select-none font-sans text-white">
@@ -562,15 +578,16 @@ export function HUD({
           {/* ✦ Act II · Cursed Grove ✦ */}
           <div className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#f2e3c0]">
             <span aria-hidden className="text-[11px] leading-none text-[#f0c060]">✦</span>
-            <span>Act <span ref={actNum} className="font-extrabold text-[#f0c060]">I</span> · <span ref={biomeName} data-hud-optional className="max-w-44 truncate">Rubble Field</span></span>
+            {trial?<span className="truncate">{modes[trial.mode]}</span>:<span>Act <span ref={actNum} className="font-extrabold text-[#f0c060]">I</span> · <span ref={biomeName} data-hud-optional className="max-w-44 truncate">Rubble Field</span></span>}
             <span aria-hidden className="text-[11px] leading-none text-[#f0c060]">✦</span>
           </div>
           {/* Wave 12 / 50 — one weight, the total merely dimmed */}
           <div className="mt-0.5 flex items-baseline justify-center gap-1.5">
             <span className="font-display text-xl font-black text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.85)] sm:text-2xl">
-              Wave <span ref={waveNum} className="tabular-nums text-[#ffd97a]">1</span>
+              {trial?.mode==="training"?<span className="text-sm">{trial.assist?"Fateweaver":"Practice"}</span>:<>
+              {trial?.mode==="rush"?"Boss":"Wave"} <span ref={waveNum} className="tabular-nums text-[#ffd97a]">1</span>
               <span className="mx-1 text-white/35">/</span>
-              <span className="tabular-nums text-white/55">50</span>
+              <span className="tabular-nums text-white/55">{trial?.mode==="rush"?trial.bosses.length:50}</span></>}
             </span>
           </div>
           {/* gold underline flourish */}
@@ -634,7 +651,7 @@ export function HUD({
           <div className="px-panel flex flex-col items-center gap-0.5 px-1.5 py-1" style={{ borderColor: "rgba(224,32,64,0.5)" }}>
             <span className="flex w-full items-center gap-1.5">
               <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="#ff8fa3" aria-hidden><path d="M12 2 C8 2 6 5 6 8 C6 10 7 11.5 8 12.5 C6.5 13 5.5 14.5 5.5 16 L8 15.5 L7 19 L9.5 17.5 L10 21 L12 18.5 L14 21 L14.5 17.5 L17 19 L16 15.5 L18.5 16 C18.5 14.5 17.5 13 16 12.5 C17 11.5 18 10 18 8 C18 5 16 2 12 2 Z" /><circle cx="9.6" cy="8" r="1.2" fill="#241436" /><circle cx="14.4" cy="8" r="1.2" fill="#241436" /></svg>
-              <span ref={foesText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
+              <span data-hud-foes ref={foesText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
             </span>
             <span className="text-[7.5px] font-black uppercase tracking-[0.18em] text-[#ff8fa3]">Foes</span>
           </div>
@@ -687,7 +704,7 @@ export function HUD({
         <div className="flex items-end justify-center gap-1.5 pt-2 sm:gap-3 lg:gap-4">
           {/* BLINK — wind-step rite, same gold card, teal identity accents */}
           <div data-hud-utility className="relative h-16 w-[58px] sm:h-[4.5rem] sm:w-[76px]">
-            <HudKeycap wide>Space</HudKeycap>
+            <HudKeycap wide>{trial?.mode==='grounded'?'Off':keyLabel(' ')}</HudKeycap>
             <div className="relative h-full w-full overflow-hidden rounded-xl border-2 border-[#d9a441]/60 bg-gradient-to-b from-[#171026]/95 to-[#0e0817]/95" style={{ boxShadow: "inset 0 0 0 1px rgba(20,12,32,0.9), inset 0 1px 0 rgba(240,192,96,0.14)" }}>
               <span aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 44%, rgba(127,216,255,0.16), transparent 66%)" }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center pt-1.5">
@@ -704,7 +721,7 @@ export function HUD({
           {/* 3 spell cards — bronze/gold double border, element auras */}
           {SLOT_KEYS.map((key, i) => (
             <div key={key} className="relative h-16 w-[66px] sm:h-[4.5rem] sm:w-[92px] lg:h-20 lg:w-[104px]">
-              <HudKeycap>{key}</HudKeycap>
+              <HudKeycap>{keyLabel(key)}</HudKeycap>
               <div
                 ref={slotRefs[i]}
                 data-sel="0"
@@ -729,7 +746,7 @@ export function HUD({
           ))}
           {/* SURGE — framed gold medallion with the conic charge ring */}
           <div ref={surgeWrap} data-hud-utility data-ready="0" className="group relative flex h-16 w-[58px] flex-col items-center justify-center sm:h-[4.5rem] sm:w-[76px]">
-            <HudKeycap>F</HudKeycap>
+            <HudKeycap>{keyLabel('f')}</HudKeycap>
             <div className="px-breathe relative size-[46px] sm:size-[52px]" style={{ opacity: 1 }}>
               <span aria-hidden className="absolute -inset-[3px] rounded-full border-2 border-[#d9a441]/60 bg-gradient-to-b from-[#171026]/95 to-[#0e0817]/95 shadow-[inset_0_0_0_1px_rgba(20,12,32,0.9)]" />
               <div ref={surgeRing} className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(#f0c060 0deg, rgba(84,64,130,0.95) 0deg)" }} />

@@ -66,7 +66,7 @@ export class Stride {
     if (!length) return this.stop();
     const scale = 1 / Math.max(1, length);
     const turn = this.x * x + this.z * z;
-    const blend = turn < 0 ? 1 : -Math.expm1(-32 * dt);
+    const blend = turn < 0 ? 1 : -Math.expm1(-39 * dt);
     this.x += (x * scale - this.x) * blend;
     this.z += (z * scale - this.z) * blend;
   }

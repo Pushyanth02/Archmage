@@ -242,7 +242,7 @@ export function makePadSource() {
     buttons: 0
   };
 }
-export function readGamepad(pad, out) {
+export function readGamepad(pad, out, deadzone=GAMEPAD_DEADZONE) {
   out.moveX = 0;
   out.moveZ = 0;
   out.moveActive = false;
@@ -255,8 +255,8 @@ export function readGamepad(pad, out) {
   const lx = pad.axes[0] ?? 0;
   const ly = pad.axes[1] ?? 0;
   const lm = Math.hypot(lx, ly);
-  if (lm > GAMEPAD_DEADZONE) {
-    const k = stickScale(lm, GAMEPAD_DEADZONE);
+  if (lm > deadzone) {
+    const k = stickScale(lm, deadzone);
     out.moveX = lx * k;
     out.moveZ = ly * k;
     out.moveActive = true;
@@ -264,8 +264,8 @@ export function readGamepad(pad, out) {
   const rx = pad.axes[2] ?? 0;
   const ry = pad.axes[3] ?? 0;
   const rm = Math.hypot(rx, ry);
-  if (rm > GAMEPAD_DEADZONE) {
-    const k = stickScale(rm, GAMEPAD_DEADZONE);
+  if (rm > deadzone) {
+    const k = stickScale(rm, deadzone);
     out.aimDX = rx * k;
     out.aimDZ = ry * k;
     out.aimActive = true;
@@ -490,7 +490,55 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
     selected: targetSlot
   };
 }
+import { links, loadPrefs, trialDefaults, type Trial } from "./trials";
 export class RiftEngine {
+  get inLesson(){return !!this.lesson}
+  trial:Trial=trialDefaults();
+  preferences=loadPrefs();
+  timeline:string[]=[];
+  activeLink="";
+  lastNarration=-100;
+  nextImpact=0;
+  lastPhase=0;
+  castBuffer=0;
+  blinkBuffer=0;
+  castLocked=false;
+  castDown=false;
+  rangeHint!: THREE.Mesh<THREE.RingGeometry,THREE.MeshBasicMaterial>;
+  landHint!: THREE.Mesh<THREE.RingGeometry,THREE.MeshBasicMaterial>;
+  logEvent(text:string){
+    this.timeline.unshift(Math.floor(this.time/60)+":"+String(Math.floor(this.time%60)).padStart(2,"0")+"  "+text);
+    this.timeline.length=Math.min(this.timeline.length,24);
+    const delay=this.preferences.cadence;
+    if(delay && this.time-this.lastNarration>=delay && typeof speechSynthesis!=="undefined" && !speechSynthesis.speaking && !this.opts.settings.muted){
+      this.lastNarration=this.time;
+      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+  }
+  linkReady(id:string,extra=""){
+    return links.find(l=>l.id===id)?.keys.every(k=>k===extra||this.heldRewards[k]>0||this.trial.relics[k==="swift"?"swiftness":k]>0);
+  }
+  configureControls(p:typeof this.preferences){
+    if(p.toggle!==this.preferences.toggle)this.castLocked=this.castDown=false;
+    this.preferences=p;
+  }
+  chooseLink(id:string){
+    if(this.phase==="paused" && this.linkReady(id))this.activeLink=id;
+  }
+  pressCast(){
+    if(this.phase!=="playing")return;
+    if(this.preferences.toggle&&!this.lesson){
+      this.castLocked=!this.castLocked;
+      this.castDown=true;
+    }else this.castBuffer=.13;
+    this.input.castHeld=true;
+  }
+  swapSlots(a:number,b:number){
+    if(this.phase!=="paused"||this.party||this.lesson||this.trial.mode==="single"||![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<3))return;
+    for(const list of [this.equipped,this.cooldowns]) [list[a],list[b]]=[list[b],list[a]];
+    if(this.selected===a)this.selected=b;else if(this.selected===b)this.selected=a;
+    this.updateStaffColor();this.pushHud();
+  }
   private lesson?: { step: number; first?: ElementId; notify: (step: number) => void };
 
   private advanceLesson(step: number) {
@@ -1104,6 +1152,10 @@ export class RiftEngine {
   onGamepadConnected;
   /* ------------------------------ run control ---------------------------- */
   startRun(seed, runOpts) {
+    this.trial=runOpts.trial ?? trialDefaults();
+    this.timeline=[]; this.activeLink="";this.lastNarration=-100;this.nextImpact=0;this.lastPhase=0;
+    this.castDenyT=0;this.volleyTimer=0;this.accumulator=0;
+    this.hitStopT=0;this.trauma=0;this.slowmoT=0;this.slowmoF=1;
     this.lesson = runOpts.onLesson ? { step: 0, notify: runOpts.onLesson } : undefined;
     this.cameraFocus.set(0,0,0);
     this.cameraLead.set(0,0);
@@ -1146,18 +1198,24 @@ export class RiftEngine {
     this.player.speed = 7.4 * b.speedMult;
     this.player.dmgMult = b.dmgMult;
     this.heldRewards = {};
-    /* kit */
-    this.equipped = [...STARTER_SPELLS];
+    const trial=this.trial;
+    this.equipped = trial.mode==="single"?[trial.loadout[0],null,null]:[...trial.loadout];
+    if(trial.mode==="glass"){this.player.hp=this.player.hpMax=Math.round(this.player.hpMax*.5);this.player.dmgMult*=2}
+    if(trial.mode==="custom"&&trial.pack){
+      this.player.hp=this.player.hpMax=Math.round(this.player.hpMax*trial.pack.health);
+      this.player.speed*=trial.pack.speed;this.player.dmgMult*=trial.pack.damage;
+    }
+    this.activeLink=links.find(l=>this.linkReady(l.id))?.id??"";
     /* v2.2 evolutions: fresh per-run state — the starter kit counts as bound
        from wave 0 (eligibility = wave − boundWave ≥ EVOLVE_BOUND_WAVES). */
     this.evolved = {};
     this.boundWave = {};
-    for (const id of STARTER_SPELLS) this.boundWave[id] = 0;
+    for (const id of this.equipped) if(typeof id==="string")this.boundWave[id]=0;
     this.countdownT = 0;
     this.lastHits = [];
     /* P2-2 discovery gating: the starter kit counts as the first real bind —
        report each element so the Spellbook reveals them from run one. */
-    if (!this.lesson) for (const id of STARTER_SPELLS) this.opts.callbacks.onSpellSeen(id);
+    if (!this.lesson && trial.mode==="standard") for (const id of trial.loadout) this.opts.callbacks.onSpellSeen(id);
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
     this.lastCast = null;
@@ -1182,7 +1240,7 @@ export class RiftEngine {
     this.currentActId = openingAct.id;
     this.wave = 0;
     this.waveActive = false;
-    this.waveDelay = 1.6;
+    this.waveDelay = 1.05;
     this.setPhase("playing");
     if (this.lesson) {
       const knight = this.enemies.spawn("knight", 4, -4, null, this.ctx);
@@ -1251,6 +1309,8 @@ export class RiftEngine {
       this.coverGraceUntil = performance.now() + 900;
     }
     this.stride.stop();
+    this.blinkBuffer=this.castBuffer=0;
+    this.castLocked=this.castDown=false;
     this.party?.suspend();
     this.phase = p;
     this.opts.callbacks.onPhase(p);
@@ -1271,6 +1331,7 @@ export class RiftEngine {
   resolveGate(choiceId) {
     this.applyReward(choiceId);
     this.heldRewards[choiceId] = (this.heldRewards[choiceId] ?? 0) + 1;
+    if(!this.activeLink)this.activeLink=links.find(l=>this.linkReady(l.id))?.id??"";
     this.opts.callbacks.onGate(null);
     this.continueAfterOverlay();
   }
@@ -1403,7 +1464,7 @@ export class RiftEngine {
     }
     this.lastPad = pad;
     if (!pad) return;
-    readGamepad(pad, PAD_SRC);
+    readGamepad(pad, PAD_SRC,this.preferences.deadzone);
     /* v2.2: track genuine pad use (any stick/trigger/button pressure) so a
        disconnect only auto-pauses when the pad was actually driving. */
     if (PAD_SRC.moveActive || PAD_SRC.aimActive || PAD_SRC.castHeld || PAD_SRC.volleyHeld) {
@@ -1412,7 +1473,7 @@ export class RiftEngine {
     const rising = padRising(PAD_SRC.buttons, this.padPrevButtons);
     this.padPrevButtons = PAD_SRC.buttons;
     /* pause works from any phase the pause overlay is reachable in */
-    if (rising & (PAD_BTN.B | PAD_BTN.START)) this.togglePause();
+    if ((rising & (PAD_BTN.B | PAD_BTN.START)) && !document.querySelector(".trial-panel")) this.togglePause();
     /* gameplay writes only while playing (no stale edges leaking into a run) */
     if (this.phase !== "playing") return;
     const inp = this.input;
@@ -1666,6 +1727,7 @@ export class RiftEngine {
     this.ctx.mercyF = this.mercyF;
     this.processInput(dt);
     this.updatePlayer(dt);
+    if(this.trial.mode==="training")this.player.aether=this.player.aetherMax;
     if (this.lesson) {
       // Use real abilities on a stationary target without advancing wave or reward state.
       const p = this.player;
@@ -1690,6 +1752,8 @@ export class RiftEngine {
       if (e.hp <= 0) this.killEnemy(e);
     }
     this.updatePickups(dt);
+    const bossState=this.enemies.boss?.boss;
+    if (bossState && this.lastPhase!==bossState.phase){this.lastPhase=bossState.phase;this.logEvent(bossState.def.name+" · phase "+bossState.phase)}
     /* music intensity */
     this.intensityTimer -= dt;
     if (this.intensityTimer <= 0) {
@@ -1738,13 +1802,20 @@ export class RiftEngine {
     this.player.aimX = inp.aimX;
     this.player.aimZ = inp.aimZ;
     /* blink (R-04: pointer-directed, BLINK_DISTANCE reach, safe landing) */
-    if (inp.blink) {
-      inp.blink = false;
+    if(inp.blink){
+      this.blinkBuffer=this.trial.mode==="grounded"?0:.14;
+      inp.blink=false;
+      if(!this.blinkBuffer)this.opts.sfx.play("deny");
+    }
+    if(this.blinkBuffer>0){
+      this.blinkBuffer-=dt;
       if (this.player.blinkCd <= 0 && !this.player.dead) {
+        this.blinkBuffer=0;
         const plan = planBlinkLanding(this.player.x, this.player.z, inp.aimX, inp.aimZ, inp.moveX, inp.moveZ, this.obstacles, ARENA_RADIUS);
         if (plan) {
           this.advanceLesson(3);
           this.player.blinkCd = BLINK_CD;
+          if(this.activeLink==="mist")this.player.aether=Math.min(this.player.aetherMax,this.player.aether+15);
           this.vfx.spellAccent("blink", this.player.x, this.player.z, 3.8);
           const nx = plan.x,
             nz = plan.z;
@@ -1797,8 +1868,17 @@ export class RiftEngine {
     }
     /* casting */
     this.castDenyT -= dt;
-    if (inp.castHeld) this.tryCast();
-    if (inp.volleyHeld) {
+    const toggle=this.preferences.toggle&&!this.lesson;
+    if(toggle&&inp.castHeld&&!this.castDown)this.castLocked=!this.castLocked;
+    this.castDown=inp.castHeld;
+    let assistant=this.trial.mode==="training" && this.trial.assist;
+    if(assistant){
+      const nearest=this.enemies.nearest(this.player.x,this.player.z,48);
+      if(nearest){this.player.aimX=nearest.x;this.player.aimZ=nearest.z}else assistant=false;
+    }
+    this.castBuffer=Math.max(0,this.castBuffer-dt);
+    if(assistant||(toggle?this.castLocked:inp.castHeld)||this.castBuffer>0) this.tryCast();
+    if (inp.volleyHeld && this.trial.mode!=="single" && this.trial.mode!=="resonance") {
       this.volleyTimer -= dt;
       if (this.volleyTimer <= 0) {
         const cost = this.player.surgeActive > 0 ? 0 : 4;
@@ -1882,6 +1962,7 @@ export class RiftEngine {
       }
       return;
     }
+    this.castBuffer=0;
     this.player.aether -= cost;
     this.cooldowns[this.selected] = cd * this.player.cdMult * (surge ? 0.55 : 1);
     /* aim assist: bend the weave toward the nearest marked foe */
@@ -1953,7 +2034,8 @@ export class RiftEngine {
         this.opts.callbacks.onBanner(`RESONANCE — ${res.name.toUpperCase()}`, combo ? combo.lore : null, SPELLS[element].color);
         if (!this.newCombos.includes(res.key)) this.newCombos.push(res.key);
         this.opts.callbacks.onCombo(res.key);
-        this.stats.damage += res.damageDealt;
+        this.logEvent("Resonance · "+res.name);
+        if(this.activeLink==="ember")p.aether=Math.min(p.aetherMax,p.aether+12);
       }
     } else {
       this.lastCast = {
@@ -1991,6 +2073,7 @@ export class RiftEngine {
         const next = this.waveQueue.shift();
         const pos = this.spawnPosition();
         if (pos) {
+          if(next.elite)this.logEvent(String(next.elite)+" · "+ENEMY_DEFS[next.type].name);
           this.enemies.queueSpawn(next.type, pos.x, pos.z, next.elite);
           this.enemies.flushSpawns(this.wave, this.ctx);
           this.budgetSpent += 1;
@@ -2031,6 +2114,24 @@ export class RiftEngine {
         ? `${TERRAIN_NAME[this.actTerrain]} · ${routeNames[routes.kind]}`
         : `${act.flavor} · New ground: ${TERRAIN_NAME[this.actTerrain]}`;
       this.opts.callbacks.onBanner(act.name.toUpperCase(), flavor, "#f5c96b");
+    }
+    const trial=this.trial;
+    if(trial.mode==="training"||trial.mode==="rush"){
+      this.waveQueue=[]; this.waveTotalCount=this.budgetTotal=1; this.budgetSpent=0;
+      const id=trial.mode==="training"?trial.target:trial.bosses[n-1];
+      const boss=BOSS_DEFS.find(b=>b.id===id);
+      if(boss){
+        this.budgetSpent=1;
+        this.lastPhase=0;
+        const point=this.spawnPosition(true);
+        if(point)this.spawnBossNow(boss,point.x,point.z);
+        else this.pendingBoss={def:boss,tries:0};
+      }else{
+        this.logEvent("Practice · "+ENEMY_DEFS[id].name);
+        this.waveQueue.push({type:id,elite:null});
+        this.spawnTimer=0;
+      }
+      return;
     }
     const isBoss = n % 10 === 0;
     if (isBoss) {
@@ -2131,6 +2232,17 @@ export class RiftEngine {
   *  distance + obstacle predicate; there is NO unchecked fallback. `relax`
   *  widens the search for boss congestion retries (see pendingBoss). */
   spawnPosition(boss = false, relax = 0) {
+    // Practice targets should enter in view, including after the player moves.
+    // Keep the regular seeded sweep as a fallback near edges or dense cover.
+    if(this.trial.mode==="training" && !boss){
+      const margin=ENEMY_DEFS[this.trial.target].radius+.15;
+      const angle=this.rng.next()*Math.PI*2;
+      for(let i=0;i<16;i++){
+        const a=angle+i*Math.PI/8;
+        const x=this.player.x+Math.cos(a)*9.5,z=this.player.z+Math.sin(a)*9.5;
+        if(Math.hypot(x,z)<ARENA_RADIUS-Math.max(margin,SWEEP_ARENA_MARGIN)&&this.obstacleClear(x,z,margin))return {x,z};
+      }
+    }
     const clearance = boss && this.arena?.routes ? BOSS_CLEARANCE : 1;
     return safeSpawnSweep(this.player.x, this.player.z, boss, (x, z) => this.obstacleClear(x, z, clearance), () => this.rng.next(), {
       relax
@@ -2141,6 +2253,7 @@ export class RiftEngine {
   *  endless HP multiplier reads the CURRENT wave (a deferred boss can never
   *  outlive its own wave — completion is blocked while it is pending). */
   spawnBossNow(def, x, z) {
+    this.lastPhase=0;
     this.enemies.queueBoss(def, x, z);
     this.enemies.flushSpawns(this.wave, this.ctx);
     if (this.wave > VICTORY_WAVE) {
@@ -2161,6 +2274,16 @@ export class RiftEngine {
   completeWave() {
     const n = this.wave;
     this.stats.score += n * 50;
+    if(this.activeLink==="oak")this.player.hp=Math.min(this.player.hpMax,this.player.hp+8);
+    if(this.trial.mode==="training"||this.trial.mode==="rush"){
+      this.spells.clear();this.player.hp=this.player.hpMax;this.player.aether=this.player.aetherMax;
+      if(this.trial.mode==="rush"&&n>=this.trial.bosses.length){
+        this.opts.sfx.musicStop();this.opts.sfx.play("victory");
+        this.opts.callbacks.onStats({...this.stats,wave:n,runId:this.runId,kind:"victory",payout:0,delta:null,newCombos:[],equipped:[...this.equipped]});
+        this.setPhase("credits");
+      }else{ if(this.trial.mode==="training")this.wave=0;this.waveDelay=1.1; }
+      return;
+    }
     /* wave 50 cleared → victory credits — a MILESTONE result (audit P1-1):
     the full run banks ONCE here (kind "victory", payout = 100% of
     glyphs), then the cumulative counters are snapshotted so a later
@@ -2196,7 +2319,10 @@ export class RiftEngine {
     if (n % TRIBUTE_INTERVAL === 0) {
       const offer = {
         wave: n,
-        choices: draftGateChoices(n, this.heldRewards, this.rng)
+        choices: draftGateChoices(n, this.heldRewards, this.rng).map(c=>{
+          const link=links.find(l=>l.keys.includes(c.id)&&!this.linkReady(l.id)&&this.linkReady(l.id,c.id));
+          return link?{...c,desc:c.desc+" Unlocks "+link.name+". "+link.text}:c;
+        })
       };
       this.setPhase("gate");
       this.opts.callbacks.onGate(offer);
@@ -2221,7 +2347,7 @@ export class RiftEngine {
         return;
       }
     }
-    if (n === this.nextSpellWave) {
+    if (n === this.nextSpellWave && this.trial.mode!=="single") {
       this.nextSpellWave = n + this.rng.int(SPELL_DROP_WAVE_MIN, SPELL_DROP_WAVE_MAX);
       if (this.rng.chance(1 - SPELL_DROP_NERF)) {
         const pool = draftSpellOffer(this.equipped, this.rng);
@@ -2362,6 +2488,7 @@ export class RiftEngine {
   damagePlayer(amount, sx, sz, cause) {
     const p = this.player;
     if (p.dead || p.iframe > 0) return;
+    if(this.trial.mode==="training"){ p.hp=p.hpMax;amount=Math.min(amount,p.hp-1) }
     const final = amount * (1 - p.resist) * (1 - this.mercyF);
     p.hp -= final;
     p.iframe = 0.4;
@@ -2393,6 +2520,7 @@ export class RiftEngine {
   }
   damageEnemy(e, amount, opts) {
     if (e.dead) return;
+    if(this.trial.mode==="resonance"&&!opts?.resonance)return;
     let final = amount;
     if (opts?.isSpell && e.elite) final *= ELITE_BONUS;
     if (e.elite === "bulwark") final *= 1 - 0.18;
@@ -2410,9 +2538,10 @@ export class RiftEngine {
     this.stats.damage += final;
     /* surge charge */
     if (this.player.surgeActive <= 0) {
+      const prevSurge=this.player.surge;
       const need = SURGE_BASE_NEED + this.wave * 26;
       this.player.surge = Math.min(1, this.player.surge + final / need * this.player.surgeRateMult);
-      if (this.player.surge >= 1) this.opts.sfx.play("surgeReady", {
+      if (this.player.surge >= 1 && prevSurge<1) this.opts.sfx.play("surgeReady", {
         intensity: 0.8
       });
     }
@@ -2428,8 +2557,13 @@ export class RiftEngine {
     if (this.opts.settings.damageNumbers && !opts?.noNumbers && final >= 1) {
       this.vfx.damageNumber(_fxPos.set(e.x, e.y + 1.6 + e.radius, e.z), `${Math.round(final)}`, crit ? 0xf5c96b : opts?.color ?? 0xffffff, crit || !!e.boss);
     }
+    if ((crit || e.hp<=0) && this.time>=this.nextImpact && !this.vfx.reduced) {
+      this.nextImpact=this.time+.11;
+      this.hitStopT=Math.max(this.hitStopT,crit?.042:.023);
+      this.shake(crit?.14:.07);
+      this.vfx.burst(_fxPos.set(e.x,e.y+1.3,e.z),crit?0xffda78:hexNum(e.def.color),crit?7:4,{speed:4,life:.2,gravity:5});
+    }
     if (crit) {
-      this.hitStopT = Math.max(this.hitStopT, 0.045);
       this.opts.sfx.play("crit", {
         intensity: 0.8
       });
@@ -2652,6 +2786,7 @@ export class RiftEngine {
       if (d < 0.85 && !p.dead) {
         const gain = Math.max(1, Math.round(pk.value * p.glyphMult));
         this.stats.glyphs += gain;
+        this.logEvent("Glyphs +"+gain);
         this.stats.score += gain * 2;
         this.opts.sfx.play("glyph", {
           intensity: 0.4
@@ -2807,6 +2942,7 @@ export class RiftEngine {
     this.playerSprite = null;
     this.playerMageAsset = null;
     this.scene.remove(this.playerGroup);
+    for(const m of [this.rangeHint,this.landHint]){m.removeFromParent();m.geometry.dispose();m.material.dispose()}
     this.scene.remove(this.aimRing);
     this.playerGroup.traverse(o => {
       if (o instanceof THREE.Mesh) {
@@ -2830,6 +2966,12 @@ export class RiftEngine {
     this.aimRing.rotation.x = -Math.PI / 2;
     this.aimRing.position.y = 0.06;
     this.scene.add(this.aimRing);
+    const cue=(r:number,w:number)=>{
+      const m=new THREE.Mesh(new THREE.RingGeometry(r-w,r,72),new THREE.MeshBasicMaterial({transparent:true,opacity:.62,depthWrite:false,color:0x71f6dc}));
+      m.rotation.x=-Math.PI/2;m.visible=false;this.scene.add(m);return m;
+    };
+    this.rangeHint=cue(BLINK_DISTANCE,.045);this.rangeHint.material.opacity=.25;
+    this.landHint=cue(.74,.135);
   }
   updateStaffColor() {
     const slot = this.equipped[this.selected];
@@ -2906,6 +3048,16 @@ export class RiftEngine {
     /* aim ring */
     this.aimRing.position.set(p.aimX, 0.06, p.aimZ);
     this.aimRing.visible = this.phase === "playing";
+    const show=this.aimRing.visible && this.trial.mode!=="grounded" && this.preferences.preview && p.blinkCd<=0 && !p.dead;
+    this.rangeHint.visible=this.landHint.visible=show;
+    if(show){
+      const plan=planBlinkLanding(p.x,p.z,p.aimX,p.aimZ,this.input.moveX,this.input.moveZ,this.obstacles,ARENA_RADIUS);
+      this.rangeHint.position.set(p.x,.085,p.z);
+      const target=Math.min(BLINK_DISTANCE,Math.hypot(p.x-p.aimX,p.z-p.aimZ));
+      const short=!plan||Math.hypot(plan.x-p.x,plan.z-p.z)<target-.3;
+      this.landHint.material.color.setHex(!plan?0xff5269:short?0xffbf54:0x62ffe3);
+      this.landHint.position.set(plan?.x??p.x,.1,plan?.z??p.z);
+    }
     const pulse = 1 + Math.sin(this.time * 5) * 0.08;
     this.aimRing.scale.setScalar(pulse);
   }
@@ -3066,7 +3218,7 @@ export class RiftEngine {
       cooldownSeconds: hudCooldownSeconds,
       castWindow: this.lastCast ? Math.max(0, 1 - (this.time - this.lastCast.t) / RESONANCE_WINDOW) : 0,
       lastCastElement: this.lastCast?.element ?? null,
-      blinkCd: 1 - p.blinkCd / BLINK_CD,
+      blinkCd: this.trial.mode==="grounded"?0:1 - p.blinkCd / BLINK_CD,
       boss: bossSnap,
       mercy: this.mercyF,
       /* v2.2 */

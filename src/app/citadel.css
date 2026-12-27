@@ -935,3 +935,26 @@
     padding-inline: 6px;
   }
 }
+
+/* The same panel opens from the hub and the pause menu. */
+[data-slot="dialog-content"].trial-panel {
+  z-index: 160; width:min(94vw,640px);max-width:640px;
+  max-height:92dvh; padding:clamp(14px,3vw,24px);overflow:auto;
+  border:1px solid #bc9759;border-radius:14px;color:#f4e7c2;
+  background:linear-gradient(150deg,#142244,#0d1226 65%);gap:14px;
+  font-size:.9rem;line-height:1.5;
+}
+.trial-row,.trial-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:7px;overflow-wrap:anywhere}
+.trial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr));gap:8px}
+.trial-body{display:grid;gap:12px;align-content:start;overflow:auto;min-height:80px;max-height:52dvh;padding:2px 6px 2px 2px}
+.trial-body p,.trial-body code{color:#c3d0eb;overflow-wrap:anywhere}
+.trial-panel :is(button:not([data-slot="dialog-close"]),select){
+  min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;
+  background:#1c2c4c;border:1px solid #546785;color:#f4e7c2;
+}
+.trial-panel .trial-launch,.trial-panel [aria-pressed=true],.trial-panel button:hover{background:#2b4857!important;border-color:#68ddce!important;color:#affff1!important}
+.trial-panel button:disabled{opacity:.62;cursor:default}
+.trial-panel :is(select,input:not([type=checkbox])){display:block;width:100%;max-width:100%;margin-top:4px}
+.trial-panel input{accent-color:#60ddce}
+.trial-panel button:focus-visible{outline:2px solid #fff}
+@media(max-height:520px){[data-slot="dialog-content"].trial-panel{display:block}.trial-body{max-height:none;margin:10px 0}}

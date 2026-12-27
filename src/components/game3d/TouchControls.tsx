@@ -1,4 +1,5 @@
 "use client";
+import {loadPrefs} from "@/game3d/trials";
 
 
 import { useRef, useState, useEffect } from "react";
@@ -22,6 +23,7 @@ const STICK_RADIUS = 52; // px — max knob travel
 const STICK_BASE = 104; // px — base ring diameter
 export interface TouchControlsProps {
   input: InputState;
+  onCastDown:()=>void;
   visible: boolean;
   /** Surge charge 0..1 (1 = ready). */
   surge: number;
@@ -66,8 +68,10 @@ export function TouchControls({
   castCd,
   blinkCd,
   mirrored = false,
+  onCastDown,
   tapToCast = false
 }: TouchControlsProps) {
+  const [layout]=useState(loadPrefs);
   const zoneRef = useRef<HTMLDivElement>(null);
   const knobRef = useRef<HTMLDivElement>(null);
   const stickElRef = useRef<HTMLDivElement>(null);
@@ -147,7 +151,7 @@ export function TouchControls({
     onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
       e.preventDefault();
       e.currentTarget.setPointerCapture(e.pointerId);
-      setHeld(input, key, true);
+      if(key==='castHeld')onCastDown();else setHeld(input, key, true);
     },
     onPointerUp: () => {
       setHeld(input, key, false);
@@ -177,11 +181,12 @@ export function TouchControls({
      inset past env(safe-area-inset-*) for notched/home-bar edges. calc()+
      env() live in inline styles on purpose: Tailwind v4 cannot compile the
      env() fallback comma inside arbitrary values (globals.css footnote). */
+
   const EDGE = "var(--tc-edge)";
   const SAFE_B = "env(safe-area-inset-bottom, 0px)";
   const SAFE_R = "env(safe-area-inset-right, 0px)";
   const COL2 = `calc(${EDGE} + var(--tc-cast) + var(--tc-gap))`; // x of the second column
-  return <div className="tc-root safe-b safe-x fixed inset-0 z-20 select-none [-webkit-touch-callout:none]" data-mirrored={mirrored ? "1" : "0"} onContextMenu={e => e.preventDefault()}>{<div ref={zoneRef} className="pointer-events-auto absolute bottom-0 left-0 h-[45%] w-[40%] touch-none" onPointerDown={onStickDown} onPointerMove={onStickMove} onPointerUp={releaseStick} onPointerCancel={releaseStick}>{<div ref={hintElRef} className="pointer-events-none absolute bottom-16 left-6 flex items-center justify-center rounded-full border border-dashed border-white/15 opacity-100 transition-opacity duration-300" style={{
+  return <div style={{"--tc-edge":layout.inset+"px","--tc-gap":layout.gap+"px"} as React.CSSProperties} className="tc-root safe-b safe-x fixed inset-0 z-20 select-none [-webkit-touch-callout:none]" data-mirrored={mirrored ? "1" : "0"} onContextMenu={e => e.preventDefault()}>{<div ref={zoneRef} className="pointer-events-auto absolute bottom-0 left-0 h-[45%] w-[40%] touch-none" onPointerDown={onStickDown} onPointerMove={onStickMove} onPointerUp={releaseStick} onPointerCancel={releaseStick}>{<div ref={hintElRef} className="pointer-events-none absolute bottom-16 left-6 flex items-center justify-center rounded-full border border-dashed border-white/15 opacity-100 transition-opacity duration-300" style={{
         width: "var(--tc-hint)",
         height: "var(--tc-hint)"
       }}>{<span className="text-[9px] uppercase tracking-[0.35em] text-white/40">{tapToCast ? "Move · Aim" : "Move"}</span>}</div>}{<div ref={stickElRef} className="pointer-events-none absolute opacity-0 transition-opacity duration-200" style={{

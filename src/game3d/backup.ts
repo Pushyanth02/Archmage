@@ -10,11 +10,18 @@ export const MAX_BACKUP_BYTES = 256 * 1024;
 export function dailySeed(date = new Date()) {
   return "v2-day-" + date.toISOString().slice(0, 10);
 }
+// FNV-1a detects accidental corruption. Files are still untrusted input.
+function checksum(mage:MetaSave) {
+ let n=2166136261;
+ for(const byte of new TextEncoder().encode(ordered(mage)))n=Math.imul(n^byte,16777619);
+ return (n>>>0).toString(16).padStart(8,"0");
+}
 export function exportSave(meta: MetaSave) {
+ const mage=migrateMeta(meta);
   return JSON.stringify({
     format: "archmage",
-    version: 1,
-    mage: migrateMeta(meta),
+    version: 2,
+    checksum:checksum(mage), mage,
   });
 }
 function ordered(value: unknown) {
@@ -33,7 +40,8 @@ export function previewSave(text: string): MetaSave {
   const file = JSON.parse(text);
   if (
     file?.format !== "archmage" ||
-    file.version !== 1 ||
+    (file.version !== 1 && file.version !== 2) ||
+    (file.version===2 && file.checksum!==checksum(file.mage)) ||
     file.mage?.version !== META_VERSION
   )
     throw Error("Unsupported save");

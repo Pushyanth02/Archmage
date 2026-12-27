@@ -18,6 +18,12 @@ function ready(worker: ServiceWorker) {
   });
 }
 export function Offline() {
+  const [online,setOnline]=useState(true);
+  useEffect(()=>{
+    const refresh=()=>setOnline(navigator.onLine);refresh();
+    window.addEventListener("online",refresh);window.addEventListener("offline",refresh);
+    return ()=>{window.removeEventListener("online",refresh);window.removeEventListener("offline",refresh)}
+  },[]);
   const [active, setActive] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -63,7 +69,7 @@ export function Offline() {
   }
   return (
     <section className="space-y-2 text-xs text-[#eadbbe]">
-      <strong>Offline solo play</strong>
+      <strong>Offline solo play · {online?"Online":"Disconnected"} · {active?"Installed":"Not installed"}</strong>
       <p>
         Keep a local copy of the game on this device. Online rooms still need a
         connection.

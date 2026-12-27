@@ -204,6 +204,7 @@ export const useRiftStore = create<RiftStore>((set, get) => ({
       settings: { ...prev.settings },
     };
     persistSlot(get().activeSlot, fresh);
+    try{localStorage.removeItem("archmage.bests."+get().activeSlot)}catch{/* Storage unavailable */}
     sfx.click();
     set({ meta: fresh });
   },

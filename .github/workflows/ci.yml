@@ -54,7 +54,7 @@ jobs:
 
       - name: Movement, casting, models, party recovery and integrations
         run: |
-          for suite in movement casting rigs bestiary tyrants stream services backups; do
+          for suite in movement casting rigs bestiary tyrants stream services backups trials; do
             bun "scripts/validate-$suite.ts" || exit 1
           done
 
@@ -156,6 +156,7 @@ jobs:
           trap 'kill "$pages_pid" 2>/dev/null || true' EXIT
           curl --retry 15 --retry-connrefused --retry-delay 1 --fail -sS "$TUTORIAL_TEST_URL" -o /dev/null
           bun run test:tutorial
+          node scripts/check-trials.mjs
           if [ "$OFFLINE_PLAY" != "off" ]; then node scripts/check-offline.mjs; fi
 
       - name: Upload Pages artifact

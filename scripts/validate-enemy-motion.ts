@@ -25,7 +25,7 @@
 import * as THREE from "three";
 import { EnemySystem, motionDiagnostics } from "../src/game3d/entities";
 import {
-  ENEMY_DEFS, BOSS_DEFS, ELITE_DEFS, scaleEnemy, mulberry32, hashSeed,
+  ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, ELITE_DEFS, scaleEnemy, mulberry32, hashSeed,
   FOE_MOVE_SPEED_SCALE, DIFFICULTY_MULT,
 } from "../src/game3d/content";
 import { ARENA_RADIUS } from "../src/game3d/arena-config";
@@ -443,6 +443,25 @@ const NO_OBSTACLES: Array<{ x: number; z: number; r: number }> = [];
     ok = invariantsOk(h, "soak-extra") && ok;
   }
   if (ok) push(`crowd soak across seeds/waves stays legal (≥10k steps)`, true, `${totalSteps} steps`);
+}
+
+if(process.env.CROWD_SOAK==="1"){
+  const h=makeHarness("astral-crowd",45,[{x:-15,z:8,r:2},{x:15,z:-8,r:2}]);
+  for(const [i,type] of ENEMY_ORDER.entries()){
+    const angle=i*Math.PI*2/ENEMY_ORDER.length;
+    h.sys.spawn(type as EnemyType,30*Math.cos(angle),30*Math.sin(angle),null,h.ctx);
+  }
+  const timings=new Float64Array(30*60*60);
+  for(let f=0;f<timings.length;f++){
+    h.player.x=9*Math.cos(f*.009);
+    h.player.z=9*Math.sin(f*.009);
+    const start=performance.now();
+    step(h,1/60);
+    timings[f]=performance.now()-start;
+    if(f%60===59&&!invariantsOk(h,"astral-crowd"))throw Error("Crowd invariant at step "+f+" "+checks.at(-1)?.detail);
+  }
+  timings.sort();
+  push("30 simulated minutes · all species",true,"108000 steps, CPU p50 "+timings[54000].toFixed(3)+" ms, p95 "+timings[102600].toFixed(3)+" ms");
 }
 
 /* ==================== §8B: speed & balance matrix ======================== */
