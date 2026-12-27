@@ -70,8 +70,11 @@ async function exercise(touch) {
   await resize(...(touch ? [844, 390] : [1280, 720]));
   await button("Start tutorial").click();
   await waitFor("Find your footing");
+  // Lesson text appears before the title and its portal finish fading.
+  // Input sent to the exiting dialog is intentionally ignored by GameShell.
+  await page.locator(".citadel").waitFor({ state: "hidden" });
+  await page.locator('[role="dialog"]').waitFor({ state: "hidden" });
   if (touch) {
-    await page.locator(".citadel").waitFor({ state: "hidden" });
     const zone = await page.locator(".tc-root > div:first-child").boundingBox();
     const session = await page.context().newCDPSession(page);
     // Playwright's tap() has no drag/hold. Send touch sequences to the actual stick.
@@ -100,6 +103,9 @@ async function exercise(touch) {
     await page.keyboard.down("d");
     await waitFor("Cast a spell");
     await page.keyboard.up("d");
+    await page.waitForFunction(() =>
+      document.elementFromPoint(780, 300)?.matches("[data-game-surface]"),
+    );
     await page.mouse.move(780, 300);
     await page.mouse.down();
     await waitFor("Change elements");
