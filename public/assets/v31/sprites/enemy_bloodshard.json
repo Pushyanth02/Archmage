@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_bloodshard",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "columns": 10,
+  "rows": 7,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 14,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 19,
+        "w": 40,
+        "h": 45
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 19,
+        "w": 40,
+        "h": 45
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 12,
+      "fps": 28.571428571428573,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 19,
+        "w": 40,
+        "h": 45
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 5,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 19,
+        "w": 40,
+        "h": 45
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 8,
+      "fps": 14.545454545454545,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 17,
+        "y": 19,
+        "w": 40,
+        "h": 45
+      }
+    }
+  ]
+}

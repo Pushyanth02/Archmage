@@ -107,7 +107,7 @@ export function loadV31Sheet(assetId: string, folder: "sprites" | "tilesets" = "
       /* body fraction from the first idle — every anim shares pivot+hitbox */
       const probe = manifest.animations.find(a => a.state === "idle") ?? manifest.animations[0];
       const bodyFraction = probe
-        ? Math.max(0.25, Math.min(0.95, (probe.pivot.y - probe.hitbox.y) / manifest.frameHeight))
+        ? Math.max(0.1, Math.min(0.95, (probe.pivot.y - probe.hitbox.y) / manifest.frameHeight))
         : 0.6;
       const sheet: V31Sheet = {
         assetId,
@@ -174,6 +174,23 @@ export const V31_ENEMY_BY_BODY: Record<string, string | null> = {
 /** enemy TYPE overrides (name-flavored picks beat generic body picks). */
 export const V31_ENEMY_BY_TYPE: Record<string, string | null> = {
   goblin: "enemy_ghoul",
+  saberspine: "enemy_saberspine",
+  spiritwolf: "enemy_spiritwolf",
+  wolfraven: "enemy_wolfraven",
+  frostdrake: "enemy_frostdrake",
+  mirkwood: "enemy_mirkwood",
+  warbeast: "enemy_warbeast",
+  mandrake: "enemy_mandrake",
+  mantis: "enemy_mantis",
+  abyssal: "enemy_abyssal",
+  skyfall: "enemy_skyfall",
+  reaper: "enemy_reaper",
+  naga: "enemy_naga",
+  bloodshard: "enemy_bloodshard",
+  icegolem: "enemy_icegolem",
+  groveguardian: "enemy_groveguardian",
+  juggernaut: "enemy_juggernaut",
+
   archer: "enemy_bone_archer",
   swarm: "enemy_swarm",
   imp: "enemy_fire_imp",
@@ -358,7 +375,7 @@ export class V31Sprite {
   }
 
   /** advance the animation; call once per frame with dt. */
-  update(dt: number): void {
+  update(dt: number, progress?: number): void {
     if (this.disposed) return;
     if (this.poseT > 0) {
       this.poseT -= dt;
@@ -375,7 +392,11 @@ export class V31Sprite {
     const span = Math.max(1, a.frameCount);
     let col = Math.floor(this.animT) % span;
     if (!a.loop) col = Math.min(span - 1, Math.floor(this.animT)); /* play once, hold */
-    this.writeFrame(col, a.row);
+    if (progress !== undefined && !a.loop)
+      col = Math.max(0, Math.min(span - 1, Math.floor(progress * span)));
+    // Long attack and death sequences wrap across multiple atlas rows.
+    const columns = this.sheet.manifest.columns;
+    this.writeFrame(col % columns, a.row + Math.floor(col / columns));
     /* tint: base color lerped toward white by the hit flash */
     this.material.color.copy(this.baseColor);
     if (this.flash > 0) this.material.color.lerp(WHITE, Math.min(1, this.flash));

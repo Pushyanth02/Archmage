@@ -3,7 +3,9 @@
 
 import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
-import { BOSS_DEFS, elementColor } from "@/game3d/content";
+import { ARENA_RADIUS } from "@/game3d/arena-config";
+import {modes,type Trial} from "@/game3d/trials";
+import { BOSS_DEFS, ENEMY_DEFS, elementColor } from "@/game3d/content";
 import { ICON, PORTRAIT, bossPortrait, elementIcon } from "@/game3d/palette";
 import { useRiftStore } from "@/game3d/store";
 
@@ -48,14 +50,17 @@ function HudKeycap({ children, wide = false }: { children: React.ReactNode; wide
 }
 
 export function HUD({
-  register,
+  trial, bindings, register,
   vignetteScale = 1
 }: {
+  trial:Trial|null;
+  bindings:Record<string,string>;
   register: (apply: HudApply | null) => void;
   /* v2.2: low-HP/hit-flash vignette intensity (settings.vignette, 0..1) */
   vignetteScale?: number;
 }) {
   /* the nameplate level — a lifetime metric, read once per meta change */
+  const keyLabel=(action:string)=>bindings[action]===' '?'Space':bindings[action].toUpperCase();
   const meta = useRiftStore(s => s.meta);
   const level = Math.floor((meta.totalKills * 2 + meta.bestWave * 30 + meta.combosFound.length * 120 + meta.victories * 800 + meta.runs * 40) / 1000) + 1;
 
@@ -295,7 +300,7 @@ export function HUD({
           /* faint 10-unit lattice */
           ctx.strokeStyle = "rgba(154,143,181,0.13)";
           ctx.lineWidth = 1;
-          for (let g = -50; g <= 50; g += 10) {
+          for (let g = -ARENA_RADIUS; g <= ARENA_RADIUS; g += 10) {
             ctx.beginPath();
             ctx.moveTo(sx(g), 0);
             ctx.lineTo(sx(g), H);
@@ -305,18 +310,34 @@ export function HUD({
             ctx.lineTo(W, sy(g));
             ctx.stroke();
           }
-          /* arena fence — the circular r=50 boundary as a dim violet arc */
-          const fenceR = (50 / RANGE) * (W / 2);
+          if (s.routes) {
+            ctx.strokeStyle = "#55879d";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (const path of s.routes.paths) {
+              ctx.moveTo(sx(path[0].x), sy(path[0].z));
+              for (let i = 1; i < path.length; i++) ctx.lineTo(sx(path[i].x), sy(path[i].z));
+            }
+            ctx.stroke();
+            ctx.fillStyle = "#786778";
+            for (const o of s.routes.obstacles) {
+              ctx.beginPath();
+              ctx.ellipse(sx(o.x), sy(o.z), o.r * W / (2 * RANGE), o.r * H / (2 * RANGE), 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          /* Use the same horizontal and vertical projection as the blips. */
+          const fenceR = (ARENA_RADIUS / RANGE) * (W / 2);
           ctx.strokeStyle = "rgba(201,160,255,0.5)";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(sx(0), sy(0), fenceR, 0, Math.PI * 2);
+          ctx.ellipse(sx(0), sy(0), fenceR, fenceR * H / W, 0, 0, Math.PI * 2);
           ctx.stroke();
           /* the player's aura ring — a 10-unit reach hint */
           ctx.strokeStyle = "rgba(255,217,122,0.18)";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(W / 2, H / 2, (10 / RANGE) * (W / 2), 0, Math.PI * 2);
+          ctx.ellipse(W / 2, H / 2, 5 * W / RANGE, 5 * H / RANGE, 0, 0, Math.PI * 2);
           ctx.stroke();
           /* blips — foes crimson, elites amber, tyrants violet skulls */
           for (const b of s.blips ?? []) {
@@ -386,6 +407,18 @@ export function HUD({
         [s.wave > nextBossWave || (s.wave === nextBossWave && !s.boss), `Defeat the ${tyrantName}`],
         [s.glyphs >= 150, `Collect Glyphs ${Math.min(s.glyphs, 150)}/150`]
       ];
+      if(trial?.mode==="training"){
+        const name=BOSS_DEFS.find(b=>b.id===trial.target)?.name??ENEMY_DEFS[trial.target as keyof typeof ENEMY_DEFS].name;
+        objs[0]=[false,"Practice · "+name];
+        objs[1]=[trial.assist,trial.assist?"Auto-cast active":"Cast to attack"];
+        objs[2]=[false,"Pause to leave"];
+      }else if(trial?.mode==="rush"){
+        objs[0]=[false,"Tyrant "+Math.max(1,s.wave)+" / "+trial.bosses.length];
+        objs[1]=[false,s.boss?.name??"Prepare for battle"];
+        objs[2]=[false,"Heal after each win"];
+      }else if(trial){
+        objs[2]=[false,({single:"One element only",grounded:"Survive without blink",glass:"Half HP · 2× damage",resonance:"Chain two elements",custom:"Local rules",standard:"Adventure"})[trial.mode]];
+      }
       for (let i = 0; i < 3; i++) {
         const row = objRows[i].current;
         if (!row) continue;
@@ -420,7 +453,7 @@ export function HUD({
     };
     register(apply);
     return () => register(null);
-  }, [register, vignetteScale]);
+  }, [register, vignetteScale, trial]);
 
   return (
     <div data-hud-root className="pointer-events-none absolute inset-0 select-none font-sans text-white">
@@ -450,15 +483,15 @@ export function HUD({
       <div data-hud-vitals className="safe-t safe-x absolute left-3 top-3 w-[228px] sm:left-5 sm:top-5 sm:w-[290px] lg:w-[318px]">
         <div className="px-panel px-corners flex items-center gap-2.5 px-2.5 py-1.5 sm:py-2">
           {/* octagonal gold portrait + hanging hex crest */}
-          <span aria-hidden className="relative block size-16 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[2px] shadow-[0_0_18px_rgba(217,164,65,0.35)] sm:size-[72px]">
+          <span aria-hidden className="vital-avatar relative block size-16 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[2px] shadow-[0_0_18px_rgba(217,164,65,0.35)] sm:size-[72px]">
             <span className="relative block size-full [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-[#1e1430]">
               {/* violet rim-light behind the bust — lifts the dark pixel art */}
               <span aria-hidden className="absolute inset-0" style={{ clipPath: "polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)", background: "radial-gradient(circle at 50% 34%, rgba(199,125,255,0.42), rgba(30,20,48,0) 72%)" }} />
-              <img ref={portrait} src={PORTRAIT_STORMCALLER()} alt="" width={72} height={72} draggable={false} className="relative size-full object-cover [image-rendering:pixelated]" style={{ filter: "brightness(1.16) saturate(1.1)" }} />
+              <img ref={portrait} src={PORTRAIT_STORMCALLER()} alt="" width={72} height={72} draggable={false} className="relative size-full object-cover" />
             </span>
           </span>
           {/* hexagonal class crest, hung under the portrait */}
-          <span aria-hidden className="absolute -bottom-[8px] left-[30px] block size-[13px] [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[1.5px] shadow-[0_0_8px_rgba(217,164,65,0.7)] sm:left-[36px]">
+          <span aria-hidden className="vital-crest absolute -bottom-[8px] left-[30px] block size-[13px] [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[1.5px] shadow-[0_0_8px_rgba(217,164,65,0.7)] sm:left-[36px]">
             <span className="flex size-full items-center justify-center [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-[#241740]">
               <svg viewBox="0 0 24 24" className="size-2 text-[#c9a0ff]"><path d="M13 2 L4.5 13.5 L11 13.5 L9.5 22 L19.5 9.5 L12.5 9.5 Z" fill="currentColor" /></svg>
             </span>
@@ -466,44 +499,44 @@ export function HUD({
           <span className="min-w-0 flex-1">
             {/* nameplate — class identity + lifetime level */}
             <span className="flex items-baseline justify-between gap-2">
-              <span className="font-display truncate text-[13px] font-bold text-[#f2e8c9] sm:text-[15px]">Archmage</span>
-              <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c060]">
+              <span className="vital-name font-display truncate text-[13px] font-bold text-[#f2e8c9] sm:text-[15px]">Archmage</span>
+              <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c060]">
                 <span aria-hidden className="inline-block size-[5px] rotate-45 bg-[#f0c060]" />
                 Lv. {level}
               </span>
             </span>
-            {/* HP — pixel heart socket, crimson-magenta fill */}
+            {/* HP — shield socket, crimson-magenta fill */}
             <span className="mt-1 flex items-center gap-1.5 sm:mt-1.5">
               <span className="px-socket size-5! overflow-hidden sm:size-[22px]!">
-                <img src={ICON.heart()} alt="" width={16} height={16} draggable={false} className="size-4 [image-rendering:pixelated]" />
+                <img src={ICON.heart()} alt="" width={16} height={16} draggable={false} className="size-4 object-contain" />
               </span>
-              <span className="px-bar relative h-3 flex-1">
+              <span className="px-bar flex-1">
                 <span ref={hpFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "100%", background: "linear-gradient(90deg,#e02040,#ff5a7a)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">HP</span>
-                <span ref={hpText} className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-extrabold tabular-nums text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">100 / 100</span>
+                <span aria-hidden className="vital-text">HP</span>
+                <span ref={hpText} className="vital-text">100 / 100</span>
               </span>
             </span>
-            {/* AETHER — pixel flask socket, violet fill */}
+            {/* AETHER — mana crystal, blue fill */}
             <span className="mt-1 flex items-center gap-1.5">
               <span className="px-socket size-5! overflow-hidden sm:size-[22px]!" style={{ boxShadow: "inset 0 0 0 1px rgba(166,107,240,0.45)" }}>
-                <img src={ICON.flask()} alt="" width={16} height={16} draggable={false} className="size-4 [image-rendering:pixelated]" />
+                <img src={ICON.flask()} alt="" width={16} height={16} draggable={false} className="size-4 object-contain" />
               </span>
-              <span className="px-bar relative h-3 flex-1">
+              <span className="px-bar flex-1">
                 <span ref={aeFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "100%", background: "linear-gradient(90deg,#2666ed,#73cfff)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">Aether</span>
-                <span ref={aeText} className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-extrabold tabular-nums text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">100 / 100</span>
+                <span aria-hidden className="vital-text">Aether</span>
+                <span ref={aeText} className="vital-text">100 / 100</span>
               </span>
             </span>
             {/* SURGE — bolt socket, amber fill + numeric % (tinted track so
                 the empty meter still reads as a meter) */}
             <span className="mt-1 flex items-center gap-1.5">
               <span className="px-socket size-5! sm:size-[22px]!">
-                <svg viewBox="0 0 24 24" className="size-3"><path d="M13 2 L4.5 13.5 L11 13.5 L9.5 22 L19.5 9.5 L12.5 9.5 Z" fill="#f5a623" /></svg>
+                <img src={ICON.surge()} alt="" width={18} height={18} draggable={false} />
               </span>
-              <span className="px-bar relative h-3 flex-1" style={{ borderColor: "rgba(232,148,10,0.5)", background: "linear-gradient(90deg, rgba(232,148,10,0.16), rgba(255,210,74,0.07))" }}>
+              <span className="px-bar flex-1" style={{ borderColor: "rgba(232,148,10,0.5)", background: "linear-gradient(90deg, rgba(232,148,10,0.16), rgba(255,210,74,0.07))" }}>
                 <span ref={surgeFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "0%", background: "linear-gradient(90deg,#e8940a,#ffd24a)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-[#ffe9ad]/90 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">Surge</span>
-                <span ref={surgePct} className="absolute inset-0 flex items-center justify-end pr-1 text-[9px] font-extrabold tabular-nums text-[#ffe9ad] [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">0%</span>
+                <span aria-hidden className="vital-text">Surge</span>
+                <span ref={surgePct} className="vital-text">0%</span>
               </span>
             </span>
             {/* rift mercy strip — gold rite, lives inside the panel */}
@@ -545,15 +578,16 @@ export function HUD({
           {/* ✦ Act II · Cursed Grove ✦ */}
           <div className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#f2e3c0]">
             <span aria-hidden className="text-[11px] leading-none text-[#f0c060]">✦</span>
-            <span>Act <span ref={actNum} className="font-extrabold text-[#f0c060]">I</span> · <span ref={biomeName} data-hud-optional className="max-w-44 truncate">Rubble Field</span></span>
+            {trial?<span className="truncate">{modes[trial.mode]}</span>:<span>Act <span ref={actNum} className="font-extrabold text-[#f0c060]">I</span> · <span ref={biomeName} data-hud-optional className="max-w-44 truncate">Rubble Field</span></span>}
             <span aria-hidden className="text-[11px] leading-none text-[#f0c060]">✦</span>
           </div>
           {/* Wave 12 / 50 — one weight, the total merely dimmed */}
           <div className="mt-0.5 flex items-baseline justify-center gap-1.5">
             <span className="font-display text-xl font-black text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.85)] sm:text-2xl">
-              Wave <span ref={waveNum} className="tabular-nums text-[#ffd97a]">1</span>
+              {trial?.mode==="training"?<span className="text-sm">{trial.assist?"Fateweaver":"Practice"}</span>:<>
+              {trial?.mode==="rush"?"Boss":"Wave"} <span ref={waveNum} className="tabular-nums text-[#ffd97a]">1</span>
               <span className="mx-1 text-white/35">/</span>
-              <span className="tabular-nums text-white/55">50</span>
+              <span className="tabular-nums text-white/55">{trial?.mode==="rush"?trial.bosses.length:50}</span></>}
             </span>
           </div>
           {/* gold underline flourish */}
@@ -601,7 +635,7 @@ export function HUD({
             <span ref={scoreText} className="font-display block text-base font-black tabular-nums leading-tight text-[#f2e8c9]">0</span>
             <span className="mt-px flex items-center gap-1 truncate text-[7.5px] font-bold uppercase tracking-[0.16em] text-[#9a8fb5]/75">
               <span aria-hidden className="inline-block size-[4px] shrink-0 rotate-45 bg-[#9a8fb5]/60" />
-              <span ref={seedText} className="truncate font-mono tracking-[0.1em]">—</span>
+              <span ref={seedText} className="truncate font-mono normal-case tracking-[0.1em]">—</span>
             </span>
           </span>
         </div>
@@ -609,7 +643,7 @@ export function HUD({
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-2">
           <div className="px-panel flex flex-col items-center gap-0.5 px-1.5 py-1" style={{ borderColor: "rgba(166,107,240,0.55)" }}>
             <span className="flex w-full items-center gap-1.5">
-              <img src={ICON.crystal()} alt="" width={16} height={16} draggable={false} className="size-4 shrink-0 [image-rendering:pixelated] [filter:drop-shadow(0_0_5px_#a66bf0)]" />
+              <img src={ICON.crystal()} alt="" width={16} height={16} draggable={false} className="size-4 shrink-0 object-contain" />
               <span ref={glyphText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
             </span>
             <span className="text-[7.5px] font-black uppercase tracking-[0.18em] text-[#c9a0ff]">Glyphs</span>
@@ -617,7 +651,7 @@ export function HUD({
           <div className="px-panel flex flex-col items-center gap-0.5 px-1.5 py-1" style={{ borderColor: "rgba(224,32,64,0.5)" }}>
             <span className="flex w-full items-center gap-1.5">
               <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="#ff8fa3" aria-hidden><path d="M12 2 C8 2 6 5 6 8 C6 10 7 11.5 8 12.5 C6.5 13 5.5 14.5 5.5 16 L8 15.5 L7 19 L9.5 17.5 L10 21 L12 18.5 L14 21 L14.5 17.5 L17 19 L16 15.5 L18.5 16 C18.5 14.5 17.5 13 16 12.5 C17 11.5 18 10 18 8 C18 5 16 2 12 2 Z" /><circle cx="9.6" cy="8" r="1.2" fill="#241436" /><circle cx="14.4" cy="8" r="1.2" fill="#241436" /></svg>
-              <span ref={foesText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
+              <span data-hud-foes ref={foesText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
             </span>
             <span className="text-[7.5px] font-black uppercase tracking-[0.18em] text-[#ff8fa3]">Foes</span>
           </div>
@@ -670,7 +704,7 @@ export function HUD({
         <div className="flex items-end justify-center gap-1.5 pt-2 sm:gap-3 lg:gap-4">
           {/* BLINK — wind-step rite, same gold card, teal identity accents */}
           <div data-hud-utility className="relative h-16 w-[58px] sm:h-[4.5rem] sm:w-[76px]">
-            <HudKeycap wide>Space</HudKeycap>
+            <HudKeycap wide>{trial?.mode==='grounded'?'Off':keyLabel(' ')}</HudKeycap>
             <div className="relative h-full w-full overflow-hidden rounded-xl border-2 border-[#d9a441]/60 bg-gradient-to-b from-[#171026]/95 to-[#0e0817]/95" style={{ boxShadow: "inset 0 0 0 1px rgba(20,12,32,0.9), inset 0 1px 0 rgba(240,192,96,0.14)" }}>
               <span aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 44%, rgba(127,216,255,0.16), transparent 66%)" }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center pt-1.5">
@@ -687,7 +721,7 @@ export function HUD({
           {/* 3 spell cards — bronze/gold double border, element auras */}
           {SLOT_KEYS.map((key, i) => (
             <div key={key} className="relative h-16 w-[66px] sm:h-[4.5rem] sm:w-[92px] lg:h-20 lg:w-[104px]">
-              <HudKeycap>{key}</HudKeycap>
+              <HudKeycap>{keyLabel(key)}</HudKeycap>
               <div
                 ref={slotRefs[i]}
                 data-sel="0"
@@ -712,7 +746,7 @@ export function HUD({
           ))}
           {/* SURGE — framed gold medallion with the conic charge ring */}
           <div ref={surgeWrap} data-hud-utility data-ready="0" className="group relative flex h-16 w-[58px] flex-col items-center justify-center sm:h-[4.5rem] sm:w-[76px]">
-            <HudKeycap>F</HudKeycap>
+            <HudKeycap>{keyLabel('f')}</HudKeycap>
             <div className="px-breathe relative size-[46px] sm:size-[52px]" style={{ opacity: 1 }}>
               <span aria-hidden className="absolute -inset-[3px] rounded-full border-2 border-[#d9a441]/60 bg-gradient-to-b from-[#171026]/95 to-[#0e0817]/95 shadow-[inset_0_0_0_1px_rgba(20,12,32,0.9)]" />
               <div ref={surgeRing} className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(#f0c060 0deg, rgba(84,64,130,0.95) 0deg)" }} />

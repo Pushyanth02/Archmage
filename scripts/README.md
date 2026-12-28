@@ -27,3 +27,19 @@ TUTORIAL_TEST_URL=http://localhost:3000/Archmage/ bun run test:tutorial
 ```
 
 Set `TUTORIAL_BROWSER_PATH` to use an installed Chromium executable. The test opens fresh keyboard and touch sessions, checks eight menu sizes, uses real input events to complete all four steps and checks the HUD columns after wave one starts. See the [wireframes](../docs/WIREFRAMES.md) for the expected layout.
+
+## Trials, context recovery and timing
+
+Serve the Pages build on `http://127.0.0.1:4173/Archmage/` as described in [Operations](../docs/OPERATIONS.md). The smoke test uses Chromium. Set `TUTORIAL_BROWSER_PATH` to a local executable if needed. For a different server, set `TUTORIAL_TEST_URL`.
+
+```sh
+bun scripts/validate-trials.ts
+node scripts/check-trials.mjs
+CROWD_SOAK=1 bun scripts/validate-enemy-motion.ts
+SOAK_SECONDS=15 node scripts/check-trials.mjs
+PERF_CLASS=integrated PERF_GPU=native SOAK_SECONDS=1800 node scripts/check-trials.mjs
+```
+
+The first browser run verifies target selection, pack limits, weekly seed selection, equipping, moving, blinking, pausing, swapping and returning with unchanged progression. The crowd run simulates 108,000 fixed steps with all 35 species, obstacles and a moving player. It measures CPU update time without rendering. Positive `SOAK_SECONDS` also forces WebGL context loss, restores the scene and reports animation frame intervals in milliseconds. The default renderer is SwiftShader. Native mode needs a working desktop and GPU. Check the reported renderer before accepting the device classification.
+
+Repeat the half-hour run on low-end, integrated and discrete graphics with an otherwise idle machine. Record renderer, resolution, quality, seed, input method, frame count and p50/p95. Compare to a baseline on the same device. Also run the separate four-player release check in [the combat plan](../docs/COMBAT-PLAN.md). A solo browser result cannot establish streaming performance.

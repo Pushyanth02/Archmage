@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_spiritwolf",
+  "frameWidth": 100,
+  "frameHeight": 100,
+  "columns": 10,
+  "rows": 9,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 12,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 51,
+        "w": 61,
+        "h": 33
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 51,
+        "w": 61,
+        "h": 33
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 29,
+      "fps": 69.04761904761905,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 51,
+        "w": 61,
+        "h": 33
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 51,
+        "w": 61,
+        "h": 33
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 7,
+      "frameCount": 19,
+      "fps": 34.54545454545454,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 51,
+        "w": 61,
+        "h": 33
+      }
+    }
+  ]
+}

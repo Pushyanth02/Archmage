@@ -62,7 +62,7 @@ export default function Page() {
           <li>PLAY starts the run transition — the camera dives into the rift and the playable run begins with the active seed.</li>
           <li>ONLINE PARTY opens hosting and joining for two to four players with a private room code.</li>
           <li>TUTORIAL lets you practice moving, casting, changing spells and blinking before wave one.</li>
-          <li>The seed plate forges shareable seeds in the word-digits format, editable inline.</li>
+          <li>New seeds start with v2- for connected paths. Enter an older seed to replay its original terrain.</li>
           <li>VAULT, RUNES, CODEX and SETTINGS open the shared modal screens; settings toggle audio, visuals, accessibility and controls live.</li>
           <li>Aether-glyph and score counters track lifetime meta-progression.</li>
         </ul>

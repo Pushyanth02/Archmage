@@ -52,9 +52,20 @@ async function exercise(capacity) {
     const guests = [];
     for (let seat = 2; seat <= capacity; seat++) {
       const guest = await open(code);
-      await guest.getByLabel("Mage name").fill("Mage " + seat);
+      await guest.getByLabel("Mage name").fill(seat === 2 ? "W".repeat(16) : "Mage " + seat);
       await guest.getByRole("button", { name: "Join room" }).click();
-      await guest.getByRole("button", { name: "Ready up" }).click();
+      const ready = guest.getByRole("button", { name: "Ready up" });
+      await ready.waitFor();
+      await host.getByText("Waiting", { exact: true }).waitFor();
+      assert.equal(await start.isDisabled(), true);
+      await ready.click();
+      await host.getByText("Waiting", { exact: true }).waitFor({ state: "hidden" });
+      if (capacity === 2) {
+        await guest.getByRole("button", { name: "Cancel ready" }).click();
+        await host.getByText("Waiting", { exact: true }).waitFor();
+        assert.equal(await start.isDisabled(), true);
+        await ready.click();
+      }
       guests.push(guest);
     }
     let visitor;
@@ -76,6 +87,30 @@ async function exercise(capacity) {
         const video = document.querySelector("video");
         return video?.videoWidth > 0 && video.readyState >= 2;
       });
+      await guest.getByRole("button", { name: "Cast", exact: true }).and(guest.locator(":enabled")).waitFor();
+      if (capacity === 2) {
+        for (const [width, height] of [[320, 568], [390, 844], [640, 360], [920, 570]]) {
+          await guest.setViewportSize({ width, height });
+          const clipped = await guest.locator('[aria-label="Party battlefield"] button').evaluateAll(
+            buttons => buttons.filter(b => {
+              const r = b.getBoundingClientRect();
+              return r.width && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1);
+            }).map(b => b.textContent)
+          );
+          assert.deepEqual(clipped, [], `Guest controls at ${width}x${height}`);
+        }
+      }
+      if (capacity === 2) {
+        await guest.bringToFront();
+        await guest.locator(".party-roster summary").click();
+        await guest.locator(".party-roster").getByText("Host", { exact: true }).waitFor();
+        await guest.locator(".party-roster summary").click();
+        // Interrupt only the media path. Data and room seats must survive.
+        await guest.locator("video").evaluate(v => { v.srcObject = null; });
+        await guest.getByText("Reconnecting video…", { exact: true }).waitFor();
+        await guest.waitForFunction(() => document.querySelector("video")?.readyState >= 2);
+        await guest.getByRole("button",{name:"Cast",exact:true}).and(guest.locator(":enabled")).waitFor();
+      }
       await guest.keyboard.down("f");
       try {
         await guest.waitForFunction(() => {
@@ -98,6 +133,7 @@ async function exercise(capacity) {
       await host.locator("[data-archmage-game-root]").focus();
       await host.keyboard.press("p");
       await guests[0].getByText("Host paused the run").waitFor();
+      assert.equal(await guests[0].getByRole("button", { name: "Cast", exact: true }).isDisabled(), true);
     }
     await host.getByRole("button", { name: "End room" }).click();
     for (const guest of guests)

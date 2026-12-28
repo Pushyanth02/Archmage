@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   /* v3.4.1 security hardening (audit S-2): stop advertising the framework
      version in every response header. */
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_OFFLINE: PAGES_MODE && process.env.OFFLINE_PLAY !== "off" ? "on" : "off" },
   ...(PAGES_MODE
     ? {
         output: "export" as const,

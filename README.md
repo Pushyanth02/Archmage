@@ -7,7 +7,7 @@
 
 # ⚔️ ARCHMAGE: RIFTBOUND
 
-**A dark-fantasy pixel roguelite for the browser — 50 waves, 13 elements, one rift.**
+**A dark-fantasy roguelite for the browser — 50 waves, 13 elements, one rift.**
 
 [![Play](https://img.shields.io/badge/%E2%96%B6_Play_the_Game-171321?style=for-the-badge&logo=githubpages&labelColor=%23D9BA72&color=%23171321)](https://pushyanth02.github.io/Archmage/)
 [![Version](https://img.shields.io/badge/version-3.6.0_%22Astral_Citadel%22-A991F7?style=flat-square&labelColor=%23140E1D)](CHANGELOG.md)
@@ -28,6 +28,12 @@ Guide a young mage through **fifty waves** of a seeded, dark-fantasy roguelite. 
 ![The apprentice at the gates of the Astral Citadel](docs/media/citadel.webp)
 
 The Play badge opens the live release on GitHub Pages. To try this redesign, run this branch locally. [See the wireframes and layout rules](docs/WIREFRAMES.md).
+
+All **35 enemy types and five bosses** use animated pixel art. The 35 monsters and five bosses use the OpenDuelyst roster. The mage uses KayKit animations and the new routes use Kenney scenery. See [asset sources and import instructions](docs/ASSETS.md) and the [development and test plan](docs/COMBAT-PLAN.md).
+
+Open **Trials** for 35 practice targets, discovered bosses, a three-slot spell editor, boss rush, four challenges and weekly seeds. Use **Pause → Loadout & timeline** to inspect recent combat, swap slots and choose an unlocked synergy. **Trials → Controls** offers remapping, toggle casting, touch layout, text scale and optional spoken event cues. See the [trial rules](docs/ROADMAP.md) and [sample data pack](docs/data-pack.json).
+
+Choose **Daily seed** for the same UTC date-based map as other players. Open **Settings → Data** from the menu to export progress or preview an import into an inactive slot. On the Pages build, **Save for offline play** downloads the solo game. Online rooms require a connection.
 
 **First time playing?** Choose **Tutorial** to practice against a stationary knight. Move while casting. Aim Ember at a group, use Frost to slow a line of attackers, or let Bolt jump between nearby enemies. Cast two different elements within 1.5 seconds to trigger a resonance. Save Blink for when enemies surround you.
 
@@ -54,6 +60,20 @@ The Play badge opens the live release on GitHub Pages. To try this redesign, run
 | Telemetry overlay | `F3` |
 
 Touch and gamepad have full equivalents — see **Codex → Controls** in game.
+
+## Connected maps
+
+New seeds begin with `v2-`. Each run visits three route types in a seeded order over the first three acts. Roads lead through open ground. The tactical map shows paths in blue and obstacles in slate. You can still move freely off the roads.
+
+Select the seed on the title screen and enter one of these to try its opening map.
+
+| Seed | First layout | Terrain |
+|---|---|---|
+| `v2-rune-1007` | Broken Causeway | Glacial Archive |
+| `v2-rune-1002` | Ring of Courtyards | Twin Lanes |
+| `v2-rune-1000` | Split Grove | Twin Lanes |
+
+Entering an unversioned seed such as `rune-1234` retains the original terrain generator. Keep the full prefix when copying a new seed.
 
 ## 🎈 Online Party (v3.4.0)
 
@@ -98,11 +118,11 @@ BUILD_MODE=pages BASE_PATH=/Archmage bun run build:pages
 
 ## 🧪 Verification
 
-Run the same eleven validators as CI.
+Run the same validators as CI.
 
 ```sh
 bun run lint && bunx tsc --noEmit
-for v in saves terrain runcommit enemy-motion audio-mute blink spell-offer mercy evolutions web assets; do bun scripts/validate-$v.ts; done
+for v in scripts/validate-*.ts; do bun "$v" || exit 1; done
 ```
 
 See [browser tests](scripts/README.md) for tutorial and party checks and [operations](docs/OPERATIONS.md) for CI details.

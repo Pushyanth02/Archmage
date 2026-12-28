@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_mirkwood",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "columns": 10,
+  "rows": 7,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 10,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 31,
+        "w": 50,
+        "h": 33
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 1,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 31,
+        "w": 50,
+        "h": 33
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 22,
+      "fps": 52.38095238095238,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 31,
+        "w": 50,
+        "h": 33
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 5,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 31,
+        "w": 50,
+        "h": 33
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 6,
+      "frameCount": 10,
+      "fps": 18.18181818181818,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 64
+      },
+      "hitbox": {
+        "x": 14,
+        "y": 31,
+        "w": 50,
+        "h": 33
+      }
+    }
+  ]
+}

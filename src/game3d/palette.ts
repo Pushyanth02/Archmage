@@ -153,6 +153,23 @@ export const PREVIEW = {
  *  combat; mirrors v31sheets.V31_ENEMY_BY_TYPE / BY_BODY). */
 export const ENEMY_PREVIEW: Record<string, string | null> = {
   goblin: "ghoul",
+  saberspine: "saberspine",
+  spiritwolf: "spiritwolf",
+  wolfraven: "wolfraven",
+  frostdrake: "frostdrake",
+  mirkwood: "mirkwood",
+  warbeast: "warbeast",
+  mandrake: "mandrake",
+  mantis: "mantis",
+  abyssal: "abyssal",
+  skyfall: "skyfall",
+  reaper: "reaper",
+  naga: "naga",
+  bloodshard: "bloodshard",
+  icegolem: "icegolem",
+  groveguardian: "groveguardian",
+  juggernaut: "juggernaut",
+
   archer: "bone_archer",
   swarm: "swarm",
   imp: "fire_imp",

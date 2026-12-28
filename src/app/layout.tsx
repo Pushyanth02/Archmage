@@ -95,10 +95,7 @@ export const metadata: Metadata = {
   /* One page, one canonical URL — duplicate-content protection for
      trailing-slash / http / host variants. */
   alternates: { canonical: `${SITE_URL}/` },
-  /* v2.1 cross-device: the manifest declares display:fullscreen +
-     orientation:landscape — an installed (Add to Home Screen) launch opens
-     pre-snapped to fullscreen landscape on every platform, iOS included
-     (where in-page orientation lock is impossible). */
+  /* Installed games request landscape. Browser support varies by platform. */
   manifest: assetPath("/manifest.webmanifest"),
   icons: {
     /* R-08: Next does not apply basePath to metadata icon URLs in a static

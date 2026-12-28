@@ -4,6 +4,8 @@ import type { ModelKind } from "./assets";
 import { ARENA_RADIUS, GROUND_RADIUS, FENCE_HEIGHT, FENCE_STUD_COUNT, OBSTACLE_R_MIN, OBSTACLE_R_MAX } from "./arena-config";
 
 import { groveScenery } from "./grove-scenery";
+import { planRoutes, type RouteKind, type RoutePlan } from "./routes";
+import { paveRoutes } from "./route-art";
 import { preloadedFloorTexture } from "./preload";
 
 /* F-05: legacy-terrain → layout-kind fallback (old callers passing a
@@ -23,6 +25,7 @@ const TERRAIN_KIND_FALLBACK: Partial<Record<TerrainId, ArenaLayoutKind>> = {
 };
 
 export interface ArenaVisuals {
+  routes?: RoutePlan;
   group: THREE.Group;
   update: (dt: number, t: number) => void; // t = elapsed seconds
   dispose: () => void; // remove from parent + free resources; idempotent
@@ -1332,10 +1335,33 @@ function buildGlowRings(glow: Bucket): void {
   addFlatRing(glow, R * .995, R * 1.005, FENCE_HEIGHT + .02);
 
 }
+/** Broken constellation paths radiate from the seal. Bake all inlays into
+ * the existing glow mesh. A separate seed keeps props and collision intact. */
+function inlayPaths(glow: Bucket, seed: number, obstacles: Array<{x: number; z: number; r: number}>) {
+  const rng = arenaRng(seed);
+  const spokes = rng.int(5, 8);
+  const offset = rng.range(0, TAU);
+  for (let i = 0; i < spokes; i++) {
+    const angle = offset + i * TAU / spokes;
+    const bend = rng.range(-0.34, 0.34);
+    for (let r = 7.5; r < ARENA_RADIUS * 0.93; r += 1.35) {
+      const a = angle + bend * r / ARENA_RADIUS;
+      const x = Math.sin(a) * r, z = Math.cos(a) * r;
+      if (obstacles.some(o => Math.hypot(o.x - x, o.z - z) < o.r + 1)) continue;
+      const tangent = a + Math.atan(bend * r / ARENA_RADIUS);
+      const node = Math.round((r - 7.5) / 1.35) % 5 === 0;
+      const mark = node
+        ? new THREE.RingGeometry(0.21, 0.31, 4)
+        : new THREE.PlaneGeometry(0.055, rng.range(0.55, 1.05));
+      mark.rotateX(-Math.PI / 2);
+      addPart(glow, mark, x, 0.033, z, 0, tangent, 0, 1, WHITE, WHITE, 0, 1);
+    }
+  }
+}
 export function buildArena(
   act: ActDef,
   rng: RNG,
-  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; decor?: (kind: ModelKind) => THREE.Group | null },
+  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; route?: RouteKind; decor?: (kind: ModelKind) => THREE.Group | null },
 ): ArenaVisuals {
   const quality = Number.isFinite(opts.quality) ? THREE.MathUtils.clamp(opts.quality, 0.5, 1) : 1;
   const colors = {
@@ -1367,7 +1393,8 @@ export function buildArena(
   const terrain = opts.terrain !== undefined && opts.terrain in TERRAIN_KITS ? opts.terrain : "rubble";
   const kind: ArenaLayoutKind = opts.layout ?? TERRAIN_KIND_FALLBACK[terrain] ?? "scatter";
   const kit = TERRAIN_KITS[terrain];
-  const obstacles = planObstacles(layout, kind, kit.density);
+  const routes = opts.route ? planRoutes(opts.route, layout) : undefined;
+  const obstacles = routes?.obstacles ?? planObstacles(layout, kind, kit.density);
   /* lanes only: recover the seeded row axis by echoing the layout stream's
    lanes pre-draws on a same-seeded mirror (pure; real streams untouched) */
   const laneAxis = kind === "lanes" ? laneRowAxis((split ^ LAYOUT_SALT) >>> 0) : 0;
@@ -1391,11 +1418,13 @@ export function buildArena(
   /* --- ground + merged rock (patches, studs, pillars) --- */
   const ground = buildGround(c);
   group.add(ground);
+  if (routes) group.add(paveRoutes(routes, terrain, arenaRng(split ^ 0x174c9)));
   const rock = newBucket();
   const caps = newBucket();
   let flameClock: {value:number} | undefined;
   if (typeof document !== "undefined") {
-    const scenery = groveScenery(terrain, cosmetic, obstacles, quality);
+    const scenery = groveScenery(terrain, cosmetic, obstacles, quality, !!routes, opts.decor, decorClones);
+    for (const prop of decorClones) group.add(prop);
     group.add(scenery.group);
     flameClock = scenery.clock;
   } else {
@@ -1432,6 +1461,8 @@ export function buildArena(
   /* --- rune glow rings (ground runes + fence rims + center sigil) --- */
   const glow = newBucket();
   buildGlowRings(glow);
+  if (!routes) inlayPaths(glow, split ^ 0x174c9, obstacles);
+  // Keep the entire floor pattern in one draw call.
   const glowMat = new THREE.MeshBasicMaterial({
     color: colors.rune,
     transparent: true,
@@ -1441,6 +1472,7 @@ export function buildArena(
     side: THREE.DoubleSide
   });
   const glowMesh = new THREE.Mesh(bucketGeometry(glow), glowMat);
+  glowMesh.name = "Arena inlays";
   glowMesh.renderOrder = 2;
   glowMesh.matrixAutoUpdate = false;
   glowMesh.updateMatrix();
@@ -1649,6 +1681,7 @@ export function buildArena(
     dispose,
     radius: ARENA_RADIUS,
     lights: [hemi, dir, runeLight],
+    routes,
     obstacles
   };
 }

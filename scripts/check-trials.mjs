@@ -1,0 +1,186 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+const url = process.env.TUTORIAL_TEST_URL ?? "http://127.0.0.1:4173/Archmage/";
+const seconds = Number(process.env.SOAK_SECONDS ?? 0);
+assert.ok(
+  Number.isFinite(seconds) && seconds >= 0,
+  "SOAK_SECONDS must be a nonnegative number",
+);
+const nativeGPU = process.env.PERF_GPU === "native";
+const browser = await chromium.launch({
+  headless: !nativeGPU,
+  executablePath: process.env.TUTORIAL_BROWSER_PATH,
+  args: nativeGPU
+    ? []
+    : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+});
+const page = await browser.newPage({ viewport: { width: 960, height: 580 } });
+page.setDefaultTimeout(90000);
+const errors = [];
+page.on("pageerror", (e) => {
+  errors.push(e.message);
+  console.error(e.message);
+});
+const button = (name) => page.getByRole("button", { name, exact: true });
+const progress = () =>
+  page.evaluate(() => {
+    const data = JSON.parse(
+      localStorage.getItem("archmage-rift3d-slot-v3:0") ?? "{}",
+    );
+    return [
+      data.glyphs ?? 0,
+      data.seenEnemies ?? [],
+      data.seenBosses ?? [],
+      data.seenSpells ?? [],
+      data.bestWave ?? 0,
+      data.bestScore ?? 0,
+    ];
+  });
+const screenshot = async (name) => {
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: process.env.SHOT_DIR + "/" + name + ".jpg" });
+};
+try {
+  await page.goto(url);
+  await button("Trials").waitFor();
+  await page
+    .locator('[aria-label^="Opening the rift"]')
+    .waitFor({ state: "hidden" });
+  const before = await progress();
+  await button("Trials").click();
+  const mode = page.getByLabel("Trial mode", { exact: true });
+  await mode.selectOption("rush");
+  assert.ok(await button("Start run").isDisabled());
+  await mode.selectOption("custom");
+  const pack = page.locator('input[type="file"]:visible');
+  for (const valid of [false, true]) {
+    await pack.setInputFiles({
+      name: "rules.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          version: 1,
+          health: 1,
+          speed: 1,
+          damage: valid ? 1 : 999,
+        }),
+      ),
+    });
+    await page.getByText(valid ? /Pack verified/ : /Invalid pack/).waitFor();
+    assert.equal(await button("Start run").isEnabled(), valid);
+  }
+  await mode.selectOption("training");
+  const target = page.getByLabel("Practice target", { exact: true });
+  assert.equal(await target.locator("option").count(), 35);
+  await target.selectOption("juggernaut");
+  await page.getByLabel(/Fateweaver/).check();
+  await button("Weekly").click();
+  await page.getByText(/v2-week-/).waitFor();
+  await screenshot("hall");
+  await button("Loadout").first().click();
+  const grid = page.locator(".trial-grid");
+  const first = grid.first().locator("button").first();
+  const initial = await first.innerText();
+  await grid.last().locator("button").last().click();
+  assert.notEqual(initial, await first.innerText());
+  await button("Start run").click();
+  await page.locator("[data-hud-wave]").waitFor();
+  console.log("Training started");
+  await page.keyboard.down("a");
+  await page.mouse.move(720, 255);
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(1300);
+  await page.keyboard.up("a");
+  await page.waitForFunction(
+    () => Number(document.querySelector("[data-hud-foes]")?.textContent) > 0,
+  );
+  await page.evaluate(async () => {
+    for (let i = 0; i < 36; i++) await new Promise(requestAnimationFrame);
+  });
+  await page
+    .getByText(/Practice · Void Juggernaut/)
+    .waitFor({ state: "attached" });
+  await screenshot("battle");
+  if (seconds > 0) {
+    const stats = await page.evaluate(async (duration) => {
+      const gl = [...document.querySelectorAll("canvas")]
+        .map((c) => c.getContext("webgl2"))
+        .find(Boolean);
+      const lose = gl.getExtension("WEBGL_lose_context");
+      const debug = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = gl.getParameter(
+        debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER,
+      );
+      if (!lose) throw Error("No context loss extension");
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(
+          () => reject(Error("Context restore timed out")),
+          30000,
+        );
+        gl.canvas.addEventListener(
+          "webglcontextrestored",
+          () => {
+            clearTimeout(timeout);
+            resolve();
+          },
+          { once: true },
+        );
+        gl.canvas.addEventListener(
+          "webglcontextlost",
+          () => setTimeout(() => lose.restoreContext(), 500),
+          { once: true },
+        );
+        lose.loseContext();
+      });
+      const times = [];
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      let last = await frame(),
+        start = last;
+      while (last - start < duration * 1000) {
+        const now = await frame();
+        times.push(now - last);
+        last = now;
+        if (gl.isContextLost() || !document.querySelector("[data-hud-wave]"))
+          throw Error("Scene lost");
+      }
+      times.sort((a, b) => a - b);
+      return {
+        renderer,
+        frames: times.length,
+        seconds: (last - start) / 1000,
+        p50ms: times[Math.floor(times.length * 0.5)],
+        p95ms: times[Math.floor(times.length * 0.95)],
+      };
+    }, seconds);
+    console.log(
+      JSON.stringify({
+        device: process.env.PERF_CLASS ?? (nativeGPU ? "native" : "software"),
+        ...stats,
+      }),
+    );
+  }
+  await page.keyboard.press("p");
+  await button("Loadout & timeline").click();
+  await page.getByText("Combat timeline").waitFor();
+  await page
+    .getByRole("dialog")
+    .getByText(/Practice · Void Juggernaut/)
+    .first()
+    .waitFor();
+  await button("Loadout").click();
+  await button("Swap with 2").click();
+  await button("Done").click();
+  await button("Abandon Run").click();
+  await button("Play").waitFor();
+  assert.deepEqual(await progress(), before);
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS 35 practice targets, pack validation, loadout, weekly, movement, pause and save isolation",
+  );
+} catch (error) {
+  await screenshot("trial-error");
+  console.log((await page.locator("body").innerText()).slice(0, 600));
+  throw error;
+} finally {
+  await browser.close();
+}

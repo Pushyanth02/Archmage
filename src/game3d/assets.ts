@@ -1,12 +1,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as skeletonClone } from "three/examples/jsm/utils/SkeletonUtils.js";
-import type { EnemyDef, EnemyType } from "./content";
+import { strikes, type Character } from "./model-roster";
 import { assetPath } from "../lib/asset-path";
 
-/* v3.0: the GLTF bestiary is retired — every combatant is a pixel sprite
- * (pixelsprites.ts). Only the Kenney Graveyard terrain decor remains GLTF. */
-export type ModelKind =
+export type ModelKind = Character
   | "terrain-tomb" | "terrain-tomb-round" | "terrain-tomb-broken" | "terrain-cross"
   | "terrain-tree" | "terrain-fence" | "terrain-crypt" | "terrain-sarcophagus"
   | "terrain-pillar" | "terrain-lantern";
@@ -16,6 +14,7 @@ export interface ModelTemplate {
   scene: THREE.Group;
   /** Bounding-box height at scale 1 (for gameplay-size normalization). */
   height: number;
+  floor: number;
   /** True when the rig has bones → clones need SkeletonUtils + mixer-safe flags. */
   skinned: boolean;
   /** Primary PBR material (single shared material per shipped model). */
@@ -81,8 +80,8 @@ interface AssetManifest {
 
 const MANIFEST_URL = "/assets/manifests/assets.json"; // routed through assetPath() at fetch time (R-08 subpath deploys)
 /** Model kinds this system can host (manifest entries outside this set are skipped).
- * v3.0: terrain decor only — the bestiary is pixel sprites now. */
-const KNOWN_MODELS: readonly ModelKind[] = ["terrain-tomb", "terrain-tomb-round", "terrain-tomb-broken", "terrain-cross", "terrain-tree", "terrain-fence", "terrain-crypt", "terrain-sarcophagus", "terrain-pillar", "terrain-lantern"];
+ */
+const KNOWN_MODELS: readonly ModelKind[] = [...Object.keys(strikes) as Character[], "terrain-tomb", "terrain-tomb-round", "terrain-tomb-broken", "terrain-cross", "terrain-tree", "terrain-fence", "terrain-crypt", "terrain-sarcophagus", "terrain-pillar", "terrain-lantern"];
 export const FALLBACK_PACKS: PackCredits[] = [{
   id: "archmage-grove",
   pack: "Archmage · Moonlit Grove (original AI-assisted art)",
@@ -146,8 +145,6 @@ export function fetchPackCredits(): Promise<PackCredits[]> {
   }
   return packCreditsPromise;
 }
-/** Enemy body kind → acquired model. Unmapped bodies keep their procedural kits. */
-/** Per-enemy-type overrides (Corpseweaver = rooted corpse-flower healer). */
 export class AssetSystem {
   readonly models = new Map<ModelKind, ModelTemplate>();
   /** Retarget clips (KayKit Rig_Medium — shares the mage skeleton 1:1). */
@@ -242,9 +239,10 @@ export class AssetSystem {
     this.progress = 0;
     this.loadedBytes = 0;
     this.totalBytes = entries.reduce((n, e) => n + (e.byteSize ?? 0), 0);
-    /* v3.0: the essentials tier is every sprite (particles + the player
-       sheet); models are terrain decor only — tier 2. */
-    const isEssential = (e: ManifestEntry) => e.kind === "sprite";
+    // Start with the player, opening enemies and static obstacles.
+    // Later encounters use the atlas if a model is late or unavailable.
+    const isEssential = (e: ManifestEntry) => e.kind === "sprite" || e.id.startsWith("model.terrain-") ||
+      e.id === "model.mage";
     const tier1 = entries.filter(isEssential);
     const tier2 = entries.filter(e => !isEssential(e));
     await this.runPooled(tier1, 4);
@@ -338,7 +336,8 @@ export class AssetSystem {
         if (this.disposed) return res(0);
         try {
           const scene = gltf.scene as THREE.Group;
-          const box = new THREE.Box3().setFromObject(scene);
+          scene.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(scene,true);
           const height = Math.max(0.01, box.max.y - box.min.y);
           let primaryMat: THREE.MeshStandardMaterial | null = null;
           scene.traverse(o => {
@@ -360,7 +359,8 @@ export class AssetSystem {
           this.models.set(kind, {
             scene,
             height,
-            skinned: primaryMat !== null && sceneHasBones(scene),
+            floor: box.min.y,
+            skinned: sceneHasBones(scene),
             primaryMat,
             clips: gltf.animations ?? []
           });
@@ -433,7 +433,11 @@ export class AssetSystem {
         if (m.isMesh) {
           m.geometry.dispose();
           const mats = Array.isArray(m.material) ? m.material : [m.material];
-          for (const x of mats) x.dispose();
+          for (const x of mats) {
+            if (x instanceof THREE.MeshStandardMaterial) x.map?.dispose();
+            x.dispose();
+          }
+          if (m instanceof THREE.SkinnedMesh) m.skeleton.dispose();
         }
       });
     }

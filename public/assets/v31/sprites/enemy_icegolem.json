@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_icegolem",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "columns": 10,
+  "rows": 6,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 13,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 22,
+        "w": 39,
+        "h": 43
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 22,
+        "w": 39,
+        "h": 43
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 10,
+      "fps": 23.80952380952381,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 22,
+        "w": 39,
+        "h": 43
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 4,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 22,
+        "w": 39,
+        "h": 43
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 5,
+      "frameCount": 9,
+      "fps": 16.363636363636363,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 19,
+        "y": 22,
+        "w": 39,
+        "h": 43
+      }
+    }
+  ]
+}

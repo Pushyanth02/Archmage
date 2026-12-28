@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { Apprentice } from "./apprentice";
-import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
+import { Stride } from "./stride";
 import { SPELLS, type ElementId } from "./content";
 import type { RiftEngine } from "./engine";
 import type { SimContext } from "./sim";
@@ -48,12 +48,14 @@ interface Ally {
   rig: Apprentice;
   ctx: SimContext;
   input: PartyInput;
+  stride: Stride;
   received: number;
   cooldowns: number[];
   pose: number;
   castPulse: boolean;
 }
 export class PartyCombat {
+  revision = 0;
   readonly allies = new Map<number, Ally>();
   constructor(private engine: RiftEngine) {
     engine.ctx.allies = [];
@@ -62,7 +64,7 @@ export class PartyCombat {
   add(seat: number, name: string) {
     if (!partyKits[seat] || this.allies.has(seat)) return;
     const e = this.engine;
-    const rig = new Apprentice();
+    const rig = new Apprentice(e.assets);
     rig.setClass(["", "", "cryomancer", "pyromancer", "voidweaver"][seat]);
     const canvas = document.createElement("canvas");
     canvas.width = 256;
@@ -98,6 +100,7 @@ export class PartyCombat {
       ctx,
       rig,
       input: idleInput(),
+      stride: new Stride(),
       received: 0,
       cooldowns: [0, 0, 0],
       pose: 0,
@@ -109,6 +112,7 @@ export class PartyCombat {
   remove(seat: number) {
     const a = this.allies.get(seat);
     if (!a) return;
+    a.rig.dispose();
     a.rig.mesh.removeFromParent();
     a.rig.mesh.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -129,7 +133,17 @@ export class PartyCombat {
     delete this.engine.ctx.allies;
     delete this.engine.ctx.nearestParty;
   }
-  receive(seat: number, input: PartyInput) {
+  suspend() {
+    this.revision++;
+    for (const a of this.allies.values()) {
+      a.input = idleInput();
+      a.castPulse = false;
+      a.stride.stop();
+    }
+  }
+  receive(seat: number, input: PartyInput, revision = this.revision) {
+    if (revision !== this.revision) return;
+    if (this.engine.phase !== "playing" || this.engine.countdownT > 0) return;
     const a = this.allies.get(seat);
     if (!a || !validInput(input)) return;
     if (input.cast && !a.input.cast) a.castPulse = true;
@@ -178,9 +192,8 @@ export class PartyCombat {
         i.x = i.z = 0;
         i.cast = i.blink = a.castPulse = false;
       }
-      const mag = Math.max(1, Math.hypot(i.x, i.z));
-      p.x += (i.x / mag) * host.speed * dt;
-      p.z += (i.z / mag) * host.speed * dt;
+      a.stride.steer(i.x, i.z, dt);
+      a.stride.advance(p, host.speed * dt, e.obstacles);
       p.dmgMult = host.dmgMult;
       p.aether = Math.min(p.aetherMax, p.aether + dt * 10);
       p.blinkCd = Math.max(0, p.blinkCd - dt);
@@ -194,7 +207,7 @@ export class PartyCombat {
       } else {
         let nearest = Infinity;
         p.aimX = p.x + i.x;
-        p.aimZ = p.z + (i.z || 1);
+        p.aimZ = p.z + (i.x || i.z ? i.z : 1);
         for (const enemy of e.enemies.enemies) {
           const d = Math.hypot(enemy.x - p.x, enemy.z - p.z);
           if (!enemy.dead && d < nearest) {
@@ -210,6 +223,7 @@ export class PartyCombat {
           e.vfx.spellAccent("blink", p.x, p.z, 2);
           p.x = land.x;
           p.z = land.z;
+          a.stride.stop();
           p.blinkCd = 3;
           e.vfx.spellAccent("blink", p.x, p.z, 3);
         }
@@ -221,11 +235,7 @@ export class PartyCombat {
         p.x = host.x + ((p.x - host.x) * reach) / dist;
         p.z = host.z + ((p.z - host.z) * reach) / dist;
       }
-      const radius = Math.hypot(p.x, p.z);
-      if (radius > ARENA_RADIUS - PLAYER_MARGIN) {
-        p.x *= (ARENA_RADIUS - PLAYER_MARGIN) / radius;
-        p.z *= (ARENA_RADIUS - PLAYER_MARGIN) / radius;
-      }
+      a.stride.clamp(p);
       e.obstaclePushout(p, 0.55);
       for (let n = 0; n < 3; n++)
         a.cooldowns[n] = Math.max(0, a.cooldowns[n] - dt);
@@ -244,9 +254,9 @@ export class PartyCombat {
         a.pose = 0.36;
       }
       a.castPulse = false;
-      if (a.pose <= 0) a.rig.state = i.x || i.z ? "walk" : "idle";
+      if (a.pose <= 0) a.rig.state = a.stride.pace > 0.02 ? "walk" : "idle";
       a.rig.mesh.position.set(p.x, 0, p.z);
-      a.rig.update(dt, Math.atan2(p.aimX - p.x, p.aimZ - p.z), !!(i.x || i.z));
+      a.rig.update(dt, Math.atan2(p.aimX - p.x, p.aimZ - p.z), a.stride.pace);
     }
   }
 }

@@ -62,8 +62,8 @@ interface RiftStore {
   setMercyTier: (tier: number) => void;
   clearRunState: () => void;
   /* --- save slots (10-g) --- */
-  switchSlot: (i: number) => void;
-  overwriteSlot: (i: number) => void;
+  switchSlot: (i: number) => boolean;
+  overwriteSlot: (i: number) => boolean;
 }
 
 let bannerKey = 0;
@@ -83,6 +83,7 @@ function persistSlot(i: number, meta: MetaSave) {
   if (warn) {
     useRiftStore.getState().showBanner("PROGRESS NOT SAVED", `${warn} — this session's changes may not persist`, "#ff4d6b");
   }
+  return !warn;
 }
 
 /* --- milestone-commit idempotency (audit P1-1) ---------------------------
@@ -203,6 +204,7 @@ export const useRiftStore = create<RiftStore>((set, get) => ({
       settings: { ...prev.settings },
     };
     persistSlot(get().activeSlot, fresh);
+    try{localStorage.removeItem("archmage.bests."+get().activeSlot)}catch{/* Storage unavailable */}
     sfx.click();
     set({ meta: fresh });
   },
@@ -245,35 +247,36 @@ export const useRiftStore = create<RiftStore>((set, get) => ({
     set({ gateOffer: null, spellOffer: null, mergeOffer: null, evolveOffer: null, stats: null, banner: null }),
   /* ------------------------- save slots (10-g) ------------------------- */
   switchSlot: (i) => {
-    if (i < 0 || i >= SAVE_SLOT_COUNT) return;
+    if (!Number.isInteger(i) || i < 0 || i >= SAVE_SLOT_COUNT) return false;
     const st = get();
-    if (i === st.activeSlot) return;
+    if (i === st.activeSlot) return true;
     /* menu-only: a live run (pause/gate/offer/merge) keeps its slot — switching
        mid-run would swap relics and settings under a running engine. */
     if (st.phase !== "menu") {
       sfx.play("deny");
-      return;
+      return false;
     }
-    st.clearRunState();
-    persistSlot(st.activeSlot, st.meta); // belt + braces (already persisted)
+    if (!persistSlot(st.activeSlot, st.meta)) return false;
     const next = loadSlotMeta(i); // empty slot → fresh mage
-    writeActiveSlot(i);
+    if (!writeActiveSlot(i)) return false;
+    st.clearRunState();
     sfx.play("buy");
     set({ activeSlot: i, meta: next });
     sfx.setMuted(next.settings.muted);
     sfx.setVolumes(next.settings.master, next.settings.music, next.settings.sfx, next.settings.ambience);
+    return true;
   },
   overwriteSlot: (i) => {
-    if (i < 0 || i >= SAVE_SLOT_COUNT) return;
+    if (!Number.isInteger(i) || i < 0 || i >= SAVE_SLOT_COUNT) return false;
     const st = get();
-    if (i === st.activeSlot) return; // the active slot is always current
+    if (i === st.activeSlot) return false;
     if (st.phase !== "menu") {
       sfx.play("deny");
-      return;
+      return false;
     }
-    persistSlot(i, st.meta);
+    if (!persistSlot(i, st.meta)) return false;
     sfx.play("buy");
-    // the active slot does not change — the copy lives on slot i
+    return true;
   },
 }));
 

@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_wolfraven",
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "columns": 10,
+  "rows": 5,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 10,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 1,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 1,
+      "frameCount": 6,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 1,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 9,
+      "fps": 21.42857142857143,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 1,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 4,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 1,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 4,
+      "frameCount": 9,
+      "fps": 16.363636363636363,
+      "loop": false,
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "hitbox": {
+        "x": 6,
+        "y": 1,
+        "w": 48,
+        "h": 64
+      }
+    }
+  ]
+}

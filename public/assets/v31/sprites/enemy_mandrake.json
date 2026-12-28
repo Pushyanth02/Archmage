@@ -1,0 +1,99 @@
+{
+  "assetId": "enemy_mandrake",
+  "frameWidth": 100,
+  "frameHeight": 100,
+  "columns": 10,
+  "rows": 10,
+  "animations": [
+    {
+      "state": "idle",
+      "direction": "down",
+      "row": 0,
+      "frameCount": 15,
+      "fps": 10,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 28,
+        "y": 32,
+        "w": 48,
+        "h": 52
+      }
+    },
+    {
+      "state": "walk",
+      "direction": "down",
+      "row": 2,
+      "frameCount": 8,
+      "fps": 13,
+      "loop": true,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 28,
+        "y": 32,
+        "w": 48,
+        "h": 52
+      }
+    },
+    {
+      "state": "attack",
+      "direction": "down",
+      "row": 3,
+      "frameCount": 34,
+      "fps": 80.95238095238095,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 28,
+        "y": 32,
+        "w": 48,
+        "h": 52
+      }
+    },
+    {
+      "state": "hit",
+      "direction": "down",
+      "row": 7,
+      "frameCount": 3,
+      "fps": 22,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 28,
+        "y": 32,
+        "w": 48,
+        "h": 52
+      }
+    },
+    {
+      "state": "death",
+      "direction": "down",
+      "row": 8,
+      "frameCount": 15,
+      "fps": 27.27272727272727,
+      "loop": false,
+      "pivot": {
+        "x": 50,
+        "y": 84
+      },
+      "hitbox": {
+        "x": 28,
+        "y": 32,
+        "w": 48,
+        "h": 52
+      }
+    }
+  ]
+}
