@@ -14,6 +14,7 @@ const sizes = [
   [768, 1024],
   [844, 390],
   [640, 360],
+  [568, 320],
   [390, 844],
   [320, 568],
 ];
@@ -25,6 +26,16 @@ async function exercise(touch) {
     isMobile: touch,
     reducedMotion: touch ? "reduce" : "no-preference",
   });
+  if (touch) {
+    // Emulate a mobile browser that exposes the API but refuses the lock.
+    await page.addInitScript(() => {
+      window.landscapeAttempts = [];
+      screen.orientation.lock = async (direction) => {
+        window.landscapeAttempts.push({ direction, fullscreen: !!document.fullscreenElement });
+        throw new DOMException("Lock unavailable", "NotSupportedError");
+      };
+    });
+  }
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
@@ -66,9 +77,20 @@ async function exercise(touch) {
         const r = b.getBoundingClientRect();
         if (r.left < -1 || r.right > innerWidth + 1) bad.push(b.textContent);
       }
+      if (innerWidth > innerHeight) {
+        for (const b of menu.querySelectorAll(".entry button, .library button")) {
+          if (b.getBoundingClientRect().bottom > innerHeight) bad.push("action below fold");
+        }
+      }
       return bad;
     });
     assert.deepEqual(issues, [], `title at ${w}×${h}: ${issues}`);
+  }
+  const rotate = button("Switch to landscape");
+  assert.equal(await rotate.isVisible(), touch);
+  if (touch) {
+    const attempts = await page.evaluate(() => window.landscapeAttempts);
+    assert.equal(attempts[0]?.direction, "landscape", "prefer landscape on launch");
   }
   // Exercise the compact menu at the smallest width before starting combat.
   const decodeArt = async (selector) => {
@@ -91,11 +113,19 @@ async function exercise(touch) {
   await decodeArt(".codex-list .school-emblem img");
   await button("Back to the gate").click();
   await codex.waitFor({ state: "hidden" });
+  // The first tap can already be transitioning the browser to fullscreen.
+  // Pick the play viewport before that gesture and keep it for the lesson.
+  await resize(...(touch ? [844, 390] : [1280, 720]));
   await button("Tutorial").click();
   await button("Start tutorial").waitFor();
-  await resize(...(touch ? [844, 390] : [1280, 720]));
   await button("Start tutorial").click();
   await waitFor("Find your footing");
+  if (touch) {
+    await page.waitForFunction(() => window.landscapeAttempts.some(
+      (attempt) => attempt.direction === "landscape" && attempt.fullscreen,
+    ));
+    assert.equal(await rotate.isVisible(), false);
+  }
   // Lesson text appears before the title and its portal finish fading.
   // Input sent to the exiting dialog is intentionally ignored by GameShell.
   await page.locator(".citadel").waitFor({ state: "hidden" });
@@ -159,6 +189,14 @@ async function exercise(touch) {
       );
     });
     assert.ok(clear, `HUD overlap at ${w}×${h}`);
+  }
+  if (touch) {
+    await resize(390, 844);
+    const fallback = button("Continue in portrait");
+    await fallback.waitFor();
+    await resize(844, 390);
+    await fallback.waitFor({ state: "hidden" });
+    await page.locator(".tc-root").waitFor();
   }
   assert.deepEqual(errors, []);
   await page.close();

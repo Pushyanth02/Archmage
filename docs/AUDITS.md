@@ -4,9 +4,9 @@ Five audit waves (V1 design fidelity, V2 baseline + remediation, V3 repository, 
 
 ## Astral Citadel branch checks
 
-The static export under `/Archmage/` passed the manifest check for 178 assets. All 45 sheet definitions reference available images and valid row and frame ranges. The browser test completed both tutorial paths and checked menu widths and HUD geometry. The separate Firefox room test covered two, three and four players with local signaling.
+The asset validator checks 218 files across eight packs. The browser test completed both tutorial paths and checked menu widths and HUD geometry. The separate Firefox room test covered two, three and four players with local signaling.
 
-The cover illustration, enemy and boss sheets, terrain textures and spell icons use AI-generated source art prepared for this project. Class portraits come from the in-engine apprentice model. The README encounter uses a staged lineup and the real rendering and spell systems. Hardware frame rates and physical touch ergonomics still need device testing.
+The cover illustration and terrain textures use AI-generated source art prepared for this project. Enemy and boss sheets, class portraits and 23 interface icons use [CC0 OpenDuelyst art](ASSETS.md). The README encounter uses a staged lineup and the real rendering and spell systems. Hardware frame rates and physical touch ergonomics still need device testing.
 
 ## Verified state at v2.2.0
 

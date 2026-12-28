@@ -1147,3 +1147,96 @@ img[src$="/icons/crystal.png"] { filter: hue-rotate(93deg) saturate(1.65); }
 @container vitals (max-width: 170px) {
   .vital-avatar { display: none; }
 }
+
+/* The menu remains usable if the OS ignores the landscape preference. */
+.landscape-prompt { display: none; }
+@media (pointer: coarse) and (orientation: portrait) {
+  .citadel-center { position: relative; }
+  .landscape-prompt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 16px;
+    margin-bottom: 10px;
+    border: 1px solid #a3d8fa99;
+    background: #061631ee;
+    border-radius: 22px;
+    font: 600 14px/1.25 system-ui, sans-serif;
+    color: #d9f1ff;
+  }
+  .landscape-prompt svg { transform: rotate(90deg); }
+  .citadel-center:has(.landscape-prompt) {
+    margin-top: clamp(8px, calc(100dvh - 610px), 16dvh);
+  }
+  @media (max-height: 690px) {
+    .citadel-center { padding-top: 0; }
+    .astral-mark { display: none; }
+    .entry { margin-top: 12px; gap: 5px; }
+    .rift-call, .rift-call.solo { min-height: 44px; }
+    .library { padding-top: 6px; }
+    .seed-line { margin-block: 6px; }
+  }
+}
+
+/* Landscape phones, including notched screens and browser toolbars. */
+@media (orientation: landscape) and (max-height: 590px) {
+  .citadel {
+    padding-block: max(6px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-bottom));
+  }
+  .citadel-center { width: min(48%, 410px); margin: 0; }
+  .profile { padding: 3px 8px 3px 4px; gap: 6px; }
+  .profile .profile-stats, .profile-stats small { font-size: 11px; }
+  .profile progress { margin-top: 2px; height: 4px; }
+  .tools button, .tools span { min-width: 44px; height: 44px; }
+  .rift-call, .rift-call.solo { min-height: 44px; }
+  .library button { min-height: 44px; min-width: 0; padding: 2px; }
+  .seed-line {
+    right: max(3vw, env(safe-area-inset-right));
+    bottom: calc(38px + env(safe-area-inset-bottom));
+    max-width: calc(46vw - env(safe-area-inset-right));
+  }
+  .seed-line button { min-height: 42px; }
+  .citadel-bottom div:first-child { display: none; }
+  .citadel-bottom { justify-content: flex-end; }
+  .rn-shell-inner:has(.codex-tools) {
+    padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+    padding-block: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-bottom));
+  }
+  .codex-list .codex-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); }
+  .field-lesson { right: max(10px, env(safe-area-inset-right)); }
+}
+@media (orientation: landscape) and (max-width: 800px) {
+  .library button { flex-direction: column; font-size: 11px; gap: 0; }
+  .library img { width: 28px; }
+  .seed-line { padding-inline: 6px; }
+  .seed-line svg { margin-inline: 3px; }
+  .rift-call.co-op { letter-spacing: .04em; }
+}
+@media (orientation: landscape) and (max-height: 370px) {
+  .citadel .subtitle { display: none; }
+  .citadel-title h2 { font-size: min(6vw, 9dvh); }
+  .entry { gap: 3px; margin-top: 6px; }
+  .library { padding-top: 3px; margin-top: 2px; }
+  .library button { padding: 0; }
+  .profile-icon { width: 32px; }
+  .tc-root { --tc-cast: 60px; --tc-btn: 48px; --tc-mini: 46px; --tc-hint: 84px; }
+  .field-lesson { font-size: 12px; padding: 5px 8px; gap: 6px; }
+  .field-lesson small { font-size: 9px; }
+}
+@media (orientation: landscape) and (max-width: 600px) {
+  .tools { gap: 4px; }
+  .tools span { padding-inline: 7px; }
+  .rift-call.co-op { font-size: 13px; }
+  .rift-call.co-op small { display: none; }
+  .seed-line strong { max-width: 8ch; }
+  .library button { font-size: 10px; }
+}
+/* Tablet landscape keeps the illustrations clear of the collection labels. */
+@media (orientation: landscape) and (min-height: 591px) and (max-width: 1100px) {
+  .citadel-center { width: min(49%, 470px); }
+  .library button { flex-direction: column; gap: 4px; }
+  .library { margin-top: 12px; padding-top: 12px; }
+  .entry { margin-top: 18px; }
+}

@@ -4,7 +4,7 @@ The [wireframes](WIREFRAMES.md) show the title, combat and tutorial layouts. The
 
 ## Combat presentation in Astral Citadel
 
-Ten terrain palettes use four illustrated stone, garden, frost and volcanic surfaces. Mirrored tiles, soft drifting lights and a central gold seal establish scale. Enemy and boss animations use front-facing sprite sheets. Mage portraits come from the articulated model. Spell icons share a common element registry across the HUD and Codex. A pool of sixteen effects draws short-lived seals with the impact fragments. The seals fade out and disappear at reduced motion or low quality.
+Ten terrain palettes use four illustrated stone, garden, frost and volcanic surfaces. Mirrored tiles, soft drifting lights and a central gold seal establish scale. Enemy and boss animations use front-facing sprite sheets. The six class portraits and spell emblems use [OpenDuelyst art](ASSETS.md). Spell icons share a common element registry across the HUD and Codex. A pool of sixteen effects draws short-lived seals with the impact fragments. The seals fade out and disappear at reduced motion or low quality.
 
 The rendered mage turns toward the aim point while the legs cycle with movement. The staff arm thrusts for Ice, Light, Lightning and Blood, lifts for Earth, Sonic, Time and Void, and sweeps for other casts. The class color changes with the dominant equipped element.
 

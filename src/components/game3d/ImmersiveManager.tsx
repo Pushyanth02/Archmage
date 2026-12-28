@@ -3,7 +3,7 @@
 /* ARCHMAGE: RIFTBOUND (3D Edition) — v2.1 cross-device immersion layer.
  *
  * Menus remain available in portrait. On touch-primary devices with auto
- * immersive enabled, try fullscreen and landscape at combat entry. Where
+ * immersive enabled, prefer landscape at launch and retry on a menu gesture. Where
  * locking is unsupported, a rotation prompt pauses the live simulation.
  * Desktop fullscreen stays manual. The installed PWA requests landscape.
  *
@@ -20,10 +20,11 @@
  *     resume(); we never poke the simulation directly.
  */
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RefObject } from "react";
 import { Maximize2, RotateCcw, Smartphone } from "lucide-react";
 import type { RiftEngine } from "@/game3d/engine";
+import { usePointerCoarse } from "@/game3d/capability";
 import { useRiftStore } from "@/game3d/store";
 import { cn } from "@/lib/utils";
 
@@ -41,25 +42,6 @@ type FullscreenDocument = Document & {
 type FullscreenElement = HTMLElement & {
   webkitRequestFullscreen?: () => Promise<void> | void;
 };
-
-/** True when the PRIMARY pointer is coarse (finger) — phones & tablets.
- *  Touch-capable laptops with a mouse remain fine-pointer and are excluded
- *  from auto-immersive on purpose (their screens do not rotate). */
-function subscribePointer(cb: () => void) {
-  const mq = window.matchMedia("(pointer: coarse)");
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-}
-function coarsePointerSnapshot(): boolean {
-  return window.matchMedia("(pointer: coarse)").matches;
-}
-function useCoarsePointer(): boolean {
-  return useSyncExternalStore(
-    subscribePointer,
-    coarsePointerSnapshot,
-    () => false, // SSR: assume desktop; the client snapshot corrects on hydrate
-  );
-}
 
 /* --------------------------- orientation state -------------------------- */
 
@@ -107,6 +89,31 @@ function useFullscreenActive(): boolean {
   return useSyncExternalStore(subscribeFullscreen, fsElementLive, () => false);
 }
 
+async function lockLandscape() {
+  try {
+    await (screen.orientation as OrientationCapable | undefined)?.lock?.("landscape");
+  } catch {
+    // Safari and restricted frames may require physical rotation.
+  }
+}
+
+// Start fullscreen synchronously in the activation handler. Waiting for assets
+// or the combat phase can use up the browser's transient user activation.
+export async function requestImmersive() {
+  if (!window.matchMedia("(pointer: coarse)").matches ||
+      !useRiftStore.getState().meta.settings.autoImmersive) return;
+  const el = document.documentElement as FullscreenElement;
+  if (!fsElementLive() && document.fullscreenEnabled !== false) {
+    try {
+      if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: "hide" });
+      else await el.webkitRequestFullscreen?.();
+    } catch {
+      // A failed fullscreen request should never block play.
+    }
+  }
+  if (useRiftStore.getState().meta.settings.autoImmersive) await lockLandscape();
+}
+
 /* ------------------------------ the manager ----------------------------- */
 
 export interface ImmersiveManagerProps {
@@ -115,7 +122,7 @@ export interface ImmersiveManagerProps {
 }
 
 export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
-  const coarse = useCoarsePointer();
+  const coarse = usePointerCoarse();
   const portrait = usePortrait();
   const fsActive = useFullscreenActive();
   const autoImmersive = useRiftStore(s => s.meta.settings.autoImmersive ?? true);
@@ -126,46 +133,20 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
    * auto-resume (a player who paused manually stays paused after rotating). */
   const gatePausedRef = useRef(false);
 
-  /** Fullscreen + landscape-lock attempt. MUST be called from a user gesture;
-   *  every failure path is swallowed (the gate is the universal fallback). */
-  const requestImmersive = useCallback(async () => {
-    if (typeof document === "undefined") return;
-    const doc = document as FullscreenDocument;
-    if (!fsElementLive()) {
-      const el = document.documentElement as FullscreenElement;
-      try {
-        if (typeof el.requestFullscreen === "function") {
-          await el.requestFullscreen({ navigationUI: "hide" });
-        } else if (typeof el.webkitRequestFullscreen === "function") {
-          await el.webkitRequestFullscreen();
-        }
-      } catch {
-        /* refused (iframe policy / iOS) — the gate covers portrait anyway */
-      }
-    }
-    const so = typeof screen !== "undefined" ? (screen.orientation as OrientationCapable | undefined) : undefined;
-    if (typeof so?.lock === "function") {
-      try {
-        await so.lock("landscape");
-      } catch {
-        /* not allowed / unsupported context — portrait gate remains armed */
-      }
-    }
-  }, []);
-
-  /* Leave the portrait menu usable. Ask for landscape when combat begins. */
-  const phase = useRiftStore(s => s.phase);
-  const prevPhaseRef = useRef(phase);
+  // Installed games and some mobile browsers allow a lock without fullscreen.
+  // Others require a new lock request after a user-initiated fullscreen change.
   useEffect(() => {
-    if (prevPhaseRef.current !== "playing" && phase === "playing" && coarse && autoImmersive && !fsActive) {
-      void requestImmersive();
-    }
-    prevPhaseRef.current = phase;
-  }, [phase, coarse, autoImmersive, fsActive, requestImmersive]);
+    if (!coarse || !autoImmersive) return;
+    void lockLandscape();
+    return () => {
+      try { screen.orientation?.unlock?.(); } catch { /* sandboxed frame */ }
+    };
+  }, [coarse, autoImmersive]);
 
-  /* ------------------------- portrait gate logic ------------------------ */
-  // The title, collections and tutorial introduction all work in portrait.
-  const gateVisible = coarse && autoImmersive && portrait && (phase === "playing" || phase === "paused");
+  const phase = useRiftStore(s => s.phase);
+  const [allowPortrait, setAllowPortrait] = useState(false);
+  const gateVisible = coarse && autoImmersive && portrait && !allowPortrait
+    && (phase === "playing" || phase === "paused");
 
   /* Auto-pause a live run behind the gate; auto-resume on return to
    * landscape — but ONLY runs the gate itself paused. Engine calls are
@@ -205,7 +186,7 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 overflow-y-auto bg-[#0a0812]/96 px-8 py-10 text-center backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 overflow-y-auto bg-[#061229]/95 px-5 py-6 text-center backdrop-blur-md"
       role="alertdialog"
       aria-modal="true"
       aria-label="Rotate your device — the rift opens in landscape"
@@ -225,14 +206,14 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
 
       <div className="relative">
         <div className="font-display text-xl font-black uppercase tracking-[0.3em] text-[#f5e3b3] [text-shadow:0_0_26px_rgba(245,201,107,0.45)] sm:text-2xl">
-          Rotate to enter the rift
+          Turn your device sideways
         </div>
-        <p className="mx-auto mt-3 max-w-xs text-[11px] font-bold uppercase tracking-[0.22em] leading-relaxed text-[#9a7bff]">
-          The rift opens wide — turn your device sideways
+        <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-[#c7e5f5]">
+          Landscape gives you more room for the controls.
         </p>
       </div>
 
-      <button
+      {(!fsActive || lockSupported) && <button
         type="button"
         onClick={() => void requestImmersive()}
         className={cn(
@@ -243,16 +224,15 @@ export function ImmersiveManager({ engineRef }: ImmersiveManagerProps) {
         aria-label="Retry immersive fullscreen landscape mode"
       >
         {fsActive ? <RotateCcw className="size-4" /> : <Maximize2 className="size-4" />}
-        {fsActive ? "Snap to landscape" : "Go immersive"}
-      </button>
-
-      <p className="relative max-w-xs text-[10px] leading-relaxed text-white/35">
-        {lockSupported
-          ? fsActive
-            ? "Hold your device sideways to continue — the run resumes itself."
-            : "Tap to fullscreen and lock landscape in one step. Your run pauses while portrait and resumes when you turn back."
-          : "This browser will not lock orientation — turn sideways to continue. Add the game to your home screen for a landscape-first launch. The run pauses while portrait and resumes when you turn back."}
+        {fsActive ? "Try landscape again" : "Enter fullscreen"}
+      </button>}
+      <p className="relative max-w-xs text-sm leading-relaxed text-[#bfd4e5]">
+        If the screen stays upright, enable auto-rotate on your device.
       </p>
+      <button type="button" className="relative min-h-11 px-4 text-sm font-semibold text-[#ffdd9c] underline underline-offset-4"
+        onClick={() => setAllowPortrait(true)}>
+        Continue in portrait
+      </button>
     </div>
   );
 }

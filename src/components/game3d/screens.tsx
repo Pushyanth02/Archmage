@@ -12,7 +12,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Settings, Volume2, VolumeX, BookOpen, Copy, Dices, DoorOpen, House, Infinity as InfinityIcon, Play, RotateCcw, Skull, Swords, Users } from "lucide-react";
+import { Smartphone, Check, Settings, Volume2, VolumeX, BookOpen, Copy, Dices, DoorOpen, House, Infinity as InfinityIcon, Play, RotateCcw, Skull, Swords, Users } from "lucide-react";
 import { PxPanel, PxDiamond, PxHeader } from "@/components/game3d/pixel";
 import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/components/game3d/RiftScreen";
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
@@ -32,6 +32,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { assetPath } from "@/lib/asset-path";
+import { requestImmersive } from "./ImmersiveManager";
 import { usePointerCoarse } from "@/game3d/capability";
 
 export
@@ -290,6 +291,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
   const setScreen = useRiftStore((s) => s.setScreen);
   const openSettings = useRiftStore((s) => s.openSettings);
   const [seedCopied, setSeedCopied] = useState(false);
+  const [rotationRequested, setRotationRequested] = useState(false);
   const [editingSeed, setEditingSeed] = useState(false);
   const isTouch = useIsTouch();
   const [legal, setLegal] = useState<null | "terms" | "privacy">(null);
@@ -332,7 +334,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
     { label: "Vault", icon: ICON.chest(), act: () => setScreen("reliquary") },
     { label: "Runes", icon: RELIC.amulet(), act: () => setScreen("arcanum") },
     { label: "Codex", icon: RELIC.grimoire(), act: () => setScreen("codex") },
-    {label:"Trials",icon:RELIC.crown(),act:()=>ui.trials()},
+    { label: "Trials", icon: RELIC.crown(), act: () => { void requestImmersive(); ui.trials(); } },
   ];
   return (
     <motion.main
@@ -387,6 +389,15 @@ function MenuContent({ onParty }: { onParty: () => void }) {
         </div>
       </header>
       <div className="citadel-center">
+        {isTouch && meta.settings.autoImmersive && (
+          <button className="landscape-prompt" onClick={() => {
+            setRotationRequested(true);
+            void requestImmersive();
+          }}>
+            <Smartphone aria-hidden size={18} />
+            {rotationRequested ? "Turn your device sideways" : "Switch to landscape"}
+          </button>
+        )}
         <div className="citadel-title">
           <div className="astral-mark" aria-hidden>
             <i />
@@ -396,7 +407,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
           <h2>Archmage</h2>
           <div className="subtitle">Riftbound</div>
         </div>
-        <div className="entry">
+        <div className="entry" onClickCapture={() => void requestImmersive()}>
           <button
             className="rift-call solo"
             onMouseEnter={hover}
@@ -527,6 +538,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
           <button
             className="rift-call solo"
             onClick={() => {
+              void requestImmersive();
               setLesson(false);
               sfx.resume();
               ui.onTutorial(seed);
@@ -1630,7 +1642,7 @@ export function SettingsModal() {
                 <ToggleRow label="One-thumb casting" hint="Cast toward your move stick's direction" checked={st.tapToCast} onChange={v => apply({ tapToCast: v })} />
                 <ToggleRow label="Haptic cues" hint="A pulse when spells ready, hits land, tyrants arrive" checked={st.haptics} onChange={v => apply({ haptics: v })} />
                 <ToggleRow label="Resume countdown" hint="A 3-2-1 breath before the rift moves again" checked={st.resumeCountdown} onChange={v => apply({ resumeCountdown: v })} />
-                <ToggleRow label="Auto immersive" hint="Touch devices snap to fullscreen landscape" checked={st.autoImmersive} onChange={v => apply({ autoImmersive: v })} />
+                <ToggleRow label="Auto immersive" hint="Prefer fullscreen landscape on touch devices" checked={st.autoImmersive} onChange={v => apply({ autoImmersive: v })} />
               </div>
             )}
             {nav === "controls" && (
