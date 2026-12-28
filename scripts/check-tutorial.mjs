@@ -38,6 +38,11 @@ async function exercise(touch) {
   const waitFor = (label) =>
     page.locator(".field-lesson").getByText(label, { exact: true }).waitFor();
   const resize = async (width, height) => {
+    // Mobile combat enters fullscreen on a user gesture. Chromium refuses
+    // Browser.setWindowBounds until the document has left fullscreen.
+    await page.evaluate(async () => {
+      if (document.fullscreenElement) await document.exitFullscreen();
+    });
     await page.setViewportSize({ width, height });
     await page.evaluate(
       () =>
