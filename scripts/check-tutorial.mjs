@@ -70,6 +70,27 @@ async function exercise(touch) {
     });
     assert.deepEqual(issues, [], `title at ${w}×${h}: ${issues}`);
   }
+  // Exercise the compact menu at the smallest width before starting combat.
+  const decodeArt = async (selector) => {
+    const count = await page.locator(selector).evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => image.decode()));
+      return images.length;
+    });
+    assert.ok(count > 0, `No artwork found for ${selector}`);
+  };
+  await decodeArt(".profile-icon img, .library img");
+  assert.ok(await page.getByRole("progressbar", { name: "Level progress" }).isVisible());
+  await button("Codex").click();
+  const codex = page.getByRole("dialog", { name: "The Codex" });
+  await codex.waitFor();
+  const title = codex.getByRole("heading", { name: "The Codex" });
+  assert.ok(await title.evaluate((el) => el.scrollWidth <= el.clientWidth), "Codex heading clipped");
+  await decodeArt(".codex-list img");
+  await codex.getByLabel("Codex section", { exact: true }).selectOption("spells");
+  await codex.getByText("Aether", { exact: true }).first().waitFor();
+  await decodeArt(".codex-list .school-emblem img");
+  await button("Back to the gate").click();
+  await codex.waitFor({ state: "hidden" });
   await button("Tutorial").click();
   await button("Start tutorial").waitFor();
   await resize(...(touch ? [844, 390] : [1280, 720]));

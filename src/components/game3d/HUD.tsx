@@ -483,15 +483,15 @@ export function HUD({
       <div data-hud-vitals className="safe-t safe-x absolute left-3 top-3 w-[228px] sm:left-5 sm:top-5 sm:w-[290px] lg:w-[318px]">
         <div className="px-panel px-corners flex items-center gap-2.5 px-2.5 py-1.5 sm:py-2">
           {/* octagonal gold portrait + hanging hex crest */}
-          <span aria-hidden className="relative block size-16 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[2px] shadow-[0_0_18px_rgba(217,164,65,0.35)] sm:size-[72px]">
+          <span aria-hidden className="vital-avatar relative block size-16 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[2px] shadow-[0_0_18px_rgba(217,164,65,0.35)] sm:size-[72px]">
             <span className="relative block size-full [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-[#1e1430]">
               {/* violet rim-light behind the bust — lifts the dark pixel art */}
               <span aria-hidden className="absolute inset-0" style={{ clipPath: "polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)", background: "radial-gradient(circle at 50% 34%, rgba(199,125,255,0.42), rgba(30,20,48,0) 72%)" }} />
-              <img ref={portrait} src={PORTRAIT_STORMCALLER()} alt="" width={72} height={72} draggable={false} className="relative size-full object-cover [image-rendering:pixelated]" style={{ filter: "brightness(1.16) saturate(1.1)" }} />
+              <img ref={portrait} src={PORTRAIT_STORMCALLER()} alt="" width={72} height={72} draggable={false} className="relative size-full object-cover" />
             </span>
           </span>
           {/* hexagonal class crest, hung under the portrait */}
-          <span aria-hidden className="absolute -bottom-[8px] left-[30px] block size-[13px] [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[1.5px] shadow-[0_0_8px_rgba(217,164,65,0.7)] sm:left-[36px]">
+          <span aria-hidden className="vital-crest absolute -bottom-[8px] left-[30px] block size-[13px] [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-gradient-to-b from-[#f0c060] to-[#b8822e] p-[1.5px] shadow-[0_0_8px_rgba(217,164,65,0.7)] sm:left-[36px]">
             <span className="flex size-full items-center justify-center [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)] bg-[#241740]">
               <svg viewBox="0 0 24 24" className="size-2 text-[#c9a0ff]"><path d="M13 2 L4.5 13.5 L11 13.5 L9.5 22 L19.5 9.5 L12.5 9.5 Z" fill="currentColor" /></svg>
             </span>
@@ -499,44 +499,44 @@ export function HUD({
           <span className="min-w-0 flex-1">
             {/* nameplate — class identity + lifetime level */}
             <span className="flex items-baseline justify-between gap-2">
-              <span className="font-display truncate text-[13px] font-bold text-[#f2e8c9] sm:text-[15px]">Archmage</span>
-              <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c060]">
+              <span className="vital-name font-display truncate text-[13px] font-bold text-[#f2e8c9] sm:text-[15px]">Archmage</span>
+              <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c060]">
                 <span aria-hidden className="inline-block size-[5px] rotate-45 bg-[#f0c060]" />
                 Lv. {level}
               </span>
             </span>
-            {/* HP — pixel heart socket, crimson-magenta fill */}
+            {/* HP — shield socket, crimson-magenta fill */}
             <span className="mt-1 flex items-center gap-1.5 sm:mt-1.5">
               <span className="px-socket size-5! overflow-hidden sm:size-[22px]!">
-                <img src={ICON.heart()} alt="" width={16} height={16} draggable={false} className="size-4 [image-rendering:pixelated]" />
+                <img src={ICON.heart()} alt="" width={16} height={16} draggable={false} className="size-4 object-contain" />
               </span>
-              <span className="px-bar relative h-3 flex-1">
+              <span className="px-bar flex-1">
                 <span ref={hpFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "100%", background: "linear-gradient(90deg,#e02040,#ff5a7a)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">HP</span>
-                <span ref={hpText} className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-extrabold tabular-nums text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">100 / 100</span>
+                <span aria-hidden className="vital-text">HP</span>
+                <span ref={hpText} className="vital-text">100 / 100</span>
               </span>
             </span>
-            {/* AETHER — pixel flask socket, violet fill */}
+            {/* AETHER — mana crystal, blue fill */}
             <span className="mt-1 flex items-center gap-1.5">
               <span className="px-socket size-5! overflow-hidden sm:size-[22px]!" style={{ boxShadow: "inset 0 0 0 1px rgba(166,107,240,0.45)" }}>
-                <img src={ICON.flask()} alt="" width={16} height={16} draggable={false} className="size-4 [image-rendering:pixelated]" />
+                <img src={ICON.flask()} alt="" width={16} height={16} draggable={false} className="size-4 object-contain" />
               </span>
-              <span className="px-bar relative h-3 flex-1">
+              <span className="px-bar flex-1">
                 <span ref={aeFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "100%", background: "linear-gradient(90deg,#2666ed,#73cfff)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">Aether</span>
-                <span ref={aeText} className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-extrabold tabular-nums text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">100 / 100</span>
+                <span aria-hidden className="vital-text">Aether</span>
+                <span ref={aeText} className="vital-text">100 / 100</span>
               </span>
             </span>
             {/* SURGE — bolt socket, amber fill + numeric % (tinted track so
                 the empty meter still reads as a meter) */}
             <span className="mt-1 flex items-center gap-1.5">
               <span className="px-socket size-5! sm:size-[22px]!">
-                <svg viewBox="0 0 24 24" className="size-3"><path d="M13 2 L4.5 13.5 L11 13.5 L9.5 22 L19.5 9.5 L12.5 9.5 Z" fill="#f5a623" /></svg>
+                <img src={ICON.surge()} alt="" width={18} height={18} draggable={false} />
               </span>
-              <span className="px-bar relative h-3 flex-1" style={{ borderColor: "rgba(232,148,10,0.5)", background: "linear-gradient(90deg, rgba(232,148,10,0.16), rgba(255,210,74,0.07))" }}>
+              <span className="px-bar flex-1" style={{ borderColor: "rgba(232,148,10,0.5)", background: "linear-gradient(90deg, rgba(232,148,10,0.16), rgba(255,210,74,0.07))" }}>
                 <span ref={surgeFill} className="px-bar-fill absolute inset-y-0 left-0" style={{ width: "0%", background: "linear-gradient(90deg,#e8940a,#ffd24a)" }} />
-                <span aria-hidden className="absolute inset-y-0 left-1.5 flex items-center text-[7px] font-black uppercase tracking-[0.16em] text-[#ffe9ad]/90 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]">Surge</span>
-                <span ref={surgePct} className="absolute inset-0 flex items-center justify-end pr-1 text-[9px] font-extrabold tabular-nums text-[#ffe9ad] [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">0%</span>
+                <span aria-hidden className="vital-text">Surge</span>
+                <span ref={surgePct} className="vital-text">0%</span>
               </span>
             </span>
             {/* rift mercy strip — gold rite, lives inside the panel */}
@@ -643,7 +643,7 @@ export function HUD({
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-2">
           <div className="px-panel flex flex-col items-center gap-0.5 px-1.5 py-1" style={{ borderColor: "rgba(166,107,240,0.55)" }}>
             <span className="flex w-full items-center gap-1.5">
-              <img src={ICON.crystal()} alt="" width={16} height={16} draggable={false} className="size-4 shrink-0 [image-rendering:pixelated] [filter:drop-shadow(0_0_5px_#a66bf0)]" />
+              <img src={ICON.crystal()} alt="" width={16} height={16} draggable={false} className="size-4 shrink-0 object-contain" />
               <span ref={glyphText} className="min-w-0 flex-1 truncate text-[13px] font-black tabular-nums leading-none text-[#e8ddff]">0</span>
             </span>
             <span className="text-[7.5px] font-black uppercase tracking-[0.18em] text-[#c9a0ff]">Glyphs</span>

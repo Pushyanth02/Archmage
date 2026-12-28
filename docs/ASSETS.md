@@ -10,7 +10,9 @@ The [manifest](../public/assets/manifests/assets.json) records provenance and fi
 
 | Creator and source | In-game use |
 |---|---|
-| Counterplay Games · [OpenDuelyst](https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units) · [license](https://github.com/open-duelyst/duelyst/blob/df697549cad25dae6f7a2a863989e2e380841a5b/LICENSE) | 40 sets of frames repacked from PNG and plist. The Codex portraits use their idle frames. |
+| Counterplay Games · [OpenDuelyst](https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/units) · [license](https://github.com/open-duelyst/duelyst/blob/df697549cad25dae6f7a2a863989e2e380841a5b/LICENSE) | 40 sets of frames repacked from PNG and plist. The Codex enemy portraits use their idle frames. |
+| Counterplay Games · [OpenDuelyst profiles](https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources/profile_icons) | Six 200 px class avatars, stored as PNG. |
+| Counterplay Games · [OpenDuelyst interface art](https://github.com/open-duelyst/duelyst/tree/df697549cad25dae6f7a2a863989e2e380841a5b/app/resources) | 23 icons for spell schools, actions, vitals, currencies and collections. The manifest lists each original file and the selected frame for sprite sheets. Archmage applies its own school colors and octagonal borders in the Codex. |
 | Kay Lousberg · [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) | Mage, staff and animation clips from the creator’s repository |
 | Kenney · [Graveyard Kit](https://opengameart.org/content/graveyard-kit) | Seven obstacles along the new routes |
 | Kronbits · [Particle Pack](https://kronbits.itch.io/particle-pack) | Flare, glow and rays |

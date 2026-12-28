@@ -25,7 +25,7 @@ import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
 import { profile } from "@/game3d/bestiary";
 const tactics = {chaser:"Kite in a wide arc.",tank:"Keep its slow strikes at range.",fast:"Aim ahead of its path.",flyer:"Keep moving. Terrain offers no protection.",ranged:"Sidestep the charge ring.",charger:"Move sideways when the dash locks.",healer:"Focus the healer before its allies.",bomber:"Leave the blast circle at the first flash.",orbit:"Cut across the orbit to dodge bolts."};
-import { ACTS, computeBonuses, RELIQUARY, RELIQUARY_MAX_LEVEL, reliquaryCost, SPELL_ORDER, ALL_PAIRS, comboKey, COMBOS, SPELLS, ELITE_ORDER, ELITE_DEFS, ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, CHANGELOG, GAME_VERSION, MERCY_MAX_TIER, mercyTierBase, VICTORY_WAVE, TERRAINS, PALETTE_IDS, PALETTE_LABELS, elementColor, elementGlow, DEFAULT_SETTINGS, type ReliquaryKey, type GameSettings } from "@/game3d/content";
+import { ACTS, computeBonuses, RELIQUARY, RELIQUARY_MAX_LEVEL, reliquaryCost, SPELL_ORDER, ALL_PAIRS, comboKey, COMBOS, SPELLS, ELITE_ORDER, ELITE_DEFS, ENEMY_ORDER, ENEMY_DEFS, BOSS_DEFS, CHANGELOG, GAME_VERSION, MERCY_MAX_TIER, mercyTierBase, VICTORY_WAVE, TERRAINS, PALETTE_IDS, PALETTE_LABELS, elementColor, elementGlow, DEFAULT_SETTINGS, type ElementId, type ReliquaryKey, type GameSettings } from "@/game3d/content";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -363,10 +363,11 @@ function MenuContent({ onParty }: { onParty: () => void }) {
           </div>
           <div>
             <b>Archmage</b>
-            <span>
-              Level {level}{" "}
-              <progress value={xpPct} max="100" aria-label="Level progress" />
+            <span className="profile-stats">
+              Level {level}
+              <small>{Math.floor(xpPct)}% XP</small>
             </span>
+            <progress value={xpPct} max="100" aria-label="Level progress" />
           </div>
         </div>
         <div className="tools">
@@ -547,7 +548,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
 /*  LEGAL — Terms of Service / Privacy Policy                          */
 /* ------------------------------------------------------------------ */
 const LEGAL_UPDATED = "2026-12-10";
-const LEGAL_TERMS: [string, string][] = [["The game", "ARCHMAGE: RIFTBOUND is a free roguelite that runs entirely in your browser. It is provided as-is, for enjoyment, without warranty of any kind."], ["Your progress", "The game has no accounts. Progress, unlocks and settings live in your browser's local storage — clearing browser data erases them. Use Settings → Data to export a backup file."], ["Seeds and fair play", "Every run is deterministic per seed. Sharing seeds is encouraged; exploiting bugs is between you and the rift."], ["The art and the code", "The game's code and v3.1 pixel art are by The Last Archmage. The terrain decor and particles come from open-source art packs, credited in full in the in-game Codex."], ["Changes", "The game and these terms may change between versions; the in-game Codex carries the changelog."], ["Contact", "File issues at the source repository: github.com/Pushyanth02/Archmage."]];
+const LEGAL_TERMS: [string, string][] = [["The game", "ARCHMAGE: RIFTBOUND is a free roguelite that runs entirely in your browser. It is provided as-is, for enjoyment, without warranty of any kind."], ["Your progress", "The game has no accounts. Progress, unlocks and settings live in your browser's local storage — clearing browser data erases them. Use Settings → Data to export a backup file."], ["Seeds and fair play", "Every run is deterministic per seed. Sharing seeds is encouraged; exploiting bugs is between you and the rift."], ["The art and the code", "Archmage combines original work with open-source art. See Credits in the Codex for the artists and licenses."], ["Changes", "The game and these terms may change between versions; the in-game Codex carries the changelog."], ["Contact", "File issues at the source repository: github.com/Pushyanth02/Archmage."]];
 const LEGAL_PRIVACY: [string, string][] = [["What we collect", "Nothing. No accounts, no analytics, no advertising, no cookies, no tracking pixels. The game cannot identify you."], ["What stays on your device", "Progress and settings are written to your browser's local storage. They stay on your device. Online rooms share your chosen mage name, controls, battlefield video, game audio and party status with the host or invited players. Clearing your browser data deletes them."], ["The crash snapshot", "If the game breaks, it offers to copy a diagnostic snapshot (seed, settings, version) to your clipboard. It is never uploaded anywhere."], ["Third parties", "The site host receives ordinary web requests. Opening a room connects to a PeerJS signaling service and WebRTC connectivity services. Peers and those services may receive network addresses. The room captures only the game canvas and game audio."], ["Children", "No data is collected from anyone, of any age."], ["Changes", "This policy may change between versions; material changes will be noted in the in-game changelog."], ["Contact", "github.com/Pushyanth02/Archmage — issues."]];
 function LegalDialog({ which, onClose, onSwitch }: { which: null | "terms" | "privacy"; onClose: () => void; onSwitch: (w: "terms" | "privacy") => void }) {
   const isTerms = which === "terms";
@@ -907,13 +908,22 @@ const CODEX_TABS: TabDef[] = [
 ];
 /** The six playable classes — name, element voice and epithet. */
 const CLASSES = [
-  { id: "stormcaller", name: "Stormcaller", epithet: "Voice of the Rift", el: "lightning", bio: "The tempest-cloaked savant — the brand mage every run begins as." },
+  { id: "stormcaller", name: "Stormcaller", epithet: "Voice of the Rift", el: "lightning", bio: "You start each run as a Stormcaller. Chain lightning between nearby foes." },
   { id: "pyromancer", name: "Pyromancer", epithet: "Keeper of the Pyre", el: "fire", bio: "Fire given focus — ember volleys that bloom into falling stars." },
   { id: "cryomancer", name: "Cryomancer", epithet: "Warden of Frost", el: "ice", bio: "The frozen archive — shards that slow everything they touch." },
   { id: "voidweaver", name: "Voidweaver", epithet: "the Null Choir", el: "void", bio: "Stitches the rift's silence into lances of unlight." },
   { id: "aethermancer", name: "Aethermancer", epithet: "the Looming Star", el: "arcane", bio: "Bends raw aether into arcs that seek on their own." },
   { id: "chronomancer", name: "Chronomancer", epithet: "the Hour Thief", el: "time", bio: "Trades seconds for distance — every blink a stolen moment." },
-];
+] as const;
+
+function SchoolEmblem({ element, size = 22 }: { element: ElementId; size?: number }) {
+  return (
+    <span className="school-emblem" style={{ width: size, height: size, color: elementColor(element) }} aria-hidden>
+      <img src={elementIcon(element)} alt="" width={size} height={size} draggable={false} />
+    </span>
+  );
+}
+
 function CodexScreen() {
   const screen = useRiftStore(s => s.screen);
   return <AnimatePresence>{screen === "codex" && <CodexContent key="codex" />}</AnimatePresence>;
@@ -928,7 +938,9 @@ function CodexContent() {
   const q = query.trim().toLowerCase();
   const match = (...fields: string[]) => q === "" || fields.some(f => f.toLowerCase().includes(q));
 
-  /* discovery progress — one bar per tab family */
+  const matchedClasses = CLASSES.filter(c => match(c.name, c.epithet, c.bio, c.el));
+
+  /* Discovery across all sections. */
   const seenEnemies = ENEMY_ORDER.filter(t => meta.seenEnemies.includes(t));
   const seenBosses = BOSS_DEFS.filter(b => meta.seenBosses.includes(b.id));
   const seenSpells = SPELL_ORDER.filter(id => meta.seenSpells.includes(id));
@@ -936,62 +948,64 @@ function CodexContent() {
   const discoveredTotal = seenEnemies.length + seenBosses.length + seenSpells.length + wovenCombos.length;
   const discoverableTotal = ENEMY_ORDER.length + BOSS_DEFS.length + SPELL_ORDER.length + ALL_PAIRS.length;
 
+  const changeSection = (next: string) => {
+    sfx.hover();
+    setTab(next);
+    setQuery("");
+  };
+  const searchable = tab !== "controls" && tab !== "credits";
+  const discovery = Math.round(100 * discoveredTotal / discoverableTotal);
+
   return (
     <ScreenShell
       title="The Codex"
-      subtitle={`Discovery ${discoveredTotal} / ${discoverableTotal} · how to play · what changed`}
       onClose={close}
-      right={<CurrencyCluster shards={meta.shards} score={meta.bestScore} />}
+      right={<div className="hidden sm:block"><CurrencyCluster shards={meta.shards} score={meta.bestScore} /></div>}
     >
-      {/* search + tabs */}
-      <div className="flex flex-shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
-        <label className="rn-search">
-          <svg viewBox="0 0 16 16" width="13" height="13" shapeRendering="crispEdges" aria-hidden>
-            <circle cx="6.5" cy="6.5" r="4" fill="none" stroke="#9E93B5" strokeWidth="1.6" />
-            <path d="M10 10 L14 14" stroke="#9E93B5" strokeWidth="1.8" />
-          </svg>
-          <input
-            type="search"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Search the codex…"
-            aria-label="Search the codex"
-          />
-        </label>
-        <div className="min-w-0 flex-1" />
-        <div className="flex items-center gap-1.5 overflow-x-auto">
-          <TabStrip tabs={CODEX_TABS} active={tab} onChange={t => { sfx.hover(); setTab(t); }} ariaLabel="Codex sections" />
-        </div>
+      <div className="codex-tools">
+        <select aria-label="Codex section" value={tab} onChange={e => changeSection(e.target.value)}>
+          {CODEX_TABS.map(section => <option key={section.id} value={section.id}>{section.label}</option>)}
+        </select>
+        <TabStrip tabs={CODEX_TABS} active={tab} onChange={changeSection} ariaLabel="Codex sections" />
+        {searchable && (
+          <label className="rn-search">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+              <circle cx="6.5" cy="6.5" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M10 10 L14 14" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+            <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+              placeholder="Search…" aria-label="Search the codex" />
+          </label>
+        )}
       </div>
-      {/* the discovery progress bar */}
-      <div className="flex flex-shrink-0 items-center gap-3 px-1" aria-label={`Discovery progress ${discoveredTotal} of ${discoverableTotal}`}>
-        <span className="rn-label shrink-0">Discovery</span>
-        <span className="h-1.5 flex-1 overflow-hidden rounded-[3px] border border-[#3D3152] bg-[#140E1D]">
-          <span className="block h-full rounded-[2px] bg-[#58D6C2] transition-[width] duration-300" style={{ width: `${(discoveredTotal / discoverableTotal) * 100}%` }} />
-        </span>
-        <span className="shrink-0 font-mono text-[10px] font-bold tabular-nums text-[#58D6C2]">{Math.round((discoveredTotal / discoverableTotal) * 100)}%</span>
+      <div className="codex-progress">
+        <span>Discovery</span>
+        <strong>{discoveredTotal} / {discoverableTotal}</strong>
+        <progress aria-label="Codex discovery" value={discoveredTotal} max={discoverableTotal} />
+        <strong>{discovery}%</strong>
       </div>
 
       {tab === "classes" && (
-        <div className="rn-scroll">
-          <div className="grid grid-cols-1 gap-2 pb-2 sm:grid-cols-2 xl:grid-cols-3">
-            {CLASSES.filter(c => match(c.name, c.epithet, c.bio)).map(c => (
+        <div className="rn-scroll codex-list">
+          <div className="codex-grid">
+            {!matchedClasses.length && <p>No classes match your search.</p>}
+            {matchedClasses.map(c => (
               <div key={c.id} className="rn-tile" style={{ cursor: "default" }}>
                 <div className="flex items-center gap-3">
                   <span className="relative block size-16 shrink-0 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-gradient-to-b from-[#D9BA72] to-[#9E854F] p-[2px]">
                     <span className="block size-full [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)] bg-[#241C33]">
-                      <img src={PORTRAIT.class(c.id)} alt="" width={56} height={56} draggable={false} className={cn(PIXELATED, "size-full object-cover")} />
+                      <img src={PORTRAIT.class(c.id)} alt="" width={56} height={56} draggable={false} className="size-full object-cover" />
                     </span>
                   </span>
                   <div className="min-w-0">
                     <h3 className="font-display truncate text-base font-bold text-[#EFEAF7]">{c.name}</h3>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: elementColor(c.el) }}>{c.epithet}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: elementColor(c.el) }}>{c.epithet}</p>
                   </div>
                 </div>
-                <p className="text-[11px] leading-relaxed text-white/50">{c.bio}</p>
+                <p className="text-sm leading-relaxed text-[#cbd8eb]">{c.bio}</p>
                 <div className="flex items-center gap-2 border-t border-[#3D3152]/50 pt-2">
-                  <img src={elementIcon(c.el)} alt="" width={18} height={18} draggable={false} className={cn(PIXELATED, "size-[18px]")} />
-                  <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: elementColor(c.el) }}>{c.el} school</span>
+                  <SchoolEmblem element={c.el} />
+                  <span className="text-xs font-bold uppercase tracking-wider" style={{ color: elementColor(c.el) }}>{c.el} school</span>
                 </div>
               </div>
             ))}
@@ -999,11 +1013,11 @@ function CodexContent() {
         </div>
       )}
       {tab === "spells" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           {SPELL_ORDER.filter(id => match(SPELLS[id]?.name ?? id, id)).length === 0 ? (
-            <p className="px-1 py-8 text-center text-[11px] italic text-white/35">No spells match that word.</p>
+            <p className="px-1 py-8 text-center text-[11px] italic text-[#acbdd5]">No spells match that word.</p>
           ) : (
-            <div className="grid grid-cols-1 gap-2 pb-2 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="codex-grid">
               {SPELL_ORDER.filter(id => match(SPELLS[id]?.name ?? id, id)).map(id => {
                 const s = SPELLS[id as keyof typeof SPELLS];
                 const known = meta.seenSpells.includes(id);
@@ -1011,23 +1025,23 @@ function CodexContent() {
                   <div key={id} className="rn-tile" data-locked={!known} style={{ cursor: "default" }}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-3">
-                        <img src={elementIcon(id)} alt="" width={38} height={38} draggable={false} className={cn(PIXELATED, "h-[38px] w-[38px] shrink-0")} style={{ filter: `drop-shadow(0 0 8px ${s.color}aa)` }} />
+                        <SchoolEmblem element={id} size={42} />
                         <div className="min-w-0">
                           <h3 className="font-display truncate text-base font-bold leading-tight text-[#EFEAF7]">{s.name}</h3>
-                          <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ color: s.color }}>{s.tagline}</p>
+                          <p className="mt-0.5 truncate text-xs font-semibold uppercase tracking-wider" style={{ color: s.color }}>{s.tagline}</p>
                         </div>
                       </div>
                       {known ? (
-                        <span className="shrink-0 rounded-full border border-[#58D6C2]/40 bg-[#58D6C2]/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-[0.15em] text-[#58D6C2]">Bound</span>
+                        <span className="shrink-0 rounded-full border border-[#58D6C2]/40 bg-[#58D6C2]/10 px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#58D6C2]">Bound</span>
                       ) : (
-                        <span className="shrink-0 rounded-full border border-[#3D3152] px-2 py-0.5 text-[8px] font-black uppercase tracking-[0.15em] text-white/30">Unbound</span>
+                        <span className="shrink-0 rounded-full border border-[#3D3152] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#acbdd5]">Unbound</span>
                       )}
                     </div>
-                    <p className="flex-1 text-xs leading-relaxed text-white/50">{s.desc}</p>
+                    <p className="flex-1 text-sm leading-relaxed text-[#cbd8eb]">{s.desc}</p>
                     <div className="grid grid-cols-3 gap-2 border-t border-[#3D3152]/50 pt-2 text-center">
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">Aether</div><div className="font-mono text-sm font-bold tabular-nums" style={{ color: s.color }}>{s.manaCost}</div></div>
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">Cooldown</div><div className="font-mono text-sm font-bold tabular-nums text-white/80">{s.cooldown}s</div></div>
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">Damage</div><div className="font-mono text-sm font-bold tabular-nums text-white/80">{s.baseDamage > 0 ? s.baseDamage : "—"}</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">Aether</div><div className="font-mono text-sm font-bold tabular-nums" style={{ color: s.color }}>{s.manaCost}</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">Cooldown</div><div className="font-mono text-sm font-bold tabular-nums text-white/80">{s.cooldown}s</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">Damage</div><div className="font-mono text-sm font-bold tabular-nums text-white/80">{s.baseDamage > 0 ? s.baseDamage : "—"}</div></div>
                     </div>
                   </div>
                 );
@@ -1037,13 +1051,13 @@ function CodexContent() {
         </div>
       )}
       {tab === "resonances" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="flex items-baseline justify-between pb-2">
             <SectionLabel>Elemental pairs — cast back to back to weave</SectionLabel>
-            <span className="font-mono text-xs tabular-nums text-white/60"><span className="font-bold text-[#A991F7]">{wovenCombos.length}</span> / {ALL_PAIRS.length} woven</span>
+            <span className="font-mono text-xs tabular-nums text-[#cbd8eb]"><span className="font-bold text-[#A991F7]">{wovenCombos.length}</span> / {ALL_PAIRS.length} woven</span>
           </div>
           <p className="mb-3 text-xs text-[#cfdbec]">Best wave {meta.bestWave} · Best score {meta.bestScore} · Recent discoveries {meta.combosFound.slice(-5).reverse().map(k=>COMBOS[k]?.name).filter(Boolean).join(" · ")||"—"}</p>
-          <div className="grid grid-cols-2 gap-2 pb-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2 pb-2 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {ALL_PAIRS.filter(([a, b]) => match(a, b, COMBOS[comboKey(a, b)]?.name ?? "")).map(([a, b]) => {
               const key = comboKey(a, b);
               const combo = COMBOS[key];
@@ -1051,21 +1065,21 @@ function CodexContent() {
               return (
                 <div key={key} className="rn-tile" data-locked={!woven} style={{ cursor: "default" }}>
                   <div className="flex items-center gap-1.5">
-                    <img src={elementIcon(a)} alt="" width={18} height={18} draggable={false} className={cn(PIXELATED, "size-[18px]")} />
-                    <span className="text-[9px] text-white/25">+</span>
-                    <img src={elementIcon(b)} alt="" width={18} height={18} draggable={false} className={cn(PIXELATED, "size-[18px]")} />
-                    {woven && <span className="ml-auto rounded-full border border-[#A991F7]/40 bg-[#A991F7]/10 px-1.5 py-px text-[8px] font-black uppercase text-[#E8D6FF]">Woven</span>}
+                    <SchoolEmblem element={a} />
+                    <span className="text-[11px] text-white/25">+</span>
+                    <SchoolEmblem element={b} />
+                    {woven && <span className="ml-auto rounded-full border border-[#A991F7]/40 bg-[#A991F7]/10 px-1.5 py-px text-[11px] font-black uppercase text-[#E8D6FF]">Woven</span>}
                   </div>
                   {combo ? (
                     woven ? (
                       <>
                         <div className="text-xs font-bold leading-tight text-white/90">{combo.name}</div>
-                        <p className="text-[10px] leading-snug text-white/40">{combo.lore}</p>
+                        <p className="text-xs leading-snug text-[#acbdd5]">{combo.lore}</p>
                       </>
                     ) : (
                       <>
                         <div className="text-xs font-bold leading-tight text-white/45">{a} + {b}</div>
-                        <p className="text-[10px] leading-snug text-white/30">Weave this pair in the rift to record its name and lore.</p>
+                        <p className="text-xs leading-snug text-[#acbdd5]">Weave this pair in the rift to record its name and lore.</p>
                       </>
                     )
                   ) : null}
@@ -1076,7 +1090,7 @@ function CodexContent() {
         </div>
       )}
       {tab === "bestiary" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <p className="mb-3 text-xs text-[#bbd4ed]">Contracting ring · sidestep the shot. Bright lane · leave the charge path. Expanding circle · clear the slam radius.</p>
           {/* elite affixes */}
           <div className="flex shrink-0 flex-wrap items-center gap-2 pb-3">
@@ -1084,15 +1098,15 @@ function CodexContent() {
             {ELITE_ORDER.map(affix => {
               const e = ELITE_DEFS[affix];
               return (
-                <span className="flex items-center gap-1.5 rounded-full border border-[#3D3152] bg-[#140E1D]/60 px-2.5 py-1 text-[10px] text-white/55" key={affix}>
+                <span className="flex items-center gap-1.5 rounded-full border border-[#3D3152] bg-[#140E1D]/60 px-2.5 py-1 text-xs text-[#cbd8eb]" key={affix}>
                   <span className="size-2 rounded-full" style={{ backgroundColor: e.color, boxShadow: `0 0 6px ${e.color}` }} />
                   <span className="font-semibold uppercase tracking-wider" style={{ color: e.color }}>{e.name}</span>
-                  <span className="font-mono text-white/35 tabular-nums">×{e.hpMult}hp ×{e.spdMult}spd{e.resist > 0 ? ` ${Math.round(e.resist * 100)}%res` : ""}</span>
+                  <span className="font-mono text-[#acbdd5] tabular-nums">×{e.hpMult}hp ×{e.spdMult}spd{e.resist > 0 ? ` ${Math.round(e.resist * 100)}%res` : ""}</span>
                 </span>
               );
             })}
           </div>
-          <div className="grid grid-cols-1 gap-2 pb-2 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="codex-grid">
             {ENEMY_ORDER.filter(t => match(ENEMY_DEFS[t]?.name ?? t, t)).map(type => {
               const d = ENEMY_DEFS[type];
               const seen = meta.seenEnemies.includes(type);
@@ -1109,18 +1123,18 @@ function CodexContent() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <h3 className="truncate text-sm font-bold uppercase tracking-[0.15em] text-[#EFEAF7]">{seen ? d.name : "???"}</h3>
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">{d.brain} · {d.flying ? "flying" : "ground"}</p>
+                        <h3 className="truncate text-sm font-bold uppercase tracking-wider text-[#EFEAF7]">{seen ? d.name : "???"}</h3>
+                        <p className="text-xs uppercase tracking-wider text-[#acbdd5]">{d.brain} · {d.flying ? "flying" : "ground"}</p>
                       </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[9px] uppercase tabular-nums tracking-wider text-white/30">W{d.unlockWave}</span>
+                    <span className="shrink-0 font-mono text-[11px] uppercase tabular-nums tracking-wider text-[#acbdd5]">W{d.unlockWave}</span>
                   </div>
                   {seen && <p className="text-xs text-teal-100">{profile(type)?.hint ?? tactics[d.brain]}</p>}
                   {seen && (
                     <div className="grid grid-cols-3 gap-2 border-t border-[#3D3152]/50 pt-2 text-center">
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">HP</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.hp}</div></div>
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">DMG</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.damage}</div></div>
-                      <div><div className="text-[9px] uppercase tracking-wider text-white/30">SPD</div><div className="font-mono text-sm font-bold tabular-nums text-[#58D6C2]">{d.speed}</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">HP</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.hp}</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">DMG</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.damage}</div></div>
+                      <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">SPD</div><div className="font-mono text-sm font-bold tabular-nums text-[#58D6C2]">{d.speed}</div></div>
                     </div>
                   )}
                 </div>
@@ -1130,7 +1144,7 @@ function CodexContent() {
         </div>
       )}
       {tab === "tyrants" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="grid grid-cols-1 gap-3 pb-2 md:grid-cols-2">
             {BOSS_DEFS.filter(b => match(b.name, b.title, b.mechanics)).map((boss, i) => {
               const seen = meta.seenBosses.includes(boss.id);
@@ -1140,8 +1154,8 @@ function CodexContent() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <SectionLabel>Wave {10 * (i + 1)}</SectionLabel>
-                      <h3 className="mt-1 font-display text-xl font-bold" style={{ color: seen ? boss.color : "#4A3F61", textShadow: seen ? `0 0 18px ${boss.color}55` : undefined }}>{seen ? boss.name : "???"}</h3>
-                      <p className="text-xs italic text-white/50">{seen ? boss.title : "face it to record its name"}</p>
+                      <h3 className="mt-1 font-display text-xl font-bold" style={{ color: seen ? boss.color : "#adbed5", textShadow: seen ? `0 0 18px ${boss.color}55` : undefined }}>{seen ? boss.name : "???"}</h3>
+                      <p className="text-xs italic text-[#cbd8eb]">{seen ? boss.title : "face it to record its name"}</p>
                     </div>
                     {seen && previewId ? (
                       <img src={PREVIEW.boss(previewId)} alt="" width={72} height={72} draggable={false} className={cn(PIXELATED, "size-16 shrink-0")} style={{ filter: `drop-shadow(0 0 12px ${boss.color}66)` }} />
@@ -1151,7 +1165,7 @@ function CodexContent() {
                   </div>
                   {seen && (
                     <>
-                      <p className="text-xs leading-relaxed text-white/55">{boss.mechanics}</p>
+                      <p className="text-sm leading-relaxed text-[#cbd8eb]">{boss.mechanics}</p>
                       <div className="mt-1 flex gap-4 border-t border-[#3D3152]/50 pt-2 font-mono text-xs tabular-nums">
                         <span className="text-[#E96578]">HP {boss.hp}</span>
                         <span className="text-[#E96578]">DMG {boss.damage}</span>
@@ -1165,7 +1179,7 @@ function CodexContent() {
         </div>
       )}
       {tab === "biomes" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="grid grid-cols-1 gap-3 pb-2 sm:grid-cols-2 xl:grid-cols-3">
             {TERRAINS.filter(t => match(t.name, t.desc)).map(t => {
               const tile = assetPath(`/assets/v31/preview/biome_${t.id}.webp`);
@@ -1175,9 +1189,9 @@ function CodexContent() {
                   <span aria-hidden className="block overflow-hidden rounded-md border border-[#3D3152]" style={{ height: 96, backgroundImage: `url(${tile})`, backgroundSize: "96px 96px", imageRendering: "pixelated", backgroundRepeat: "repeat" }} />
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-[#EFEAF7]">{t.name}</h3>
-                    {t.isNew && <span className="shrink-0 rounded-full border border-[#A991F7]/40 bg-[#A991F7]/10 px-2 py-px text-[8px] font-black uppercase tracking-widest text-[#E8D6FF]">New</span>}
+                    {t.isNew && <span className="shrink-0 rounded-full border border-[#A991F7]/40 bg-[#A991F7]/10 px-2 py-px text-[11px] font-black uppercase tracking-widest text-[#E8D6FF]">New</span>}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-white/50">{t.desc}</p>
+                  <p className="text-sm leading-relaxed text-[#cbd8eb]">{t.desc}</p>
                 </div>
               );
             })}
@@ -1185,7 +1199,7 @@ function CodexContent() {
         </div>
       )}
       {tab === "controls" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="grid grid-cols-1 gap-3 pb-2 sm:grid-cols-2 lg:grid-cols-3">
             {isTouch ? (
               <>
@@ -1228,14 +1242,14 @@ function CodexContent() {
         </div>
       )}
       {tab === "changelog" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="flex flex-col gap-3 pb-2">
             {CHANGELOG.filter(entry => match(entry.name, `v${entry.version}`, ...entry.notes)).map(entry => (
               <article className="relative overflow-hidden rounded-xl border border-[#3D3152]/60 bg-[#1B1528]/90 p-5" key={entry.version}>
                 <header className="relative flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="rounded-full border border-[#D9BA72]/40 bg-[#D9BA72]/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.2em] tabular-nums text-[#D9BA72]">v{entry.version}</span>
+                  <span className="rounded-full border border-[#D9BA72]/40 bg-[#D9BA72]/10 px-2.5 py-1 font-mono text-xs font-black uppercase tracking-wider tabular-nums text-[#D9BA72]">v{entry.version}</span>
                   <h3 className="font-display text-lg font-bold leading-tight text-[#EFEAF7]">{entry.name}</h3>
-                  <span className="ml-auto font-mono text-[11px] tabular-nums text-white/40">{entry.date}</span>
+                  <span className="ml-auto font-mono text-[11px] tabular-nums text-[#acbdd5]">{entry.date}</span>
                 </header>
                 <ul className="relative mt-3 flex flex-col gap-1.5">
                   {entry.notes.map((note, i) => (
@@ -1252,9 +1266,9 @@ function CodexContent() {
         </div>
       )}
       {tab === "credits" && (
-        <div className="rn-scroll">
+        <div className="rn-scroll codex-list">
           <div className="flex flex-col gap-4 pb-2">
-            <p className="text-[12px] leading-relaxed text-[#BFB5D4]">The mage, the bestiary and the icons are our own v3.1 pixel library; the terrain decor and the particle effects come from generous open-source packs by Kenney and Kronbits, shared freely for game makers. The rest of the game is conjured in code.</p>
+            <p className="text-[12px] leading-relaxed text-[#BFB5D4]">Class portraits, spell emblems, collection icons and enemy sprites use OpenDuelyst artwork by Counterplay Games. Kenney and Kronbits provided scenery and particles.</p>
             <AssetAttributionList />
           </div>
         </div>
