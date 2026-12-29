@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { assetPath } from "../lib/asset-path";
 import { TERRAIN_IDS, SPELL_ORDER } from "./content";
 import { preloadV31, V31_COMBAT_SHEETS } from "./v31sheets";
-import { elementIcon, PREVIEW, ICON, RELIC, PORTRAIT, ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW } from "./palette";
+import { elementIcon, PREVIEW, ICON, RELIC, PORTRAIT, ENEMY_PREVIEW, BOSS_PREVIEW } from "./palette";
 
 /* v3.4.1 "The Tidying" follow-up — the ONE boot preload (plan §4 "no
    loading in between"): everything a session can possibly ask for is
@@ -121,16 +121,14 @@ function uiBitmapUrls(): string[] {
     urls.add(PORTRAIT.boss(b));
   }
   // Codex previews — the SAME id maps the Codex renders from (ENEMY_PREVIEW
-  // types → bare preview ids, BOSS_PREVIEW, CLASS_PREVIEW) so URLs match 1:1
+  // types → bare preview ids, BOSS_PREVIEW) so URLs match 1:1
   /* skip the "boss" row (ENEMY_ORDER excludes it — the bestiary renders
    * tyrants from BOSS_PREVIEW instead; the enemy_-prefixed file doesn't exist). */
   for (const [type, id] of Object.entries(ENEMY_PREVIEW)) if (id && type !== "boss") urls.add(PREVIEW.enemies(id));
   for (const id of Object.values(BOSS_PREVIEW)) urls.add(PREVIEW.boss(id));
-  for (const id of Object.values(CLASS_PREVIEW)) urls.add(PREVIEW.mage(id));
   for (const t of TERRAIN_IDS) urls.add(assetPath(`/assets/v31/preview/biome_${t}.webp`));
-  // menu chrome — the backdrop canvas + the Runes tab icon
+  // menu backdrop
   urls.add(assetPath("/assets/v31/menu-backdrop-clean.webp"));
-  urls.add(assetPath("/assets/v31/icons/school_vortex.png"));
   return [...urls];
 }
 

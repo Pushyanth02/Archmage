@@ -25,10 +25,7 @@ import { dailySeed } from "@/game3d/backup";
 import { useRiftStore } from "@/game3d/store";
 import {
   allowedElements,
-  controls,
-  descriptions,
   links,
-  modes,
   prefs,
   readPack,
   records,
@@ -44,40 +41,8 @@ import {
   type Slot,
 } from "@/game3d/trials";
 
-const catalog = {
-  en: {
-    name: "Trial hall",
-    run: "Expedition",
-    kit: "Loadout",
-    links: "Synergies",
-    history: "Field notes",
-    inputs: "Controls",
-    go: "Start run",
-    close: "Done",
-    daily: "Daily",
-    weekly: "Weekly",
-    best: "Local best",
-    target: "Practice target",
-    mode: "Mode",
-    rules: "No glyphs or discoveries are saved in special modes.",
-  },
-  es: {
-    name: "Sala de pruebas",
-    run: "Expedición",
-    kit: "Hechizos",
-    links: "Sinergias",
-    history: "Diario",
-    inputs: "Controles",
-    go: "Comenzar",
-    close: "Listo",
-    daily: "Diario",
-    weekly: "Semanal",
-    best: "Récord local",
-    target: "Objetivo",
-    mode: "Modo",
-    rules: "Los modos especiales no guardan glifos ni descubrimientos.",
-  },
-};
+import { catalog } from "@/game3d/trial-language";
+
 export function Trials({
   entry,
   engine,
@@ -117,6 +82,7 @@ export function Trials({
   const [binding, setBinding] = useState("");
   const [targetBoss, setTargetBoss] = useState("");
   const t = catalog[pref.language === "es" ? "es" : "en"];
+  const { modes, descriptions, controls } = t;
   const scores = records(slot);
   const update = (patch: Partial<typeof prefs>) => {
     const next = { ...pref, ...patch };
@@ -125,7 +91,7 @@ export function Trials({
     onBindings(next.keys);
     document.documentElement.style.fontSize = next.scale + "%";
     if (!savePrefs(next))
-      setMessage("Preferences will last for this session only.");
+      setMessage(t.session);
   };
   const targets = BOSS_DEFS.filter((b) => meta.seenBosses.includes(b.id));
   const changeMode = (mode: Mode) => {
@@ -157,10 +123,10 @@ export function Trials({
       if (file.size > 2048) throw Error();
       const pack = readPack(await file.text());
       setTrial((prev) => ({ ...prev, pack }));
-      setMessage("Pack verified");
+      setMessage(t.packOk);
     } catch {
       setTrial((prev) => ({ ...prev, pack: undefined }));
-      setMessage("Invalid pack. Use the format below, up to 2 KB.");
+      setMessage(t.packBad);
     }
   };
   const boss = targets.find((b) => b.id === trial.target);
@@ -179,6 +145,7 @@ export function Trials({
     >
       <DialogContent
         className="trial-panel"
+        lang={pref.language}
         onKeyDown={(ev) => {
           if (!binding) return;
           ev.preventDefault();
@@ -189,7 +156,7 @@ export function Trials({
             return;
           }
           if (!/^[a-z0-9 ]$/.test(key) || key === "m") {
-            setMessage("Choose a letter, number or Space. M is reserved.");
+            setMessage(t.reserved);
             return;
           }
           const keys = { ...pref.keys },
@@ -207,7 +174,7 @@ export function Trials({
           </DialogTitle>
           <DialogDescription className="mt-1 text-[#adbcda]">
             {paused
-              ? "Wave " + engine.wave + " · " + modes[trial.mode]
+              ? t.wave + " " + engine.wave + " · " + modes[trial.mode]
               : t.rules}
           </DialogDescription>
         </div>
@@ -222,7 +189,7 @@ export function Trials({
                 setBinding("");
               }}
             >
-              {t[k as keyof typeof t]}
+              {t[k as "run" | "kit" | "links" | "history" | "inputs"]}
             </button>
           ))}
         </div>
@@ -232,7 +199,7 @@ export function Trials({
               <label>
                 {t.mode}
                 <select
-                  aria-label="Trial mode"
+                  aria-label={t.trialMode}
                   value={trial.mode}
                   onChange={(ev) => changeMode(ev.target.value as Mode)}
                 >
@@ -260,7 +227,7 @@ export function Trials({
                     <label className="min-w-0 flex-1">
                       {t.target}
                       <select
-                        aria-label="Practice target"
+                        aria-label={t.practice}
                         value={trial.target}
                         onChange={(e) =>
                           setTrial({ ...trial, target: e.target.value })
@@ -287,20 +254,19 @@ export function Trials({
                         setTrial({ ...trial, assist: e.target.checked })
                       }
                     />{" "}
-                    Fateweaver · aim at the nearest enemy and cast the selected
-                    spell when ready.
+                    {t.assist}
                   </label>
                 </>
               )}
               {trial.mode === "rush" &&
                 (targets.length ? (
                   <label>
-                    First tyrant
+                    {t.first}
                     <select
                       value={targetBoss}
                       onChange={(e) => setTargetBoss(e.target.value)}
                     >
-                      <option value="">Discovery roster</option>
+                      <option value="">{t.roster}</option>
                       {targets.map((b) => (
                         <option key={b.id} value={b.id}>
                           {b.name}
@@ -309,17 +275,16 @@ export function Trials({
                     </select>
                   </label>
                 ) : (
-                  <p>Encounter a boss in Adventure to unlock Boss rush.</p>
+                  <p>{t.locked}</p>
                 ))}
               {trial.mode === "custom" && (
                 <>
                   <label>
-                    Load JSON rules
+                    {t.advanced}
                     <input type="file" accept=".json" onChange={read} />
                   </label>
                   <p>
-                    Multipliers range from 0.5 to 2. Only these fields are
-                    accepted.
+                    {t.multipliers}
                   </p>
                   <code>
                     {JSON.stringify(
@@ -364,8 +329,8 @@ export function Trials({
             <>
               <p>
                 {paused
-                  ? "Choose two slots to swap their spells and cooldowns."
-                  : "Choose a slot, then a spell. Choosing an equipped spell swaps the two slots."}
+                  ? t.swap
+                  : t.equip}
               </p>
               <div className="trial-grid">
                 {slots.slice(0, trial.mode === "single" ? 1 : 3).map((s, i) => {
@@ -379,9 +344,9 @@ export function Trials({
                       Slot {i + 1}
                       <br />
                       {v.parts.map((id) => SPELLS[id].name).join(" + ") ||
-                        "Empty"}
+                        t.empty}
                       <br />
-                      {v.mana.toFixed(1)} Aether ·{" "}
+                      {v.mana.toFixed(1)} {t.aether} ·{" "}
                       {(v.cd * (paused ? engine.player.cdMult : 1)).toFixed(2)}s
                     </button>
                   );
@@ -404,7 +369,7 @@ export function Trials({
                             setFocus(i);
                           }}
                         >
-                          Swap with {i + 1}
+                          {t.swapWith} {i + 1}
                         </button>
                       ),
                   )}
@@ -425,7 +390,7 @@ export function Trials({
                       />
                       {SPELLS[el].name}
                       <br />
-                      {SPELLS[el].manaCost} Aether · {SPELLS[el].cooldown}s
+                      {SPELLS[el].manaCost} {t.aether} · {SPELLS[el].cooldown}s
                     </button>
                   ))}
                 </div>
@@ -435,8 +400,7 @@ export function Trials({
           {tab === "links" && (
             <>
               <p>
-                One active bonus at a time. Combine Vault upgrades and tribute
-                boons. Switch for free while paused.
+                {t.bonus}
               </p>
               {links.map((link) => (
                 <button
@@ -459,15 +423,15 @@ export function Trials({
           {tab === "history" && (
             <>
               <p>
-                Contracting ring · shot or charge incoming. Move sideways.
+                {t.ring}
                 <br />
-                Bright lane · dash path. Step outside its edge.
+                {t.lane}
                 <br />
-                Blink · teal is clear, amber shortened, red blocked.
+                {t.blink}
               </p>
-              <b>Personal bests · slot {slot + 1}</b>
+              <b>{t.slot} {slot + 1}</b>
               <p>
-                Wave {meta.bestWave} · {meta.bestScore} points
+                {t.wave} {meta.bestWave} · {meta.bestScore} {t.points}
               </p>
               {Object.entries(scores).map(([key, v]) => (
                 <div key={key}>
@@ -476,11 +440,11 @@ export function Trials({
               ))}
               {paused && (
                 <>
-                  <b>Combat timeline</b>
+                  <b>{t.timeline}</b>
                   {engine.timeline.length ? (
                     engine.timeline.map((line, i) => <div key={i}>{line}</div>)
                   ) : (
-                    <p>No recent events.</p>
+                    <p>{t.events}</p>
                   )}
                 </>
               )}
@@ -489,7 +453,7 @@ export function Trials({
           {tab === "inputs" && (
             <>
               <label>
-                Trial hall language
+                {t.language}
                 <select
                   value={pref.language}
                   onChange={(e) => update({ language: e.target.value })}
@@ -504,7 +468,7 @@ export function Trials({
                   checked={pref.toggle}
                   onChange={(ev) => update({ toggle: ev.target.checked })}
                 />{" "}
-                Toggle cast instead of holding
+                {t.toggle}
               </label>
               <label>
                 <input
@@ -512,15 +476,15 @@ export function Trials({
                   checked={pref.preview}
                   onChange={(ev) => update({ preview: ev.target.checked })}
                 />{" "}
-                Blink range and landing preview
+                {t.preview}
               </label>
               {(
                 [
-                  ["deadzone", "Gamepad dead zone (%)", 5, 50],
-                  ["scale", "Text size (%)", 90, 125],
-                  ["cadence", "Narration interval (seconds, 0 off)", 0, 15],
-                  ["gap", "Touch button gap", 6, 18],
-                  ["inset", "Touch control inset", 8, 28],
+                  ["deadzone", t.deadzone, 5, 50],
+                  ["scale", t.scale, 90, 125],
+                  ["cadence", t.cadence, 0, 15],
+                  ["gap", t.gap, 6, 18],
+                  ["inset", t.inset, 8, 28],
                 ] as const
               ).map(([k, title, min, max]) => {
                 const mult = k === "deadzone" ? 100 : 1;
@@ -544,9 +508,9 @@ export function Trials({
                   <button key={id} onClick={() => setBinding(id)}>
                     {name} ·{" "}
                     {binding === id
-                      ? "Press key"
+                      ? t.key
                       : pref.keys[id] === " "
-                        ? "Space"
+                        ? t.space
                         : pref.keys[id].toUpperCase()}
                   </button>
                 ))}
@@ -564,12 +528,12 @@ export function Trials({
                         vignette: 0,
                         damageNumbers: false,
                       });
-                    setMessage("Reduced sensory settings enabled");
+                    setMessage(t.presetOk);
                   }}
                 >
-                  Reduced sensory preset
+                  {t.preset}
                 </button>
-                <button onClick={() => update(prefs)}>Reset controls</button>
+                <button onClick={() => update(prefs)}>{t.reset}</button>
               </div>
             </>
           )}

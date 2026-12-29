@@ -1244,7 +1244,7 @@ function CodexContent() {
             <ControlsPane title="Gamepad">
               <KeyRow keys={["LS"]} label="Move the Archmage" />
               <KeyRow keys={["RS"]} label="Aim the spell" />
-              <KeyRow keys={["RT"]} label={prefs.toggle ? "Toggle casting" : "Hold to keep casting"} />
+              <KeyRow keys={["RT"]} label={loadPrefs().toggle ? "Toggle casting" : "Hold to keep casting"} />
               <KeyRow keys={["LT"]} label="Volley — hold for bolts" />
               <KeyRow keys={["A"]} label="Blink step — brief immunity" />
               <KeyRow keys={["Y"]} label="Unleash the Surge when full" />

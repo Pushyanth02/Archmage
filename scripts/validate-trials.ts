@@ -1,3 +1,4 @@
+import { catalog } from "../src/game3d/trial-language";
 import assert from "node:assert/strict";
 import { RiftEngine } from "../src/game3d/engine";
 import { BOSS_DEFS, SPELLS, STARTER_SPELLS } from "../src/game3d/content";
@@ -214,3 +215,10 @@ assert.equal(practiceTarget("vorrac", [], [], ["vorrac"]), null);
 assert.equal(practiceTarget("vorrac", ["vorrac"], [], ["vorrac"]), "vorrac");
 assert.equal(practiceTarget("goblin", [], ["goblin"], []), "goblin");
 assert.equal(practiceTarget("unknown", ["unknown"], [], []), null);
+
+for (const key of [null, "modes", "descriptions", "controls"] as const) {
+  const en = key ? catalog.en[key] : catalog.en;
+  const es = key ? catalog.es[key] : catalog.es;
+  assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort());
+  assert.ok(Object.values(es).every(value => typeof value !== "string" || value.trim()));
+}

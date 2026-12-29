@@ -50,6 +50,15 @@ try {
   const before = await progress();
   await button("Trials").click();
   const mode = page.getByLabel("Trial mode", { exact: true });
+  await button("Controls").click();
+  await page.getByLabel("Trial hall language").selectOption("es");
+  await button("Expedición").click();
+  await page.getByLabel("Modo de prueba").selectOption("training");
+  await page.getByText(/Practica contra un enemigo/).waitFor();
+  assert.equal(await page.getByLabel("Objetivo de práctica").locator("option").count(), 35);
+  await button("Controles").click();
+  await page.getByLabel("Idioma de la sala de pruebas").selectOption("en");
+  await button("Expedition").click();
   await mode.selectOption("rush");
   assert.ok(await button("Start run").isDisabled());
   await mode.selectOption("custom");
