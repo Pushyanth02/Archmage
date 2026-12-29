@@ -12,3 +12,7 @@ Copy one row per device and build. Use a clean profile, keep old saves in test s
 Run the [browser suite](../scripts/README.md) against the candidate export. Supply PERF_REVISION with the served commit and SOAK_SECONDS=1800 for a sustained run. The timings include test automation overhead. HUD visibility approximates entry, not first input latency. Use the same browser, quality, resolution, GPU and test duration on both builds. Software GPU numbers are smoke tests only.
 
 Check the first cast, a dense wave, an act change and a boss wind-up on the camera edge. Record memory after five returns to the title. Investigate sustained growth or a p95 slowdown above 10%. Block release on lost saves, stalled controls, unintended damage or failed solo launch. Restore the prior artifact and verify a clean boot, a version 2 backup import in an inactive slot and offline cache refresh before retrying.
+
+## Latest development build
+
+[Playtest results for bc78153](PLAYTEST.md) include both timing comparisons, the browser coverage and hardware checks still needed.
