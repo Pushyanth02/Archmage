@@ -46,6 +46,7 @@ try {
   await page
     .locator('[aria-label^="Opening the rift"]')
     .waitFor({ state: "hidden" });
+  const bootMs = await page.evaluate(() => Math.round(performance.now()));
   const before = await progress();
   await button("Trials").click();
   const mode = page.getByLabel("Trial mode", { exact: true });
@@ -75,7 +76,9 @@ try {
   await target.selectOption("juggernaut");
   await page.getByLabel(/Fateweaver/).check();
   await button("Weekly").click();
-  await page.getByText(/v2-week-/).waitFor();
+  const week = page.getByText(/v2-week-/);
+  await week.waitFor();
+  const seed = (await week.innerText()).split(" ")[0];
   await screenshot("hall");
   await button("Loadout").first().click();
   const grid = page.locator(".trial-grid");
@@ -83,8 +86,10 @@ try {
   const initial = await first.innerText();
   await grid.last().locator("button").last().click();
   assert.notEqual(initial, await first.innerText());
+  const started = performance.now();
   await button("Start run").click();
   await page.locator("[data-hud-wave]").waitFor();
+  const hudMs = Math.round(performance.now() - started);
   console.log("Training started");
   await page.keyboard.down("a");
   await page.mouse.move(720, 255);
@@ -148,12 +153,15 @@ try {
         renderer,
         frames: times.length,
         seconds: (last - start) / 1000,
+        worstMs: times[times.length - 1],
         p50ms: times[Math.floor(times.length * 0.5)],
         p95ms: times[Math.floor(times.length * 0.95)],
       };
     }, seconds);
     console.log(
       JSON.stringify({
+        revision: process.env.PERF_REVISION ?? "unrecorded",
+        seed, bootMs, hudMs, viewport: page.viewportSize(), browser: browser.version(),
         device: process.env.PERF_CLASS ?? (nativeGPU ? "native" : "software"),
         ...stats,
       }),
