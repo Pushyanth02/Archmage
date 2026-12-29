@@ -78,7 +78,9 @@ export class Tyrant {
             ? (t - 1.05) / 0.35
             : t / 0.5;
     } else if (slam) {
-      n = 1;
+      // Keep a steady outer limit. Trace the shock front from the boss
+      // toward it as the slam winds up, with a second arc in phase two.
+      n = reduced ? 1 : phase === 2 ? 3 : 2;
       width = length = 16.5;
       charge = t / 0.5;
     } else if (spiral && b.ringR > 0) {
@@ -102,7 +104,10 @@ export class Tyrant {
       if (!ray.visible) continue;
       ray.geometry = slam ? rim : strip;
       ray.rotation.y = yaw + (n > 1 ? (i / (n - 1) - 0.5) * spread : 0);
-      ray.scale.set(width, 1, length);
+      if (slam && i > 0) {
+        const radius = 1.5 + Math.min(1, charge) * (i === 1 ? 15 : 10);
+        ray.scale.set(radius, 1, radius);
+      } else ray.scale.set(width, 1, length);
       ray.material.opacity = (dash ? 0.2 : 0.49) + charge * 0.29;
     }
     const energy = moving ? 1 : charge;

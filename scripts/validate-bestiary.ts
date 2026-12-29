@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import * as THREE from "three";
+import { roleOf, spreadRoles } from "../src/game3d/encounters";
 import { creatures, fans, type CreatureId } from "../src/game3d/bestiary";
 import { ENEMY_ORDER, availableTypes, mulberry32 } from "../src/game3d/content";
 import { EnemySystem } from "../src/game3d/entities";
@@ -83,3 +84,17 @@ for (const id of Object.keys(creatures) as CreatureId[]) {
 console.log(
   "PASS 35 species, 20 arrivals, attack patterns, healing, sound and cleanup",
 );
+
+for (const type of ENEMY_ORDER) {
+  const other = ENEMY_ORDER.find(id => roleOf(id) !== roleOf(type))!;
+  const roster = [type, type, type, type, other, other].map((id, i) => ({ type: id, elite: i }));
+  const first = roster[0];
+  const original = [...roster];
+  spreadRoles(roster);
+  assert.ok(roleOf(type));
+  assert.equal(roster[0], first);
+  assert.equal(roster[2].type, other);
+  assert.deepEqual(roster.map(row => row.elite), [0, 1, 4, 2, 3, 5]);
+  assert.deepEqual(roster.sort((a,b) => a.elite - b.elite), original);
+}
+console.log("PASS encounter role spacing and original roster across all 35 opponents");

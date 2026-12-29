@@ -17,6 +17,7 @@ interface BatteryLike extends EventTarget {
   level: number;
 }
 import { buildArena } from "./arena";
+import { bossCue, spreadRoles } from "./encounters";
 import { RunTimings } from "./diagnostics";
 import { routeForAct } from "./content";
 import { routeNames, type RoutePlan } from "./routes";
@@ -2186,6 +2187,7 @@ export class RiftEngine {
         spent += cost;
       }
     }
+    if (this.runSeed.startsWith("v3-")) spreadRoles(this.waveQueue);
     this.waveTotalCount = Math.max(1, this.waveQueue.length);
     this.budgetTotal = this.waveTotalCount;
     this.budgetSpent = 0;
@@ -3186,7 +3188,7 @@ export class RiftEngine {
     if (boss && boss.boss) {
       bossSnap = hudBossScratch;
       hudBossScratch.name = boss.boss.def.name;
-      hudBossScratch.title = boss.boss.def.title;
+      hudBossScratch.title = bossCue(boss.boss) || boss.boss.def.title;
       hudBossScratch.hp = Math.max(0, boss.hp);
       hudBossScratch.hpMax = boss.hpMax;
       hudBossScratch.color = boss.boss.def.color;

@@ -172,7 +172,7 @@ export function HUD({
         bossWrap.current.style.display = boss ? "flex" : "none";
         if (boss) {
           if (bossName.current) bossName.current.textContent = boss.name.toUpperCase();
-          if (bossTitle.current) bossTitle.current.textContent = boss.title;
+          if (bossTitle.current && bossTitle.current.textContent !== boss.title) bossTitle.current.textContent = boss.title;
           if (bossFill.current) {
             bossFill.current.style.width = `${Math.max(0, boss.hp / boss.hpMax * 100)}%`;
             bossFill.current.style.background = boss.color;
@@ -621,7 +621,7 @@ export function HUD({
               <span aria-hidden className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0) 55%)" }} />
             </div>
           </div>
-          <span ref={bossTitle} className="mt-0.5 block text-center text-[9px] italic tracking-wide text-[#9a8fb5]" />
+          <span ref={bossTitle} className="mt-0.5 block text-center text-[11px] font-bold leading-tight text-[#ffdf93]" />
         </div>
       </div>
 

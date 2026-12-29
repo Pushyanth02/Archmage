@@ -23,6 +23,7 @@ import { Backups } from "./Backups";
 import { dailySeed } from "@/game3d/backup";
 import { useRiftStore, peekSlots } from "@/game3d/store";
 import { levelProgress } from "@/game3d/progression";
+import { roleOf } from "@/game3d/encounters";
 import { loadPrefs, type TrialEntry } from "@/game3d/trials";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
@@ -1137,7 +1138,7 @@ function CodexContent() {
                       </span>
                       <div className="min-w-0">
                         <h3 className="truncate text-sm font-bold uppercase tracking-wider text-[#EFEAF7]">{seen ? d.name : "???"}</h3>
-                        <p className="text-xs uppercase tracking-wider text-[#acbdd5]">{d.brain} · {d.flying ? "flying" : "ground"}</p>
+                        <p className="text-xs uppercase tracking-wider text-[#acbdd5]">{roleOf(type)} · {d.flying ? "flying" : "ground"}</p>
                       </div>
                     </div>
                     <span className="shrink-0 font-mono text-[11px] uppercase tabular-nums tracking-wider text-[#acbdd5]">W{d.unlockWave}</span>

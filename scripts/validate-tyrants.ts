@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import * as THREE from "three";
 import { BOSS_DEFS, mulberry32 } from "../src/game3d/content";
 import { EnemySystem } from "../src/game3d/entities";
+import { bossCue } from "../src/game3d/encounters";
 import { Tyrant } from "../src/game3d/tyrant";
 import { SpellSystem } from "../src/game3d/spells";
 import type { SimContext } from "../src/game3d/sim";
@@ -34,11 +35,16 @@ for (const def of BOSS_DEFS) {
     b.lockedDz = 0;
     b.ringR = 1;
     for (const reduced of [false, true]) {
+      assert.ok(bossCue(b));
       test.update(b, 0, 0, reduced, crown);
       assert.ok(test.floor.visible);
       const rays = test.floor.children.filter((r) => r.visible);
       if (b.brain === "fortress") assert.equal(rays.length, phase + 1);
-      else if (b.brain === "juggernaut") assert.equal(rays[0].scale.x, 16.5);
+      else if (b.brain === "juggernaut") {
+        assert.equal(rays[0].scale.x, 16.5);
+        assert.equal(rays.length, reduced ? 1 : phase + 1);
+        if (!reduced) assert.ok(rays[1].scale.x < rays[0].scale.x);
+      }
       else {
         assert.equal(rays[0].rotation.y, Math.PI / 2);
         assert.equal(rays[0].scale.x, (def.radius + 0.55) * 2);
