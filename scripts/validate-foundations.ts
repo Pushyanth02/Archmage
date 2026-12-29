@@ -6,7 +6,7 @@ import { buildEnemyBody } from "../src/game3d/entities";
 import { useRiftStore } from "../src/game3d/store";
 import { PartyCombat, idleInput } from "../src/game3d/party-combat";
 import { Stride } from "../src/game3d/stride";
-import type { RiftEngine } from "../src/game3d/engine";
+import { QualityGovernor, RiftEngine } from "../src/game3d/engine";
 
 // Geometry should differ between seeds and remain identical across graphics settings.
 function inlays(seed: number, quality: number) {
@@ -89,3 +89,74 @@ assert.ok(store().switchSlot(0));
 assert.equal(store().meta.shards, 123);
 store().clearBanner();
 console.log("PASS terrain inlays, five crown silhouettes, stride, party suspension and save recovery");
+
+import { levelProgress } from "../src/game3d/progression";
+const fresh = { totalKills: 0, bestWave: 0, combosFound: [], victories: 0, runs: 0 };
+assert.deepEqual(levelProgress(fresh), { level: 1, percent: 0, remaining: 1000 });
+assert.deepEqual(levelProgress({ ...fresh, victories: 1, runs: 2, combosFound: ["fire+ice"] }),
+  { level: 2, percent: 0, remaining: 1000 });
+
+// A deliberate 30 fps limit (including battery mode) is not a slow GPU.
+for (const fps of [30, 60]) {
+  const governor = new QualityGovernor();
+  const period = 1000 / fps;
+  governor.arm();
+  for (let i = 0; i < fps * 20; i++) {
+    governor.observe(period + (i % 2 ? 0.5 : -0.5), period, true, true);
+  }
+  assert.equal(governor.scale, 1);
+  for (let i = 0; i < 3 * fps; i++) governor.observe(period * 1.6, period, true, true);
+  const reduced = governor.scale;
+  assert.ok(reduced < 1 && reduced >= QualityGovernor.MIN_SCALE);
+  for (let i = 0; i < 30; i++) governor.observe(500, period, true, false);
+  assert.equal(governor.scale, reduced, "pause preserves resolution");
+  governor.arm();
+  governor.observe(5000, period, true, true);
+  assert.equal(governor.scale, reduced, "resume frame does not lower quality");
+  const manual = new QualityGovernor();
+  manual.scale = reduced;
+  assert.equal(manual.observe(period, period, false, true), true);
+  assert.equal(manual.scale, 1);
+  for (let i = 0; i < fps * 65; i++) governor.observe(period, period, true, true);
+  assert.equal(governor.scale, 1);
+}
+const struggling = new QualityGovernor();
+struggling.arm();
+for (let i = 0; i < 20; i++) struggling.observe(250, 0, true, true);
+assert.ok(struggling.scale < 1, "slow hardware must react within 20 frames");
+for (let i = 0; i < 240; i++) struggling.observe(250, 0, true, true);
+assert.equal(struggling.scale, QualityGovernor.MIN_SCALE);
+for (let i = 0; i < 8000; i++) struggling.observe(8, 0, true, true);
+assert.equal(struggling.scale, 1, "fast frames restore quality gradually");
+const power = Object.assign(Object.create(RiftEngine.prototype), {
+  opts: { settings: { autoQuality: true, quality: 1 } },
+  batteryLow: true,
+  governor: { scale: 0.8 },
+});
+assert.ok(Math.abs(power.effectiveQuality() - 0.56) < 1e-9);
+power.opts.settings.quality = 0.5;
+assert.equal(power.effectiveQuality(), 0.4);
+console.log("PASS frame caps, battery scaling, pause, slow hardware and resolution recovery");
+
+power.batteryLow = false;
+power.governor = new QualityGovernor();
+power.battery = { charging: false, level: 0.21 };
+power.syncSettingsDerived();
+assert.equal(power.batteryLow, false);
+power.battery.level = 0.2;
+power.syncSettingsDerived();
+assert.equal(power.fpsCapMs, 1000 / 30);
+power.battery.level = 0.22;
+power.syncSettingsDerived();
+assert.equal(power.batteryLow, true);
+power.opts.settings.batterySaver = false;
+power.syncSettingsDerived();
+assert.equal(power.fpsCapMs, 0);
+power.opts.settings.batterySaver = true;
+power.battery.level = 0.1;
+power.syncSettingsDerived();
+assert.equal(power.batteryLow, true);
+power.battery.charging = true;
+power.syncSettingsDerived();
+assert.equal(power.batteryLow, false);
+console.log("PASS battery threshold, settings toggle and charger release");

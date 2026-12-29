@@ -1,6 +1,7 @@
 "use client";
 
 
+import { levelProgress } from "@/game3d/progression";
 import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
 import { ARENA_RADIUS } from "@/game3d/arena-config";
@@ -62,7 +63,7 @@ export function HUD({
   /* the nameplate level — a lifetime metric, read once per meta change */
   const keyLabel=(action:string)=>bindings[action]===' '?'Space':bindings[action].toUpperCase();
   const meta = useRiftStore(s => s.meta);
-  const level = Math.floor((meta.totalKills * 2 + meta.bestWave * 30 + meta.combosFound.length * 120 + meta.victories * 800 + meta.runs * 40) / 1000) + 1;
+  const { level } = levelProgress(meta);
 
   const portrait = useRef<HTMLImageElement>(null);
   const hpFill = useRef<HTMLDivElement>(null);
@@ -171,7 +172,7 @@ export function HUD({
         bossWrap.current.style.display = boss ? "flex" : "none";
         if (boss) {
           if (bossName.current) bossName.current.textContent = boss.name.toUpperCase();
-          if (bossTitle.current) bossTitle.current.textContent = boss.title;
+          if (bossTitle.current && bossTitle.current.textContent !== boss.title) bossTitle.current.textContent = boss.title;
           if (bossFill.current) {
             bossFill.current.style.width = `${Math.max(0, boss.hp / boss.hpMax * 100)}%`;
             bossFill.current.style.background = boss.color;
@@ -235,12 +236,15 @@ export function HUD({
         const cdTextEl = slot.querySelector("[data-slot-cd]") as HTMLElement | null;
         const hasSpell = !!s.spellIds[i];
         const secs = s.cooldownSeconds?.[i] ?? 0;
-        const txt = !hasSpell || secs <= 0.1 ? "" : secs >= 3 ? `${Math.ceil(secs)}` : secs.toFixed(1);
+        const missing = selected ? s.aetherShortfall : 0;
+        const txt = missing ? `+${missing} AE` : !hasSpell || secs <= 0 ? "" :
+          secs >= 3 ? String(Math.ceil(secs)) : (Math.ceil(secs * 10) / 10).toFixed(1);
         if (cdTextEl) {
+          cdTextEl.classList.toggle("need-aether", !!missing);
           if (cdTextEl.textContent !== txt) cdTextEl.textContent = txt;
           cdTextEl.style.visibility = txt ? "visible" : "hidden";
         }
-        const aria = !hasSpell ? `Spell slot ${i + 1}, empty` : secs > 0.1 ? `Spell slot ${i + 1}, ${s.spellNames[i]}, cooldown ${secs.toFixed(1)} seconds` : `Spell slot ${i + 1}, ${s.spellNames[i]}, ready`;
+        const aria = !hasSpell ? `Spell slot ${i + 1}, empty` : missing ? `${s.spellNames[i]} needs ${missing} more aether` : secs > 0 ? `Spell slot ${i + 1}, ${s.spellNames[i]}, cooldown ${txt} seconds` : `Spell slot ${i + 1}, ${s.spellNames[i]}, ready`;
         if (slot.getAttribute("aria-label") !== aria) slot.setAttribute("aria-label", aria);
         const evoEl = slot.querySelector("[data-slot-evo]") as HTMLElement | null;
         if (evoEl) evoEl.style.visibility = s.spellEvolved?.[i] ? "visible" : "hidden";
@@ -617,7 +621,7 @@ export function HUD({
               <span aria-hidden className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0) 55%)" }} />
             </div>
           </div>
-          <span ref={bossTitle} className="mt-0.5 block text-center text-[9px] italic tracking-wide text-[#9a8fb5]" />
+          <span ref={bossTitle} className="mt-0.5 block text-center text-[11px] font-bold leading-tight text-[#ffdf93]" />
         </div>
       </div>
 

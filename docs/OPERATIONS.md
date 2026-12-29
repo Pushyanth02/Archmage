@@ -93,3 +93,11 @@ Override `PAGES_TEST_URL` for a different offline test origin. The test uses an 
 Run [the trials and soak checks](../scripts/README.md#trials-context-recovery-and-timing) against the same commit used for the multiplayer test. Verify a backup export, damaged file rejection, version 1 import, recovery copy, and storage failures. Check each of the four challenges and try to enter Boss rush on a fresh slot. Check a discovered boss in both practice and rush. Test context restoration during play and while paused. The optional local JSON pack has no network component.
 
 For a rollback, serve the last verified export with the same base path. Reinstall the cached version from Settings → Data if needed. Leave saves and recovery copies intact. Version 1 readers cannot read version 2 backups.
+
+## Local diagnostics
+
+Open Settings → Data → Preview diagnostics. Download report writes the exact preview to a local JSON file. Dismiss preview discards it. Before the first run, only the version and a zero sample count appear. After gameplay, the report adds the mode, coarse or fine pointer, viewport class and timing percentiles for up to 240 recent active frames. The timing window resets on a fresh run or page reload. Closing the preview does not reset the window.
+
+During a party run, open the roster to inspect video statistics. The host sees one row per connected guest. Guests see their link to the host. The browser may omit route, round trip, cadence or cumulative dropped frame data. A configured relay is only reported as in use if a selected candidate is a relay. Close the roster to stop sampling. Peer addresses, room codes and player names are excluded from the diagnostics file.
+
+Set `NEXT_PUBLIC_DIAGNOSTICS=off` during the build to disable both panels and frame collection. Use the same variable when running browser checks for that configuration. Diagnostics require no API endpoint. Report sharing is a manual action outside the game.

@@ -1,3 +1,5 @@
+import { validBar, type BossBar } from "./boss";
+import { readStream } from "./stats";
 import Peer, {
   type DataConnection,
   type MediaConnection,
@@ -26,6 +28,7 @@ export type Field = {
   blink: number;
   countdown?: number;
   cooldowns?: number[];
+  boss?: BossBar;
   revision?: number;
 };
 type Hooks = {
@@ -225,6 +228,7 @@ export class PartyRoom {
           )
         ) {
           const field = f as Field;
+          if (field.boss !== undefined && !validBar(field.boss)) return;
           if (field.countdown !== undefined && !Number.isFinite(field.countdown)) return;
           if (field.cooldowns !== undefined && (!Array.isArray(field.cooldowns) ||
             field.cooldowns.length !== 3 || !field.cooldowns.every(Number.isFinite))) return;
@@ -346,6 +350,15 @@ export class PartyRoom {
     for (const l of this.links.values()) this.callGuest(l,stream);
     return this.view.members;
   }
+  async videoStats(): Promise<Record<number, string>> {
+    if (this.closed) return {};
+    if (!this.host) return { 1: await readStream(this.guestCall?.peerConnection) };
+    const links = [...this.links.values()];
+    const rows = await Promise.all(links.map(async link =>
+      [link.member.seat, await readStream(link.call?.peerConnection)] as const));
+    return Object.fromEntries(rows);
+  }
+
   private callGuest(link: Link, stream: MediaStream) {
     link.calledAt = performance.now();
     link.call?.close();

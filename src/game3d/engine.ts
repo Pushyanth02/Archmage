@@ -17,6 +17,8 @@ interface BatteryLike extends EventTarget {
   level: number;
 }
 import { buildArena } from "./arena";
+import { bossCue, spreadRoles } from "./encounters";
+import { RunTimings } from "./diagnostics";
 import { routeForAct } from "./content";
 import { routeNames, type RoutePlan } from "./routes";
 import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
@@ -132,7 +134,9 @@ const _mergedHudCache = new WeakMap<object, { ids: string; names: string; color:
 export class QualityGovernor {
   static EMA_ALPHA = 0.06;
   static SLOW_MS = 18.5;
-  static FAST_MS = 13.5;
+  // Let a stable 60 Hz display recover after a temporary overload. A
+  // 13.5 ms threshold required a refresh rate above 74 Hz to recover.
+  static FAST_MS = 17;
   static SLOW_HOLD = 1.5;
   static FAST_HOLD = 5;
   static STEP_DOWN = 0.1;
@@ -156,18 +160,24 @@ export class QualityGovernor {
     this.fastT = 0;
     this.seeded = false;
   }
-  /** Feed one frame. `active` = autoQuality enabled AND actually playing AND
-  *  the document visible. Returns true when `scale` changed this call. */
-  update(frameMs, dt, active) {
-    if (!active) {
-      const was = this.scale;
+  /** Keep the current scale through pause, hidden tabs and upgrade screens.
+   * Only an explicit switch to manual quality discards the learned scale.
+   * A user or battery cap contributes intentional idle time to rawMs. */
+  observe(rawMs: number, capMs: number, enabled: boolean, playing: boolean) {
+    if (!enabled) {
+      if (this.scale === QualityGovernor.MAX_SCALE && !this.seeded) return false;
+      const changed = this.scale !== QualityGovernor.MAX_SCALE;
       this.scale = QualityGovernor.MAX_SCALE;
-      this.slowT = 0;
-      this.fastT = 0;
       this.cooldown = 0;
-      this.seeded = false;
-      return was !== this.scale;
+      this.arm();
+      return changed;
     }
+    if (!playing || !Number.isFinite(rawMs) || rawMs <= 0) return false;
+    const budgetMs = Math.max(1000 / 60, capMs);
+    // Normalize the pressure to our 60 Hz thresholds. Time the governor
+    // independently of the 50 ms simulation clamp on very slow devices.
+    const frameMs = Math.min(100, rawMs * (1000 / 60) / budgetMs);
+    const dt = Math.min(rawMs / 1000, 0.2);
     if (this.warmup > 0) {
       this.warmup -= dt;
       this.slowT = 0;
@@ -490,7 +500,7 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
     selected: targetSlot
   };
 }
-import { links, loadPrefs, trialDefaults, type Trial } from "./trials";
+import { links, loadPrefs, slotStats, trialDefaults, type Trial } from "./trials";
 export class RiftEngine {
   get inLesson(){return !!this.lesson}
   trial:Trial=trialDefaults();
@@ -535,7 +545,7 @@ export class RiftEngine {
   }
   swapSlots(a:number,b:number){
     if(this.phase!=="paused"||this.party||this.lesson||this.trial.mode==="single"||![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<3))return;
-    for(const list of [this.equipped,this.cooldowns]) [list[a],list[b]]=[list[b],list[a]];
+    for(const list of [this.equipped,this.cooldowns,this.cooldownDurations]) [list[a],list[b]]=[list[b],list[a]];
     if(this.selected===a)this.selected=b;else if(this.selected===b)this.selected=a;
     this.updateStaffColor();this.pushHud();
   }
@@ -673,6 +683,7 @@ export class RiftEngine {
   equipped;
   selected;
   cooldowns;
+  cooldownDurations: number[];
   lastCast;
   pendingCasts;
   volleyTimer;
@@ -729,6 +740,7 @@ export class RiftEngine {
   /* perf overlay (settings.perfOverlay) — engine-owned element, 2 Hz writes */
   perfEl;
   perfLines;
+  timings?: RunTimings;
   perfMsEma;
   perfTimer;
   /* compatibility (context loss / visibility / reduced motion) */
@@ -790,6 +802,7 @@ export class RiftEngine {
     this.equipped = [...STARTER_SPELLS];
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
+    this.cooldownDurations = [0, 0, 0];
     this.lastCast = null;
     this.pendingCasts = [];
     this.volleyTimer = 0;
@@ -1040,24 +1053,23 @@ export class RiftEngine {
   dynamicScale() {
     return this.opts.settings.autoQuality ? this.governor.scale : 1;
   }
-  /** Effective device pixel ratio: capped by device tier, scaled by the
-  *  user quality slider AND the adaptive governor's dynamic scale. */
+  effectiveQuality() {
+    const manual = this.opts.settings.quality ?? 1;
+    return (this.batteryLow ? Math.min(manual, 0.7) : manual) * this.dynamicScale();
+  }
+  /** Resize checks and rendering must use identical battery and DPR caps. */
   effectivePixelRatio() {
-    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * (this.opts.settings.quality ?? 1) * this.dynamicScale();
+    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * this.effectiveQuality();
     return Math.max(0.25, pr);
   }
   applyQuality() {
     const s = this.opts.settings;
-    /* v2.2 battery-aware mode: while engaged the render scale eases to ≤70%
-       (the governor may trim further); manual quality returns on recharge. */
-    const quality = this.batteryLow ? Math.min(s.quality ?? 1, 0.7) : (s.quality ?? 1);
-    const dyn = this.dynamicScale();
-    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * quality * dyn;
-    const prClamped = Math.max(0.25, pr);
-    this.renderer.setPixelRatio(prClamped);
+    const prClamped = this.effectivePixelRatio();
+    // Three resizes its drawing buffer on setPixelRatio, even for a no-op.
+    if (Math.abs(prClamped - this.lastAppliedPR) > 1e-4) this.renderer.setPixelRatio(prClamped);
     this.lastAppliedPR = prClamped;
     /* particle/effect density follows the EFFECTIVE quality (slider × dynamic) */
-    this.vfx?.setQuality(quality * dyn);
+    this.vfx?.setQuality(this.effectiveQuality());
     /* brightness slider → tone-mapping exposure. Stored as an integer percent
     50..250 (10-a); exposure = base 1.25 × percent/100. Default 130. */
     const brightness = THREE.MathUtils.clamp(s.brightness ?? 130, 50, 250);
@@ -1077,8 +1089,13 @@ export class RiftEngine {
    *  quality clamp. Called from the constructor and every setSettings. */
   syncSettingsDerived() {
     setActiveElementPalette(this.opts.settings.palette ?? "default");
+    const bat = this.battery;
+    this.batteryLow = !!bat && this.opts.settings.batterySaver !== false && !bat.charging &&
+      bat.level <= (this.batteryLow ? 0.25 : 0.2);
     const cap = Number(this.opts.settings.fpsCap) || 0;
-    this.fpsCapMs = cap > 0 ? Math.max(1000 / cap, this.batteryLow ? 1000 / 30 : 0) : (this.batteryLow ? 1000 / 30 : 0);
+    const capMs = Math.max(cap > 0 ? 1000 / cap : 0, this.batteryLow ? 1000 / 30 : 0);
+    if (capMs !== this.fpsCapMs) this.governor.arm();
+    this.fpsCapMs = capMs;
   }
   /* ------------------------ v2.2 wake lock ------------------------------- */
   /** Hold the screen awake while a run is live. Best-effort: unsupported
@@ -1122,16 +1139,11 @@ export class RiftEngine {
     this.battery?.removeEventListener("chargingchange", this.onBatteryEvent);
     this.battery = null;
   }
-  /** Engage below 20% while discharging; release at >25% or on charge.
-   *  Hysteresis prevents flapping at the boundary. One banner per run. */
+  /** Re-evaluate the same rule for browser events and live setting changes. */
   evaluateBattery() {
-    const bat = this.battery;
-    if (!bat) return;
-    const low = !bat.charging && bat.level <= 0.2;
-    const changed = low !== this.batteryLow;
-    this.batteryLow = low && this.opts.settings.batterySaver !== false;
-    if (changed) {
-      this.syncSettingsDerived();
+    const previous = this.batteryLow;
+    this.syncSettingsDerived();
+    if (previous !== this.batteryLow) {
       this.applyQuality();
       if (this.batteryLow && this.phase === "playing") {
         this.opts.callbacks.onBanner("BATTERY SAVER", "Quality eased and frames capped to hold your charge", "#43e8d8");
@@ -1153,6 +1165,7 @@ export class RiftEngine {
   /* ------------------------------ run control ---------------------------- */
   startRun(seed, runOpts) {
     this.trial=runOpts.trial ?? trialDefaults();
+    if (process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off") this.timings = new RunTimings(this.trial.mode);
     this.timeline=[]; this.activeLink="";this.lastNarration=-100;this.nextImpact=0;this.lastPhase=0;
     this.castDenyT=0;this.volleyTimer=0;this.accumulator=0;
     this.hitStopT=0;this.trauma=0;this.slowmoT=0;this.slowmoF=1;
@@ -1218,6 +1231,7 @@ export class RiftEngine {
     if (!this.lesson && trial.mode==="standard") for (const id of trial.loadout) this.opts.callbacks.onSpellSeen(id);
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
+    this.cooldownDurations = [0, 0, 0];
     this.lastCast = null;
     this.pendingCasts = [];
     /* systems */
@@ -1594,13 +1608,15 @@ export class RiftEngine {
        * ticking cheaply so a phase change resumes rendering instantly. */
       if ((this.phase === "menu" || this.phase === "gameover" || this.phase === "credits") && now > this.coverGraceUntil) return;
       const rawMs = now - this.lastFrame;
+      this.timings?.frame(rawMs, this.phase === "playing" && !document.hidden);
       let dt = rawMs / 1000;
       this.lastFrame = now;
       dt = Math.min(dt, 0.05);
       /* gamepad first, so this frame's sim steps consume fresh input */
       this.pollGamepad();
       /* adaptive quality: EMA of frame time, only while truly playing */
-      if (this.governor.update(Math.min(rawMs, 100), dt, this.opts.settings.autoQuality && this.phase === "playing" && !document.hidden)) {
+      if (this.governor.observe(rawMs, this.fpsCapMs, this.opts.settings.autoQuality,
+        this.phase === "playing" && !document.hidden)) {
         this.applyQuality();
       }
       /* juice clocks run on real time */
@@ -1618,8 +1634,9 @@ export class RiftEngine {
        * just stepped sim time. A run that felt like a minute no longer
        * reports 0:17. */
       if (simActive) this.stats.timeSec += dt;
-      let simDt = dt * this.slowmoF;
-      if (this.hitStopT > 0) simDt = 0;
+      // Never pause network input, movement, attack warnings or cooldowns for a hit.
+      // Deliberate slow motion remains a solo mechanic.
+      const simDt = this.party ? dt : dt * this.slowmoF;
       /* ============================================================ *
       *  FRAME ORDER (10-d update-order audit — keep this contract)  *
       *                                                              *
@@ -1667,7 +1684,7 @@ export class RiftEngine {
       this.updatePickupVisuals(dt);
       /* 4. vfx — pools + death-linger corpses (pause-frozen) */
       if (simActive || this.phase !== "paused") {
-        this.enemies.updateDying(dt);
+        this.enemies.updateDying(this.hitStopT > 0 && !this.vfx.reduced ? 0 : dt);
         this.vfx.update(dt);
       }
       /* 5. world */
@@ -1937,22 +1954,8 @@ export class RiftEngine {
     if (!slot) return;
     if (this.cooldowns[this.selected] > 0) return;
     const surge = this.player.surgeActive > 0;
-    const elements = typeof slot === "string" ? [slot] : slot.merged;
-    /* cost = sum (merged gets a modest discount); surge is free.
-    v2.2: an EVOLVED spell's mana/cd multipliers apply here — the same
-    evolvedSpellDef the cast itself uses (one source of truth). */
-    let cost = 0;
-    let cd = 0;
-    for (const el of elements) {
-      const def = evolvedSpellDef(el, this.evolved[el]);
-      cost += def.manaCost;
-      cd = Math.max(cd, def.cooldown);
-    }
-    if (elements.length > 1) {
-      cost *= 0.72;
-      cd *= 0.8;
-    }
-    if (surge) cost = 0;
+    const { parts: elements, mana, cd } = slotStats(slot, this.evolved);
+    const cost = surge ? 0 : mana;
     if (this.player.aether < cost) {
       if (this.castDenyT <= 0) {
         this.castDenyT = 0.35;
@@ -1965,6 +1968,7 @@ export class RiftEngine {
     this.castBuffer=0;
     this.player.aether -= cost;
     this.cooldowns[this.selected] = cd * this.player.cdMult * (surge ? 0.55 : 1);
+    this.cooldownDurations[this.selected] = this.cooldowns[this.selected];
     /* aim assist: bend the weave toward the nearest marked foe */
     if (this.opts.settings.aimAssist) this.applyAimAssist();
     /* cast: first element now, rest staggered (merged slot auto-resonates) */
@@ -2191,6 +2195,7 @@ export class RiftEngine {
         spent += cost;
       }
     }
+    if (this.runSeed.startsWith("v3-")) spreadRoles(this.waveQueue);
     this.waveTotalCount = Math.max(1, this.waveQueue.length);
     this.budgetTotal = this.waveTotalCount;
     this.budgetSpent = 0;
@@ -3124,6 +3129,7 @@ export class RiftEngine {
       terrain,
       layout: layoutKind,
       route: routeForAct(this.runSeed, virtualActId),
+      extendedRoutes: this.runSeed.startsWith("v3-"),
       decor: k => this.assets.spawnModel(k)
     });
     /* rune rubble collision circles (plan §7) — gameplay reads these for the
@@ -3146,18 +3152,21 @@ export class RiftEngine {
   /* --------------------------------- HUD --------------------------------- */
   pushHud() {
     const p = this.player;
+    let aetherShortfall = 0;
     for (let i = 0; i < 3; i++) {
       const slot = this.equipped[i];
-      let has = false;
+      if (slot && i === this.selected && p.surgeActive <= 0 && !this.cooldowns[i]) {
+        const cost = typeof slot === "string"
+          ? evolvedSpellDef(slot as ElementId, this.evolved[slot]).manaCost
+          : slotStats(slot, this.evolved).mana;
+        aetherShortfall = Math.max(0, Math.ceil(cost - p.aether));
+      }
       if (typeof slot === "string") {
         const def = evolvedSpellDef(slot as ElementId, this.evolved[slot]);
         hudSpellIds[i] = slot;
         hudSpellNames[i] = def.name;
         hudSpellColors[i] = def.color;
         hudSpellEvolved[i] = !!this.evolved[slot] && this.evolved[slot] !== "seen";
-        hudCooldowns[i] = Math.min(1, this.cooldowns[i] / (def.cooldown * p.cdMult));
-        hudCooldownSeconds[i] = Math.max(0, this.cooldowns[i]);
-        has = true;
       } else if (slot) {
         /* merged-slot strings are derived once per slot object and cached —
            the join/split work never runs on the 30 Hz path twice */
@@ -3171,26 +3180,23 @@ export class RiftEngine {
         hudSpellNames[i] = mc.names;
         hudSpellColors[i] = mc.color;
         hudSpellEvolved[i] = false;
-        hudCooldowns[i] = Math.min(1, this.cooldowns[i] / (SPELLS[slot.merged[0]].cooldown * p.cdMult));
-        hudCooldownSeconds[i] = Math.max(0, this.cooldowns[i]);
-        has = true;
       } else {
         hudSpellIds[i] = "";
         hudSpellNames[i] = "—";
         hudSpellColors[i] = "#3a3352";
         hudSpellEvolved[i] = false;
       }
-      if (!has) {
-        hudCooldowns[i] = 0;
-        hudCooldownSeconds[i] = 0;
-      }
+      // Use the original cast duration, even if Surge expired or the slots moved.
+      const duration = this.cooldownDurations[i];
+      hudCooldownSeconds[i] = slot ? Math.max(0, this.cooldowns[i]) : 0;
+      hudCooldowns[i] = duration > 0 ? Math.min(1, hudCooldownSeconds[i] / duration) : 0;
     }
     const boss = this.enemies.boss;
     let bossSnap: { name: string; title: string; hp: number; hpMax: number; color: string } | null = null;
     if (boss && boss.boss) {
       bossSnap = hudBossScratch;
       hudBossScratch.name = boss.boss.def.name;
-      hudBossScratch.title = boss.boss.def.title;
+      hudBossScratch.title = bossCue(boss.boss) || boss.boss.def.title;
       hudBossScratch.hp = Math.max(0, boss.hp);
       hudBossScratch.hpMax = boss.hpMax;
       hudBossScratch.color = boss.boss.def.color;
@@ -3214,6 +3220,7 @@ export class RiftEngine {
       spellNames: hudSpellNames,
       spellColors: hudSpellColors,
       selected: this.selected,
+      aetherShortfall,
       cooldowns: hudCooldowns,
       cooldownSeconds: hudCooldownSeconds,
       castWindow: this.lastCast ? Math.max(0, 1 - (this.time - this.lastCast.t) / RESONANCE_WINDOW) : 0,

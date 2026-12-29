@@ -113,6 +113,7 @@ export interface HudSnapshot {
    *  reverse-calculating a max from the fraction (merged slots, Surge and
    *  cd-multipliers make that lossy). Same simulation clock as the fraction. */
   cooldownSeconds: number[];
+  aetherShortfall: number; // Additional aether needed by the selected ready spell
   castWindow: number; // resonance weave window remaining 0..1 (0 = inactive)
   lastCastElement: string | null;
   blinkCd: number; // 0..1 (1 = ready)

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const url = process.env.PAGES_TEST_URL ?? "http://127.0.0.1:4173/Archmage/";
@@ -32,6 +33,18 @@ try {
     /v2-day-\d{4}-\d{2}-\d{2}/i,
   );
   await data();
+  if (process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off") {
+    await button("Preview diagnostics").click();
+    await button("Dismiss preview").click();
+    await button("Preview diagnostics").click();
+    const preview = await page.getByLabel("Diagnostic report").textContent();
+    assert.deepEqual(Object.keys(JSON.parse(preview)).sort(), ["samples", "version"]);
+    const report = page.waitForEvent("download");
+    await button("Download report").click();
+    assert.equal(await readFile(await (await report).path(), "utf8"), preview);
+    await button("Dismiss preview").click();
+    console.log("PASS local diagnostics, cancellation and exact preview download");
+  }
   const downloaded = page.waitForEvent("download");
   await button("Export slot 1").click();
   const file = await (await downloaded).path();
