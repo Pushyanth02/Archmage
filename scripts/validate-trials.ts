@@ -1,3 +1,4 @@
+import { roleOf } from "../src/game3d/encounters";
 import { catalog } from "../src/game3d/trial-language";
 import assert from "node:assert/strict";
 import { RiftEngine } from "../src/game3d/engine";
@@ -283,3 +284,39 @@ for (const delay of [1.499, 1.5, 1.501]) {
   assert.equal(resonances, delay <= 1.5 ? 1 : 0);
 }
 console.log("PASS tap buffering, expired blink, merged costs, Surge and swap at 30/60/120 Hz and resonance boundary");
+
+// Hold the seeded roster RNG constant and change only the scheduling flag.
+// Exercise the real wave director, including all five boss add waves.
+type Arrival = { type: Parameters<typeof roleOf>[0]; elite: string | null };
+run.opts.callbacks.onBossSeen = () => {};
+run.spawnPosition = () => null;
+function schedule(extended: boolean, guests: number) {
+  run.party = undefined;
+  begin("standard");
+  run.mercyF = 0;
+  if (extended) run.runSeed = "v3-rune-1000";
+  if (guests) run.party = { allies: { size: guests } };
+  return Array.from({ length: 50 }, (_, index) => {
+    run.startWave(index + 1);
+    return run.waveQueue as Arrival[];
+  });
+}
+const signature = (wave: Arrival[]) => wave.map(foe => JSON.stringify(foe)).sort();
+let adjusted = 0;
+for (const guests of [0, 3]) {
+  const baseline = schedule(false, guests);
+  const revised = schedule(true, guests);
+  assert.deepEqual(schedule(true, guests), revised);
+  revised.forEach((wave, n) => {
+    assert.deepEqual(wave[0], baseline[n][0]);
+    assert.deepEqual(signature(wave), signature(baseline[n]));
+    if (JSON.stringify(wave) !== JSON.stringify(baseline[n])) adjusted++;
+    const roles = wave.map(foe => roleOf(foe.type));
+    for (let i = 2; i < roles.length; i++) {
+      if (roles[i] === roles[i-1] && roles[i] === roles[i-2])
+        assert.ok(roles.slice(i).every(role => role === roles[i]));
+    }
+  });
+}
+assert.ok(adjusted > 0);
+console.log("PASS 100 solo and four-player wave schedules with identical enemy and elite counts");

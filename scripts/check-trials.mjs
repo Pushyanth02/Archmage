@@ -205,6 +205,20 @@ try {
   await button("Abandon Run").click();
   await button("Play").waitFor();
   assert.deepEqual(await progress(), before);
+  if (process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off") {
+    await button("Settings").click();
+    await button("Data").click();
+    await button("Preview diagnostics").click();
+    const preview = await page.getByLabel("Diagnostic report").textContent();
+    const report = JSON.parse(preview);
+    assert.equal(report.mode, "training");
+    assert.ok(report.samples > 0 && report.samples <= 240);
+    assert.ok(report.medianMs <= report.p95Ms && report.p95Ms <= report.worstMs);
+    assert.equal(preview.includes(seed), false);
+    await button("Dismiss preview").click();
+    await button("Close settings").click();
+    console.log("PASS post-run diagnostics and seed exclusion");
+  }
   assert.deepEqual(errors, []);
   console.log(
     "PASS 35 practice targets, pack validation, loadout, weekly, movement, pause and save isolation",
