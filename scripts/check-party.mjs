@@ -24,6 +24,7 @@ async function exercise(capacity) {
   async function open(code) {
     const context = await browser.newContext({
       viewport: { width: 920, height: 570 },
+      hasTouch: !!code && capacity === 2,
     });
     contexts.push(context);
     const page = await context.newPage();
@@ -102,6 +103,21 @@ async function exercise(capacity) {
       }
       if (capacity === 2) {
         await guest.bringToFront();
+        if (await guest.evaluate(() => matchMedia("(pointer: coarse)").matches)) {
+          const pad = guest.locator("[data-movement-stick]");
+          const rect = await pad.boundingBox();
+          assert.ok(rect, "guest movement stick is available");
+          await guest.mouse.move(rect.x + 40, rect.y + 80);
+          await guest.mouse.down();
+          await guest.mouse.move(rect.x + 100, rect.y + 80);
+          assert.match(await pad.locator("div").last().evaluate(el => el.style.transform), /52px/);
+          await guest.mouse.up();
+          await guest.getByRole("button", {name: "Directional buttons"}).click();
+          await guest.getByRole("button", {name: "↑", exact: true}).waitFor();
+          await guest.getByRole("button", {name: "Directional buttons"}).click();
+          await pad.waitFor();
+        }
+        if (process.env.SHOT_DIR) await guest.screenshot({path: process.env.SHOT_DIR + "/guest.jpg"});
         await guest.locator(".party-roster summary").click();
         await guest.locator(".party-roster").getByText("Host", { exact: true }).waitFor();
         await guest.locator(".party-roster summary").click();

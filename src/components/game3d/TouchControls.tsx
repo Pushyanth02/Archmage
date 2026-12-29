@@ -2,7 +2,7 @@
 import {loadPrefs} from "@/game3d/trials";
 
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useEffectEvent } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { Crosshair, Repeat, Zap } from "lucide-react";
 import type { InputState } from "@/game3d/types";
@@ -61,17 +61,11 @@ function fireCycle(inp: InputState): void {
 function setAimFromMove(inp: InputState, v: boolean): void {
   inp.aimFromMove = v;
 }
-export function TouchControls({
-  input,
-  visible,
-  surge,
-  castCd,
-  blinkCd,
-  mirrored = false,
-  onCastDown,
-  tapToCast = false
-}: TouchControlsProps) {
-  const [layout]=useState(loadPrefs);
+/** Shared analog input. The owner clears its input when the control unmounts. */
+export function MovementStick({ onMove, tapToCast = false }: {
+  onMove: (x: number, z: number) => void;
+  tapToCast?: boolean;
+}) {
   const zoneRef = useRef<HTMLDivElement>(null);
   const knobRef = useRef<HTMLDivElement>(null);
   const stickElRef = useRef<HTMLDivElement>(null);
@@ -85,22 +79,6 @@ export function TouchControls({
     x: 84,
     y: 260
   }); // relative to zone
-  /* Safety: zero held inputs whenever the layer hides or unmounts. */
-  useEffect(() => {
-    if (!visible) {
-      zeroInput(input);
-      stickPointer.current = null;
-    }
-  }, [visible, input]);
-  useEffect(() => () => zeroInput(input), [input]);
-  /* v2.2 one-thumb mode: flag lives on the shared InputState — the engine
-     derives aim = player + moveDir*5 each step while this is true. */
-  useEffect(() => {
-    setAimFromMove(input, !!tapToCast);
-    return () => {
-      setAimFromMove(input, false);
-    };
-  }, [input, tapToCast]);
   /* ------------------------- left analog stick ------------------------ */
   const moveStick = (cx: number, cy: number) => {
     const dx = cx - origin.current.x;
@@ -111,7 +89,7 @@ export function TouchControls({
     const ny = len === 0 ? 0 : dy / len * clamped;
     // Screen up (dy < 0) → moveZ -1 (forward). Screen right → moveX +1.
     const gain = stickScale(len / STICK_RADIUS, 0.075) / STICK_RADIUS;
-    setMove(input, dx * gain, dy * gain);
+    onMove(dx * gain, dy * gain);
     if (knobRef.current) knobRef.current.style.transform = `translate(${nx}px, ${ny}px)`;
   };
   const onStickDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -137,14 +115,68 @@ export function TouchControls({
     e.preventDefault();
     moveStick(e.clientX, e.clientY);
   };
-  const releaseStick = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerId !== stickPointer.current) return;
+  const reset = () => {
+    if (stickPointer.current === null) return;
     stickPointer.current = null;
-    setMove(input, 0, 0);
+    onMove(0, 0);
     if (knobRef.current) knobRef.current.style.transform = "translate(0px, 0px)";
     if (stickElRef.current) stickElRef.current.style.opacity = "0";
     if (hintElRef.current) hintElRef.current.style.opacity = "1";
   };
+  const releaseStick = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerId === stickPointer.current) reset();
+  };
+  const cancel = useEffectEvent(reset);
+  useEffect(() => {
+    const clear = () => cancel();
+    window.addEventListener("blur", clear);
+    window.addEventListener("resize", clear);
+    document.addEventListener("visibilitychange", clear);
+    return () => {
+      window.removeEventListener("blur", clear);
+      window.removeEventListener("resize", clear);
+      document.removeEventListener("visibilitychange", clear);
+    };
+  }, []);
+  return <div ref={zoneRef} className="pointer-events-auto absolute bottom-0 left-0 h-[45%] w-[40%] touch-none" onPointerDown={onStickDown} onPointerMove={onStickMove} onPointerUp={releaseStick} onPointerCancel={releaseStick} onLostPointerCapture={releaseStick} data-movement-stick="">{<div ref={hintElRef} className="pointer-events-none absolute bottom-16 left-6 flex items-center justify-center rounded-full border border-dashed border-white/15 opacity-100 transition-opacity duration-300" style={{
+        width: "var(--tc-hint)",
+        height: "var(--tc-hint)"
+      }}>{<span className="text-[9px] uppercase tracking-[0.35em] text-white/40">{tapToCast ? "Move · Aim" : "Move"}</span>}</div>}{<div ref={stickElRef} className="pointer-events-none absolute opacity-0 transition-opacity duration-200" style={{
+        left: stickPos.x - STICK_BASE / 2,
+        top: stickPos.y - STICK_BASE / 2,
+        width: STICK_BASE,
+        height: STICK_BASE
+      }}>{<div className="flex h-full w-full items-center justify-center rounded-full border border-white/25 bg-black/55 shadow-[0_0_24px_rgba(0,0,0,0.5)]" style={{
+          transform: "scale(var(--tc-stick, 1))"
+        }}>{<div ref={knobRef} className="size-12 rounded-full border border-[#f5c96b]/70 bg-[#f5c96b]/25 shadow-[0_0_18px_rgba(245,201,107,0.4)]" />}</div>}</div>}</div>;
+}
+
+export function TouchControls({
+  input,
+  visible,
+  surge,
+  castCd,
+  blinkCd,
+  mirrored = false,
+  onCastDown,
+  tapToCast = false
+}: TouchControlsProps) {
+  const [layout]=useState(loadPrefs);
+  /* Safety: zero held inputs whenever the layer hides or unmounts. */
+  useEffect(() => {
+    if (!visible) {
+      zeroInput(input);
+    }
+  }, [visible, input]);
+  useEffect(() => () => zeroInput(input), [input]);
+  /* v2.2 one-thumb mode: flag lives on the shared InputState — the engine
+     derives aim = player + moveDir*5 each step while this is true. */
+  useEffect(() => {
+    setAimFromMove(input, !!tapToCast);
+    return () => {
+      setAimFromMove(input, false);
+    };
+  }, [input, tapToCast]);
   /* --------------------------- button helpers ------------------------- */ /** Hold-to-activate (cast / volley). Pointer capture keeps the press
                                                                              bound to this button even if the finger drifts off. */
   const holdHandlers = (key: "castHeld" | "volleyHeld") => ({
@@ -186,17 +218,7 @@ export function TouchControls({
   const SAFE_B = "env(safe-area-inset-bottom, 0px)";
   const SAFE_R = "env(safe-area-inset-right, 0px)";
   const COL2 = `calc(${EDGE} + var(--tc-cast) + var(--tc-gap))`; // x of the second column
-  return <div style={{"--tc-edge":layout.inset+"px","--tc-gap":layout.gap+"px"} as React.CSSProperties} className="tc-root safe-b safe-x fixed inset-0 z-20 select-none [-webkit-touch-callout:none]" data-mirrored={mirrored ? "1" : "0"} onContextMenu={e => e.preventDefault()}>{<div ref={zoneRef} className="pointer-events-auto absolute bottom-0 left-0 h-[45%] w-[40%] touch-none" onPointerDown={onStickDown} onPointerMove={onStickMove} onPointerUp={releaseStick} onPointerCancel={releaseStick}>{<div ref={hintElRef} className="pointer-events-none absolute bottom-16 left-6 flex items-center justify-center rounded-full border border-dashed border-white/15 opacity-100 transition-opacity duration-300" style={{
-        width: "var(--tc-hint)",
-        height: "var(--tc-hint)"
-      }}>{<span className="text-[9px] uppercase tracking-[0.35em] text-white/40">{tapToCast ? "Move · Aim" : "Move"}</span>}</div>}{<div ref={stickElRef} className="pointer-events-none absolute opacity-0 transition-opacity duration-200" style={{
-        left: stickPos.x - STICK_BASE / 2,
-        top: stickPos.y - STICK_BASE / 2,
-        width: STICK_BASE,
-        height: STICK_BASE
-      }}>{<div className="flex h-full w-full items-center justify-center rounded-full border border-white/25 bg-black/55 shadow-[0_0_24px_rgba(0,0,0,0.5)]" style={{
-          transform: "scale(var(--tc-stick, 1))"
-        }}>{<div ref={knobRef} className="size-12 rounded-full border border-[#f5c96b]/70 bg-[#f5c96b]/25 shadow-[0_0_18px_rgba(245,201,107,0.4)]" />}</div>}</div>}</div>}{<div className="pointer-events-none absolute bottom-0 right-0 h-[58%] w-[60%]">{<TouchButton label="Hold to cast" title={tapToCast ? "Casts toward your move direction" : undefined} className="border-[#f5c96b]/60" style={{
+  return <div style={{"--tc-edge":layout.inset+"px","--tc-gap":layout.gap+"px"} as React.CSSProperties} className="tc-root safe-b safe-x fixed inset-0 z-20 select-none [-webkit-touch-callout:none]" data-mirrored={mirrored ? "1" : "0"} onContextMenu={e => e.preventDefault()}>{<MovementStick tapToCast={tapToCast} onMove={(x, z) => setMove(input, x, z)} />}{<div className="pointer-events-none absolute bottom-0 right-0 h-[58%] w-[60%]">{<TouchButton label="Hold to cast" title={tapToCast ? "Casts toward your move direction" : undefined} className="border-[#f5c96b]/60" style={{
         right: `calc(${EDGE} + ${SAFE_R})`,
         bottom: `calc(${EDGE} + ${SAFE_B})`,
         width: "var(--tc-cast)",

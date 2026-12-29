@@ -5,6 +5,9 @@ import { PartyCombat, partyKits, idleInput } from "@/game3d/party-combat";
 import { useRiftStore } from "@/game3d/store";
 import { invite, fetchRelay } from "@/game3d/party/services";
 import { StreamWatch } from "@/game3d/party/watch";
+import { MovementStick } from "./TouchControls";
+import { usePointerCoarse } from "@/game3d/capability";
+import { elementIcon, PORTRAIT } from "@/game3d/palette";
 import { SPELLS } from "@/game3d/content";
 import { sfx } from "@/game3d/audio";
 import type { RiftEngine } from "@/game3d/engine";
@@ -17,11 +20,16 @@ interface Props {
   endHost: () => void;
 }
 const button = "px-btn min-h-11 px-4 py-2 text-sm disabled:opacity-45";
+function SeatPortrait({ seat }: { seat: number }) {
+  const form = ["stormcaller", "cryomancer", "pyromancer", "aethermancer"][seat - 1];
+  return <img alt="" className="seat-portrait" width={32} height={32} src={PORTRAIT.class(form)} />;
+}
 function Roster({ room, seat }: { room: RoomView; seat: number }) {
   return <details className="party-roster pointer-events-auto">
     <summary>P{seat} · {seat === 1 ? "Host" : "You"} · Party {room.members.length}/{room.limit}</summary>
     <div className="party-strip p-2">
-      {room.members.map(m => <div className="flex gap-2 py-1" key={m.seat}>
+      {room.members.map(m => <div className="flex items-center gap-2 py-1" key={m.seat}>
+        <SeatPortrait seat={m.seat} />
         <b>P{m.seat}</b><span className="flex-1 truncate">{m.name}</span>
         {m.seat === seat && <b>You</b>}{m.seat === 1 && <b>Host</b>}
       </div>)}
@@ -55,6 +63,8 @@ export default function PartyPanel({
     hostRun = useRef(false);
   const held = useRef(new Set<string>());
   const [videoState, setVideoState] = useState<"waiting"|"live"|"retry"|"stalled">("waiting");
+  const touch = usePointerCoarse();
+  const [arrows, setArrows] = useState(false);
   const mirrored = useRiftStore(s => s.meta.settings.leftHanded);
   const own = view?.members.find((p) => p.seat === seat);
   const guestPlaying = !!(view?.started && seat > 1);
@@ -230,14 +240,18 @@ export default function PartyPanel({
   function send() {
     if (canPlay) room.current?.setInput(input.current);
   }
+  function move(x: number, z: number) {
+    input.current.x = x;
+    input.current.z = z;
+    send();
+  }
   function keyMove(key: string, down: boolean) {
     if (down) held.current.add(key);
     else held.current.delete(key);
     const has = (a: string, b: string) =>
       Number(held.current.has(a) || held.current.has(b));
-    input.current.x = has("d", "arrowright") - has("a", "arrowleft");
-    input.current.z = has("s", "arrowdown") - has("w", "arrowup");
-    send();
+    move(has("d", "arrowright") - has("a", "arrowleft"),
+      has("s", "arrowdown") - has("w", "arrowup"));
   }
   function slot(n: number) {
     input.current.slot = n;
@@ -283,8 +297,7 @@ export default function PartyPanel({
     };
     const clear = () => {
       held.current.clear();
-      input.current = idleInput();
-      setSelected(0);
+      input.current = { ...idleInput(), slot: input.current.slot };
       send();
     };
     const visibility = () => {
@@ -293,6 +306,7 @@ export default function PartyPanel({
     window.addEventListener("keydown", event, true);
     window.addEventListener("keyup", event, true);
     window.addEventListener("blur", clear);
+    window.addEventListener("resize", clear);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       held.current.clear();
@@ -301,6 +315,7 @@ export default function PartyPanel({
       window.removeEventListener("keydown", event, true);
       window.removeEventListener("keyup", event, true);
       window.removeEventListener("blur", clear);
+      window.removeEventListener("resize", clear);
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [canPlay, field?.revision]);
@@ -357,6 +372,7 @@ export default function PartyPanel({
           set(true);
         }}
         onPointerUp={() => set(false)}
+        onPointerCancel={() => set(false)}
         onLostPointerCapture={() => set(false)}
       >
         {label}
@@ -402,16 +418,29 @@ export default function PartyPanel({
             send();
           }}
         />
+        {touch && !arrows && canPlay && (
+          <div className="guest-stick absolute inset-0 pointer-events-none" data-mirrored={mirrored}>
+            <MovementStick onMove={move} />
+          </div>
+        )}
         <div className="party-header safe-t safe-x pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-2 text-xs">
           <div className="party-strip min-w-0 px-3 py-2">
             <Roster room={view!} seat={seat} />
             {view!.notice && <small role="status">{view!.notice} · </small>}
-            Wave {field?.wave ?? "…"}
-            <br />
-            Party HP {field?.hp ?? "…"} / {field?.max ?? "…"} · Aether{" "}
-            {field?.mana ?? "…"}
+            <div className="guest-health">
+              Party HP {field?.hp ?? "…"} / {field?.max ?? "…"}
+              <progress aria-label="Party HP" value={field?.hp ?? 0} max={field?.max || 1} />
+            </div>
+            <span className="guest-mana">Aether {field?.mana ?? "…"}</span>
+            <span className="ml-2">Wave {field?.wave ?? "…"}</span>
           </div>
-          <div className="pointer-events-auto flex gap-2">
+          <div className="party-tools pointer-events-auto flex gap-2">
+            {touch && <button className={button} aria-label="Directional buttons" aria-pressed={arrows}
+              onClick={() => {
+                held.current.clear();
+                move(0, 0);
+                setArrows(!arrows);
+              }}>{arrows ? "Stick" : "Arrows"}</button>}
             <button
               className={button}
               onClick={() => {
@@ -448,13 +477,15 @@ export default function PartyPanel({
           </p>
         )}
         <div data-mirrored={mirrored} className="party-deck safe-x safe-b absolute inset-x-2 bottom-2 flex flex-wrap items-end justify-between gap-2 text-xs">
-          <div className="grid grid-cols-2 gap-1 [@media(pointer:fine)]:hidden">
+          <div className="guest-motion">
+            {touch && arrows && <div className="grid grid-cols-2 gap-1">
             {[
               ["↑", "w"],
               ["↓", "s"],
               ["←", "a"],
               ["→", "d"],
             ].map(([l, k]) => touchKey(l, k))}
+            </div>}
           </div>
           <div className="party-strip min-w-0 p-1">
             <div className="flex gap-1">
@@ -469,7 +500,8 @@ export default function PartyPanel({
                     (selected === n ? " outline outline-amber-300" : "")
                   }
                 >
-                  {n + 1} {SPELLS[el].name}
+                  <img src={elementIcon(el)} width={24} height={24} alt="" />
+                  <span>{n + 1} {SPELLS[el].name}</span>
                   {(field?.cooldowns?.[n] ?? 0) > 0 && <small className="block">{field!.cooldowns![n].toFixed(1)}s</small>}
                 </button>
               ))}
@@ -478,7 +510,7 @@ export default function PartyPanel({
               WASD move · Click to cast · Space blink
             </p>
           </div>
-          <div className="flex gap-1">
+          <div className="guest-actions flex gap-1">
             {touchKey("Cast", "fire")}
             <button
               className={button}
@@ -545,17 +577,24 @@ export default function PartyPanel({
             {view.notice && <p role="status">{view.notice}</p>}
             <ul className="divide-y divide-white/10">
               {view.members.map((m) => (
-                <li key={m.seat} className="flex justify-between py-1.5">
-                  <b className="min-w-0 truncate pr-2">
+                <li key={m.seat} className="flex items-center gap-3 py-1.5">
+                  <SeatPortrait seat={m.seat} />
+                  <b className="min-w-0 flex-1 truncate pr-2">
                     P{m.seat} · {m.name}
                     {seat === m.seat && " (You)"}
                   </b>
-                  <span>
+                  <span className={m.ready ? "text-teal-200" : "text-amber-200"}>
                     {m.seat === 1 ? "Host" : m.ready ? "Ready" : "Waiting"}
                   </span>
                 </li>
               ))}
             </ul>
+            {seat === 1 && (
+              <p className="text-sm text-[#cedff5]" role="status">
+                {view.members.length < 2 ? "Invite a player to begin." :
+                  view.members.some(m => !m.ready) ? "All players must be ready to start." : "Everyone is ready."}
+              </p>
+            )}
             {seat === 1 ? (
               <button
                 className={button + " w-full"}
