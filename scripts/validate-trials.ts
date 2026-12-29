@@ -222,3 +222,64 @@ for (const key of [null, "modes", "descriptions", "controls"] as const) {
   assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort());
   assert.ok(Object.values(es).every(value => typeof value !== "string" || value.trim()));
 }
+
+// Run the production input and spell paths with deterministic frame slices.
+// A press released between frames should survive a short cooldown, only once.
+const fired: string[] = [];
+let resonances = 0;
+run.pushHud = () => {};
+run.opts.settings = { aimAssist: false };
+run.spells.cast = (id: string) => fired.push(id);
+run.spells.triggerResonance = () => { resonances++; };
+for (const hz of [30, 60, 120]) {
+  const dt = 1 / hz;
+  begin("standard");
+  run.phase = "playing";
+  fired.length = 0;
+  run.equipped[0] = { merged: [a,b] };
+  run.cooldowns[0] = 0.1;
+  run.pressCast();
+  run.input.castHeld = false;
+  assert.equal(run.castBuffer, 0.13);
+  for (let frame = 0; frame < hz / 3; frame++) {
+    if (frame === Math.floor(0.08 * hz)) run.cooldowns[0] = 0;
+    run.processInput(dt);
+  }
+  assert.deepEqual(fired, [a, b]);
+  assert.equal(run.pendingCasts.length, 0);
+  assert.equal(run.player.aether, 100 - merged.mana);
+  assert.equal(run.cooldownDurations[0], merged.cd * run.player.cdMult);
+  assert.ok(run.cooldowns[0] > 0 && run.cooldowns[0] < run.cooldownDurations[0]);
+  run.cooldowns[0] = 1;
+  run.pressCast();
+  run.input.castHeld = false;
+  run.input.blink = true;
+  run.player.blinkCd = 1;
+  run.processInput(dt);
+  assert.ok(Math.abs(run.blinkBuffer + dt - 0.14) < 1e-9);
+  for (let frame = 1; frame < Math.ceil(0.15 * hz); frame++) run.processInput(dt);
+  run.cooldowns[0] = 0;
+  run.player.blinkCd = 0;
+  run.processInput(dt);
+  assert.deepEqual(fired, [a, b]);
+  assert.equal(run.player.x, 0);
+  assert.equal(run.player.blinkCd, 0);
+  run.player.surgeActive = 1;
+  run.tryCast();
+  assert.equal(run.player.aether, 100 - merged.mana);
+  assert.equal(run.cooldownDurations[0], merged.cd * run.player.cdMult * 0.55);
+  run.phase = "paused";
+  run.swapSlots(0, 1);
+  assert.equal(run.cooldowns[1], run.cooldownDurations[1]);
+  assert.equal(run.cooldownDurations[0], 0);
+}
+for (const delay of [1.499, 1.5, 1.501]) {
+  resonances = 0;
+  run.lastCast = null;
+  run.time = 0;
+  run.executeCast(a);
+  run.time = delay;
+  run.executeCast(b);
+  assert.equal(resonances, delay <= 1.5 ? 1 : 0);
+}
+console.log("PASS tap buffering, expired blink, merged costs, Surge and swap at 30/60/120 Hz and resonance boundary");
