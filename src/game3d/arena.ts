@@ -1361,7 +1361,7 @@ function inlayPaths(glow: Bucket, seed: number, obstacles: Array<{x: number; z: 
 export function buildArena(
   act: ActDef,
   rng: RNG,
-  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; route?: RouteKind; decor?: (kind: ModelKind) => THREE.Group | null },
+  opts: { quality: number; terrain?: TerrainId; layout?: ArenaLayoutKind; route?: RouteKind; extendedRoutes?: boolean; decor?: (kind: ModelKind) => THREE.Group | null },
 ): ArenaVisuals {
   const quality = Number.isFinite(opts.quality) ? THREE.MathUtils.clamp(opts.quality, 0.5, 1) : 1;
   const colors = {
@@ -1393,7 +1393,7 @@ export function buildArena(
   const terrain = opts.terrain !== undefined && opts.terrain in TERRAIN_KITS ? opts.terrain : "rubble";
   const kind: ArenaLayoutKind = opts.layout ?? TERRAIN_KIND_FALLBACK[terrain] ?? "scatter";
   const kit = TERRAIN_KITS[terrain];
-  const routes = opts.route ? planRoutes(opts.route, layout) : undefined;
+  const routes = opts.route ? planRoutes(opts.route, layout, opts.extendedRoutes) : undefined;
   const obstacles = routes?.obstacles ?? planObstacles(layout, kind, kit.density);
   /* lanes only: recover the seeded row axis by echoing the layout stream's
    lanes pre-draws on a same-seeded mirror (pure; real streams untouched) */

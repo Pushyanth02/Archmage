@@ -3115,6 +3115,7 @@ export class RiftEngine {
       terrain,
       layout: layoutKind,
       route: routeForAct(this.runSeed, virtualActId),
+      extendedRoutes: this.runSeed.startsWith("v3-"),
       decor: k => this.assets.spawnModel(k)
     });
     /* rune rubble collision circles (plan §7) — gameplay reads these for the

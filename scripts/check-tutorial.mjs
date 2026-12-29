@@ -108,6 +108,11 @@ async function exercise(touch) {
   const title = codex.getByRole("heading", { name: "The Codex" });
   assert.ok(await title.evaluate((el) => el.scrollWidth <= el.clientWidth), "Codex heading clipped");
   await decodeArt(".codex-list img");
+  await button("Edit loadout").click();
+  await page.locator(".trial-grid").first().waitFor();
+  await button("Done").click();
+  await page.locator(".trial-panel").waitFor({ state: "hidden" });
+  await codex.waitFor();
   await codex.getByLabel("Codex section", { exact: true }).selectOption("spells");
   await codex.getByText("Aether", { exact: true }).first().waitFor();
   await decodeArt(".codex-list .school-emblem img");

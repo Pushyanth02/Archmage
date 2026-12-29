@@ -232,12 +232,12 @@ export function hashSeed(s) {
 }
 export function randomSeedString() {
   const words = ["rune", "veil", "ember", "tide", "crown", "star", "gloom", "pyre", "frost", "echo", "hex", "dawn"];
-  return `v2-${words[Math.floor(Math.random() * words.length)]}-${Math.floor(1000 + Math.random() * 9000)}`;
+  return `v3-${words[Math.floor(Math.random() * words.length)]}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 /** Unversioned seeds retain the original generator. Rotate the new layouts
  * in a seeded order so every run sees all three within the first 30 waves. */
 export function routeForAct(seed: string, act: number): import("./routes").RouteKind | undefined {
-  if (!seed.startsWith("v2-")) return undefined;
+  if (!/^v[23]-/.test(seed)) return undefined;
   const rng: RNG = streamRng(seed, "routes");
   const order = rng.shuffle<import("./routes").RouteKind>(["causeway", "courts", "grove"]);
   return order[(act - 1) % order.length];

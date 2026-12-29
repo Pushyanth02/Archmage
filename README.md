@@ -63,7 +63,7 @@ Touch and gamepad have full equivalents — see **Codex → Controls** in game.
 
 ## Connected maps
 
-New seeds begin with `v2-`. Each run visits three route types in a seeded order over the first three acts. Roads lead through open ground. The tactical map shows paths in blue and obstacles in slate. You can still move freely off the roads.
+New seeds begin with `v3-`. The causeway gains outer loops, the courtyards have flanking entrances and the grove has two crossing lanes. Replay `v2-` seeds for the original connected layouts. Daily and weekly challenges still use those layouts. Each run visits three route types in a seeded order over the first three acts. Roads lead through open ground. The tactical map shows paths in blue and obstacles in slate. You can still move freely off the roads.
 
 Select the seed on the title screen and enter one of these to try its opening map.
 
