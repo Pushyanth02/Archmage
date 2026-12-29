@@ -1546,7 +1546,7 @@ export function SettingsModal() {
                 </section>
                 <section className="flex flex-col gap-2">
                   <SectionLabel>Performance</SectionLabel>
-                  <ToggleRow label="Auto performance" hint="Eases resolution to target 60 fps" checked={st.autoQuality} onChange={v => apply({ autoQuality: v })} />
+                  <ToggleRow label="Auto performance" hint="Adjusts resolution to your frame limit, up to 60 fps" checked={st.autoQuality} onChange={v => apply({ autoQuality: v })} />
                   <ToggleRow label="Performance overlay" hint="FPS and render telemetry · F3" checked={st.perfOverlay} onChange={v => apply({ perfOverlay: v })} />
                   <div className="rounded-lg border border-[#3D3152] bg-[#140E1D]/80 px-3 py-2.5">
                     <div className="text-xs uppercase tracking-wider text-[#BFB5D4]">Frame-rate cap</div>
@@ -1557,7 +1557,7 @@ export function SettingsModal() {
                       ))}
                     </div>
                   </div>
-                  <ToggleRow label="Battery saver" hint="Below 20% charge: ease quality and cap 30 fps" checked={st.batterySaver} onChange={v => apply({ batterySaver: v })} />
+                  <ToggleRow label="Battery saver" hint="At 20% or less, lower resolution and cap at 30 fps while unplugged" checked={st.batterySaver} onChange={v => apply({ batterySaver: v })} />
                 </section>
                 <section className="flex flex-col gap-2">
                   <SectionLabel>Display</SectionLabel>

@@ -134,7 +134,9 @@ const _mergedHudCache = new WeakMap<object, { ids: string; names: string; color:
 export class QualityGovernor {
   static EMA_ALPHA = 0.06;
   static SLOW_MS = 18.5;
-  static FAST_MS = 13.5;
+  // Let a stable 60 Hz display recover after a temporary overload. A
+  // 13.5 ms threshold required a refresh rate above 74 Hz to recover.
+  static FAST_MS = 17;
   static SLOW_HOLD = 1.5;
   static FAST_HOLD = 5;
   static STEP_DOWN = 0.1;
@@ -158,18 +160,24 @@ export class QualityGovernor {
     this.fastT = 0;
     this.seeded = false;
   }
-  /** Feed one frame. `active` = autoQuality enabled AND actually playing AND
-  *  the document visible. Returns true when `scale` changed this call. */
-  update(frameMs, dt, active) {
-    if (!active) {
-      const was = this.scale;
+  /** Keep the current scale through pause, hidden tabs and upgrade screens.
+   * Only an explicit switch to manual quality discards the learned scale.
+   * A user or battery cap contributes intentional idle time to rawMs. */
+  observe(rawMs: number, capMs: number, enabled: boolean, playing: boolean) {
+    if (!enabled) {
+      if (this.scale === QualityGovernor.MAX_SCALE && !this.seeded) return false;
+      const changed = this.scale !== QualityGovernor.MAX_SCALE;
       this.scale = QualityGovernor.MAX_SCALE;
-      this.slowT = 0;
-      this.fastT = 0;
       this.cooldown = 0;
-      this.seeded = false;
-      return was !== this.scale;
+      this.arm();
+      return changed;
     }
+    if (!playing || !Number.isFinite(rawMs) || rawMs <= 0) return false;
+    const budgetMs = Math.max(1000 / 60, capMs);
+    // Normalize the pressure to our 60 Hz thresholds. Time the governor
+    // independently of the 50 ms simulation clamp on very slow devices.
+    const frameMs = Math.min(100, rawMs * (1000 / 60) / budgetMs);
+    const dt = Math.min(rawMs / 1000, 0.2);
     if (this.warmup > 0) {
       this.warmup -= dt;
       this.slowT = 0;
@@ -1045,24 +1053,23 @@ export class RiftEngine {
   dynamicScale() {
     return this.opts.settings.autoQuality ? this.governor.scale : 1;
   }
-  /** Effective device pixel ratio: capped by device tier, scaled by the
-  *  user quality slider AND the adaptive governor's dynamic scale. */
+  effectiveQuality() {
+    const manual = this.opts.settings.quality ?? 1;
+    return (this.batteryLow ? Math.min(manual, 0.7) : manual) * this.dynamicScale();
+  }
+  /** Resize checks and rendering must use identical battery and DPR caps. */
   effectivePixelRatio() {
-    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * (this.opts.settings.quality ?? 1) * this.dynamicScale();
+    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * this.effectiveQuality();
     return Math.max(0.25, pr);
   }
   applyQuality() {
     const s = this.opts.settings;
-    /* v2.2 battery-aware mode: while engaged the render scale eases to ≤70%
-       (the governor may trim further); manual quality returns on recharge. */
-    const quality = this.batteryLow ? Math.min(s.quality ?? 1, 0.7) : (s.quality ?? 1);
-    const dyn = this.dynamicScale();
-    const pr = Math.min(window.devicePixelRatio ?? 1, this.dprCap) * quality * dyn;
-    const prClamped = Math.max(0.25, pr);
-    this.renderer.setPixelRatio(prClamped);
+    const prClamped = this.effectivePixelRatio();
+    // Three resizes its drawing buffer on setPixelRatio, even for a no-op.
+    if (Math.abs(prClamped - this.lastAppliedPR) > 1e-4) this.renderer.setPixelRatio(prClamped);
     this.lastAppliedPR = prClamped;
     /* particle/effect density follows the EFFECTIVE quality (slider × dynamic) */
-    this.vfx?.setQuality(quality * dyn);
+    this.vfx?.setQuality(this.effectiveQuality());
     /* brightness slider → tone-mapping exposure. Stored as an integer percent
     50..250 (10-a); exposure = base 1.25 × percent/100. Default 130. */
     const brightness = THREE.MathUtils.clamp(s.brightness ?? 130, 50, 250);
@@ -1082,8 +1089,13 @@ export class RiftEngine {
    *  quality clamp. Called from the constructor and every setSettings. */
   syncSettingsDerived() {
     setActiveElementPalette(this.opts.settings.palette ?? "default");
+    const bat = this.battery;
+    this.batteryLow = !!bat && this.opts.settings.batterySaver !== false && !bat.charging &&
+      bat.level <= (this.batteryLow ? 0.25 : 0.2);
     const cap = Number(this.opts.settings.fpsCap) || 0;
-    this.fpsCapMs = cap > 0 ? Math.max(1000 / cap, this.batteryLow ? 1000 / 30 : 0) : (this.batteryLow ? 1000 / 30 : 0);
+    const capMs = Math.max(cap > 0 ? 1000 / cap : 0, this.batteryLow ? 1000 / 30 : 0);
+    if (capMs !== this.fpsCapMs) this.governor.arm();
+    this.fpsCapMs = capMs;
   }
   /* ------------------------ v2.2 wake lock ------------------------------- */
   /** Hold the screen awake while a run is live. Best-effort: unsupported
@@ -1127,16 +1139,11 @@ export class RiftEngine {
     this.battery?.removeEventListener("chargingchange", this.onBatteryEvent);
     this.battery = null;
   }
-  /** Engage below 20% while discharging; release at >25% or on charge.
-   *  Hysteresis prevents flapping at the boundary. One banner per run. */
+  /** Re-evaluate the same rule for browser events and live setting changes. */
   evaluateBattery() {
-    const bat = this.battery;
-    if (!bat) return;
-    const low = !bat.charging && bat.level <= 0.2;
-    const changed = low !== this.batteryLow;
-    this.batteryLow = low && this.opts.settings.batterySaver !== false;
-    if (changed) {
-      this.syncSettingsDerived();
+    const previous = this.batteryLow;
+    this.syncSettingsDerived();
+    if (previous !== this.batteryLow) {
       this.applyQuality();
       if (this.batteryLow && this.phase === "playing") {
         this.opts.callbacks.onBanner("BATTERY SAVER", "Quality eased and frames capped to hold your charge", "#43e8d8");
@@ -1608,7 +1615,8 @@ export class RiftEngine {
       /* gamepad first, so this frame's sim steps consume fresh input */
       this.pollGamepad();
       /* adaptive quality: EMA of frame time, only while truly playing */
-      if (this.governor.update(Math.min(rawMs, 100), dt, this.opts.settings.autoQuality && this.phase === "playing" && !document.hidden)) {
+      if (this.governor.observe(rawMs, this.fpsCapMs, this.opts.settings.autoQuality,
+        this.phase === "playing" && !document.hidden)) {
         this.applyQuality();
       }
       /* juice clocks run on real time */
