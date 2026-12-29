@@ -1005,7 +1005,7 @@ export const ENEMY_DEFS: Record<EnemyType, EnemyDef> = {
     body: "brute"
   }
 };
-export const ENEMY_ORDER = Object.keys(ENEMY_DEFS).filter(t => t !== "boss");
+export const ENEMY_ORDER = Object.keys(ENEMY_DEFS).filter((t): t is Exclude<EnemyType, "boss"> => t !== "boss");
 export const ELITE_DEFS: Record<EliteAffix, EliteDef> = {
   blazing: {
     name: "Blazing",
