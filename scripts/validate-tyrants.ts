@@ -1,3 +1,4 @@
+import { bossBar, validBar } from "../src/game3d/party/boss";
 import assert from "node:assert/strict";
 import * as THREE from "three";
 import { BOSS_DEFS, mulberry32 } from "../src/game3d/content";
@@ -36,6 +37,13 @@ for (const def of BOSS_DEFS) {
     b.ringR = 1;
     for (const reduced of [false, true]) {
       assert.ok(bossCue(b));
+      const guest = bossBar(e);
+      assert.ok(validBar(guest));
+      assert.equal(guest.cue, bossCue(b));
+      assert.equal(guest.percent, 100);
+      assert.ok(!validBar({ ...guest, percent: Infinity }));
+      assert.ok(!validBar({ ...guest, name: "x".repeat(49) }));
+      assert.equal(bossBar({ ...e, hp: 0 }), undefined);
       test.update(b, 0, 0, reduced, crown);
       assert.ok(test.floor.visible);
       const rays = test.floor.children.filter((r) => r.visible);

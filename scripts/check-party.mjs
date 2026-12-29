@@ -158,6 +158,11 @@ async function exercise(capacity) {
       assert.equal(await guests[0].getByRole("button", { name: "Cast", exact: true }).isDisabled(), true);
     }
     await host.getByRole("button", { name: "End room" }).click();
+    if (capacity === 2) {
+      await host.getByRole("button", { name: "Cancel", exact: true }).click();
+      await host.getByRole("button", { name: "End room" }).click();
+    }
+    await host.getByRole("button", { name: "Confirm end" }).click();
     for (const guest of guests)
       await guest
         .getByText("The host closed the room or disconnected.")

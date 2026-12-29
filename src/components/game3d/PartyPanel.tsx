@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { bossBar } from "@/game3d/party/boss";
 import { PartyRoom, type RoomView, type Field } from "@/game3d/party/room";
 import { PartyCombat, partyKits, idleInput } from "@/game3d/party-combat";
 import { useRiftStore } from "@/game3d/store";
@@ -61,6 +62,21 @@ function Roster({ room, seat, connection }: {
     </div>
   </details>;
 }
+function EndRoom({ end }: { end: () => void }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const timeout = setTimeout(() => setArmed(false), 6000);
+    return () => clearTimeout(timeout);
+  }, [armed]);
+  return armed ? (
+    <>
+      <button className="min-h-11 px-2 underline" onClick={() => setArmed(false)}>Cancel</button>
+      <button className="min-h-11 px-2 font-bold text-[#ffad92]" onClick={end}>Confirm end</button>
+    </>
+  ) : <button className="min-h-11 px-2 underline" onClick={() => setArmed(true)}>End room</button>;
+}
+
 export default function PartyPanel({
   engine,
   initialCode,
@@ -220,6 +236,7 @@ export default function PartyPanel({
             countdown: Math.ceil(e.countdownT),
             revision: e.party?.revision,
             cooldowns: a?.cooldowns,
+            boss: bossBar(e.enemies.boss),
           };
         },
       }, relay);
@@ -412,9 +429,7 @@ export default function PartyPanel({
       >
         <Roster room={view!} seat={seat} connection={room} />
         {view!.notice && <small className="party-notice" role="status">{view!.notice}</small>}
-        <button className="min-h-11 px-2 underline" onClick={leave}>
-          End room
-        </button>
+        <EndRoom end={leave} />
       </div>
     );
   if (guestPlaying)
@@ -459,6 +474,13 @@ export default function PartyPanel({
             <span className="guest-mana">Aether {field?.mana ?? "…"}</span>
             <span className="ml-2">Wave {field?.wave ?? "…"}</span>
           </div>
+          {field?.boss && canPlay && (
+            <div className="party-strip guest-boss pointer-events-none text-center">
+              <div className="truncate font-bold text-white">{field.boss.name} · {field.boss.percent}%</div>
+              <progress aria-label="Boss health" max={100} value={field.boss.percent} />
+              {field.boss.cue && <div className="font-bold text-[#ffdf93]">{field.boss.cue}</div>}
+            </div>
+          )}
           <div className="party-tools pointer-events-auto flex gap-2">
             {touch && <button className={button} aria-label="Directional buttons" aria-pressed={arrows}
               onClick={() => {

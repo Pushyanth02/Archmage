@@ -1330,3 +1330,13 @@ img[src$="/icons/crystal.png"] { filter: hue-rotate(93deg) saturate(1.65); }
   cursor: pointer;
 }
 .codex-guide button:hover, .practice-link:hover { background: #1b4660; }
+.guest-boss { flex: 1; min-width: 0; max-width: 260px; padding: 6px; }
+.guest-boss progress { display: block; width: 100%; height: 7px; margin-block: 3px; accent-color: #ff587a; }
+@media (max-width: 760px) {
+  .party-header:has(.guest-boss) .party-tools { flex-wrap: wrap; justify-content: flex-end; max-width: 37%; gap: 4px; }
+  .party-header .guest-boss { font-size: 11px; padding: 4px; }
+}
+@media (max-width: 519px) {
+  .party-header:has(.guest-boss) { flex-wrap: wrap; }
+  .party-header .guest-boss { order: 1; flex: 0 0 85%; margin-inline: auto; }
+}

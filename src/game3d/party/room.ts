@@ -1,3 +1,4 @@
+import { validBar, type BossBar } from "./boss";
 import { readStream } from "./stats";
 import Peer, {
   type DataConnection,
@@ -27,6 +28,7 @@ export type Field = {
   blink: number;
   countdown?: number;
   cooldowns?: number[];
+  boss?: BossBar;
   revision?: number;
 };
 type Hooks = {
@@ -226,6 +228,7 @@ export class PartyRoom {
           )
         ) {
           const field = f as Field;
+          if (field.boss !== undefined && !validBar(field.boss)) return;
           if (field.countdown !== undefined && !Number.isFinite(field.countdown)) return;
           if (field.cooldowns !== undefined && (!Array.isArray(field.cooldowns) ||
             field.cooldowns.length !== 3 || !field.cooldowns.every(Number.isFinite))) return;
