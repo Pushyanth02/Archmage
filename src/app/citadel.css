@@ -1300,3 +1300,9 @@ img[src$="/icons/crystal.png"] { filter: hue-rotate(93deg) saturate(1.65); }
 }
 .guest-stick [data-movement-stick] > div:first-child span { color: #eff6ff; font-size: 11px; font-weight: 650; }
 .party-deck .party-strip button span { white-space: nowrap; font-size: 11px; }
+[data-hud-slots] [data-slot-cd].need-aether {
+  background: #08172ac9;
+  color: #b1eaff;
+  font: 750 12px/1 system-ui, sans-serif;
+  padding: 0;
+}

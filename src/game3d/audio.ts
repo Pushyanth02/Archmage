@@ -333,6 +333,9 @@ interface AmbienceLayer extends LayerCore {
 import { profile } from "./bestiary";
 export class Sfx {
   private lastFoe = -1;
+  private lastHit = -1;
+  private lastCrit = -1;
+  private lastFall = -1;
   /* -- audio graph (created lazily on first resume()) -- */
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -586,9 +589,11 @@ export class Sfx {
     const k = 0.55 + 0.6 * i; // intensity → gain/brightness scalar
     if(name.startsWith("foe.") || name.startsWith("fall.")){
       const info=profile(name.split(".")[1]);
-      if(!info || t-this.lastFoe<.075)return;
-      this.lastFoe=t;
-      const fall=name.startsWith("fall.");
+      // A crowd falling together must not silence the next enemy warning.
+      const fall = name.startsWith("fall.");
+      if (!info || t - (fall ? this.lastFall : this.lastFoe) < .075) return;
+      if (fall) this.lastFall = t;
+      else this.lastFoe = t;
       const freq=info.pitch*(fall?.7:1);
       this.tone({at:t,type:info.flying?"sine":info.hp>85?"sawtooth":"triangle",
         f0:freq, f1:freq*(fall?.31:info.shootsEvery?1.64:.59), dur:fall?.21:.14,a:.008,g:.052*k,
@@ -695,6 +700,8 @@ export class Sfx {
         }
       case "hit":
         {
+          if (t - this.lastHit < .055) return;
+          this.lastHit = t;
           // Thud + spark: filtered noise crunch over a falling sine body.
           this.noise({
             at: t,
@@ -735,6 +742,8 @@ export class Sfx {
         }
       case "crit":
         {
+          if (t - this.lastCrit < .09) return;
+          this.lastCrit = t;
           // Heavier thud with a mid "bite" band and a high crack.
           this.tone({
             at: t,

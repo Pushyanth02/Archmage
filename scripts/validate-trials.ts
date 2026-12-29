@@ -71,6 +71,7 @@ const game = Object.assign(Object.create(RiftEngine.prototype), {
   equipped: [a, b, null],
   selected: 0,
   cooldowns: [0.3, 0.1, 0],
+  cooldownDurations: [0.7, 0.5, 0],
   updateStaffColor() {},
   pushHud() {},
   input: {},
@@ -82,6 +83,23 @@ const game = Object.assign(Object.create(RiftEngine.prototype), {
 game.swapSlots(0, 1);
 assert.equal(game.selected, 1);
 assert.equal(game.cooldowns[1], 0.3);
+assert.equal(game.cooldownDurations[1], 0.7);
+for (const surge of [0, 1]) {
+  const fired: string[] = [];
+  const caster = Object.assign(Object.create(RiftEngine.prototype), {
+    player: { aether: 100, surgeActive: surge, cdMult: .9 },
+    opts: { settings: { aimAssist: false } },
+    cooldowns: [0,0,0], cooldownDurations: [0,0,0], equipped: [{merged: [a,b]}],
+    selected: 0, pendingCasts: [], evolved: {}, executeCast(el: string) { fired.push(el); },
+  });
+  caster.tryCast();
+  caster.tryCast();
+  assert.deepEqual(fired, [a]);
+  assert.deepEqual(caster.pendingCasts, [{element: b, t: .14}]);
+  assert.equal(caster.player.aether, 100 - (surge ? 0 : merged.mana));
+  assert.equal(caster.cooldowns[0], merged.cd * .9 * (surge ? .55 : 1));
+  assert.equal(caster.cooldownDurations[0], caster.cooldowns[0]);
+}
 game.chooseLink("ember");
 assert.equal(game.activeLink, "ember");
 game.chooseLink("oak");

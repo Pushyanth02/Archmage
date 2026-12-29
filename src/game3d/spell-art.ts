@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { elementColor, type ElementId } from "./content";
 
 type Motion =
+  | "fracture"
   | "eruption"
   | "implosion"
   | "front"
@@ -15,9 +16,9 @@ interface Pattern {
   life: number;
 }
 const PATTERNS: Record<string, Pattern> = {
-  fire: { shape: "rock", motion: "eruption", count: 16, life: 0.48 },
-  ice: { shape: "shard", motion: "eruption", count: 9, life: 0.58 },
-  lightning: { shape: "shard", motion: "scatter", count: 12, life: 0.22 },
+  fire: { shape: "rock", motion: "eruption", count: 12, life: 0.35 },
+  ice: { shape: "shard", motion: "fracture", count: 7, life: 0.43 },
+  lightning: { shape: "shard", motion: "scatter", count: 6, life: 0.16 },
   earth: { shape: "rock", motion: "eruption", count: 10, life: 0.57 },
   shadow: { shape: "wisp", motion: "spiral", count: 13, life: 0.48 },
   light: { shape: "shard", motion: "column", count: 6, life: 0.35 },
@@ -137,7 +138,7 @@ export class SpellArt {
     slot.age = 0;
     slot.size = size;
     // Anchor fractures to the incoming trajectory. Fire keeps a radial blast.
-    slot.arc = heading === undefined ? 0 : name === "ice" ? 1.75 :
+    slot.arc = heading === undefined ? 0 : name === "ice" ? 0.72 :
       name === "lightning" ? 2.6 : name === "blood" || name === "light" ? .85 : 0;
     slot.seed = heading ?? this.cursor * 2.39996;
     slot.color.set(utilityColors[name] ?? elementColor(name as ElementId));
@@ -152,7 +153,8 @@ export class SpellArt {
     seal.material.uniforms.inward.value =
       pattern.motion === "implosion" ? 1 : 0;
     seal.material.uniforms.age.value = 0;
-    seal.visible = quality >= 0.65;
+    // Brief directional hits leave safe lanes and hostile ground cues visible.
+    seal.visible = quality >= 0.65 && name !== "lightning" && name !== "ice";
     const mesh = slot.mesh;
     mesh.geometry = this.geometries[pattern.shape];
     mesh.count = Math.max(2, Math.round(pattern.count * quality));
@@ -193,7 +195,13 @@ export class SpellArt {
         let height = size * 0.05;
         let length = size * (0.08 + 0.09 * jitter) * fade;
         let width = length * 0.44;
-        if (pattern.motion === "eruption") {
+        if (pattern.motion === "fracture") {
+          // A narrow ridge of splinters rises in the direction of travel.
+          radius = size * (.08 + .4 * f + .16 * t);
+          height += size * Math.sin(Math.PI * t) * (.06 + .12 * jitter);
+          length *= 2.4;
+          width *= .65;
+        } else if (pattern.motion === "eruption") {
           radius *= 0.45 + jitter;
           height += size * Math.sin(Math.PI * t) * (0.12 + 0.35 * jitter);
           length *= pattern.shape === "shard" ? 2.1 : 0.9;
@@ -203,6 +211,9 @@ export class SpellArt {
         } else if (pattern.motion === "column" || pattern.motion === "spiral") {
           height += size * (0.08 + 0.55 * t) * (0.4 + f);
         } else if (pattern.motion === "scatter") {
+          radius *= 1.45 - t * .6;
+          length *= 2.1;
+          width *= .5;
           height += size * (1 - t) * jitter * 0.25;
         }
         o.position.set(Math.sin(a) * radius, height, Math.cos(a) * radius);

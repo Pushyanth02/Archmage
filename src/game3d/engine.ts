@@ -490,7 +490,7 @@ export function planSpellOfferCommit(equipped: ReadonlyArray<string | { merged: 
     selected: targetSlot
   };
 }
-import { links, loadPrefs, trialDefaults, type Trial } from "./trials";
+import { links, loadPrefs, slotStats, trialDefaults, type Trial } from "./trials";
 export class RiftEngine {
   get inLesson(){return !!this.lesson}
   trial:Trial=trialDefaults();
@@ -535,7 +535,7 @@ export class RiftEngine {
   }
   swapSlots(a:number,b:number){
     if(this.phase!=="paused"||this.party||this.lesson||this.trial.mode==="single"||![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<3))return;
-    for(const list of [this.equipped,this.cooldowns]) [list[a],list[b]]=[list[b],list[a]];
+    for(const list of [this.equipped,this.cooldowns,this.cooldownDurations]) [list[a],list[b]]=[list[b],list[a]];
     if(this.selected===a)this.selected=b;else if(this.selected===b)this.selected=a;
     this.updateStaffColor();this.pushHud();
   }
@@ -673,6 +673,7 @@ export class RiftEngine {
   equipped;
   selected;
   cooldowns;
+  cooldownDurations: number[];
   lastCast;
   pendingCasts;
   volleyTimer;
@@ -790,6 +791,7 @@ export class RiftEngine {
     this.equipped = [...STARTER_SPELLS];
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
+    this.cooldownDurations = [0, 0, 0];
     this.lastCast = null;
     this.pendingCasts = [];
     this.volleyTimer = 0;
@@ -1218,6 +1220,7 @@ export class RiftEngine {
     if (!this.lesson && trial.mode==="standard") for (const id of trial.loadout) this.opts.callbacks.onSpellSeen(id);
     this.selected = 0;
     this.cooldowns = [0, 0, 0];
+    this.cooldownDurations = [0, 0, 0];
     this.lastCast = null;
     this.pendingCasts = [];
     /* systems */
@@ -1618,8 +1621,9 @@ export class RiftEngine {
        * just stepped sim time. A run that felt like a minute no longer
        * reports 0:17. */
       if (simActive) this.stats.timeSec += dt;
-      let simDt = dt * this.slowmoF;
-      if (this.hitStopT > 0) simDt = 0;
+      // Never pause network input, movement, attack warnings or cooldowns for a hit.
+      // Deliberate slow motion remains a solo mechanic.
+      const simDt = this.party ? dt : dt * this.slowmoF;
       /* ============================================================ *
       *  FRAME ORDER (10-d update-order audit — keep this contract)  *
       *                                                              *
@@ -1667,7 +1671,7 @@ export class RiftEngine {
       this.updatePickupVisuals(dt);
       /* 4. vfx — pools + death-linger corpses (pause-frozen) */
       if (simActive || this.phase !== "paused") {
-        this.enemies.updateDying(dt);
+        this.enemies.updateDying(this.hitStopT > 0 && !this.vfx.reduced ? 0 : dt);
         this.vfx.update(dt);
       }
       /* 5. world */
@@ -1937,22 +1941,8 @@ export class RiftEngine {
     if (!slot) return;
     if (this.cooldowns[this.selected] > 0) return;
     const surge = this.player.surgeActive > 0;
-    const elements = typeof slot === "string" ? [slot] : slot.merged;
-    /* cost = sum (merged gets a modest discount); surge is free.
-    v2.2: an EVOLVED spell's mana/cd multipliers apply here — the same
-    evolvedSpellDef the cast itself uses (one source of truth). */
-    let cost = 0;
-    let cd = 0;
-    for (const el of elements) {
-      const def = evolvedSpellDef(el, this.evolved[el]);
-      cost += def.manaCost;
-      cd = Math.max(cd, def.cooldown);
-    }
-    if (elements.length > 1) {
-      cost *= 0.72;
-      cd *= 0.8;
-    }
-    if (surge) cost = 0;
+    const { parts: elements, mana, cd } = slotStats(slot, this.evolved);
+    const cost = surge ? 0 : mana;
     if (this.player.aether < cost) {
       if (this.castDenyT <= 0) {
         this.castDenyT = 0.35;
@@ -1965,6 +1955,7 @@ export class RiftEngine {
     this.castBuffer=0;
     this.player.aether -= cost;
     this.cooldowns[this.selected] = cd * this.player.cdMult * (surge ? 0.55 : 1);
+    this.cooldownDurations[this.selected] = this.cooldowns[this.selected];
     /* aim assist: bend the weave toward the nearest marked foe */
     if (this.opts.settings.aimAssist) this.applyAimAssist();
     /* cast: first element now, rest staggered (merged slot auto-resonates) */
@@ -3146,18 +3137,21 @@ export class RiftEngine {
   /* --------------------------------- HUD --------------------------------- */
   pushHud() {
     const p = this.player;
+    let aetherShortfall = 0;
     for (let i = 0; i < 3; i++) {
       const slot = this.equipped[i];
-      let has = false;
+      if (slot && i === this.selected && p.surgeActive <= 0 && !this.cooldowns[i]) {
+        const cost = typeof slot === "string"
+          ? evolvedSpellDef(slot as ElementId, this.evolved[slot]).manaCost
+          : slotStats(slot, this.evolved).mana;
+        aetherShortfall = Math.max(0, Math.ceil(cost - p.aether));
+      }
       if (typeof slot === "string") {
         const def = evolvedSpellDef(slot as ElementId, this.evolved[slot]);
         hudSpellIds[i] = slot;
         hudSpellNames[i] = def.name;
         hudSpellColors[i] = def.color;
         hudSpellEvolved[i] = !!this.evolved[slot] && this.evolved[slot] !== "seen";
-        hudCooldowns[i] = Math.min(1, this.cooldowns[i] / (def.cooldown * p.cdMult));
-        hudCooldownSeconds[i] = Math.max(0, this.cooldowns[i]);
-        has = true;
       } else if (slot) {
         /* merged-slot strings are derived once per slot object and cached —
            the join/split work never runs on the 30 Hz path twice */
@@ -3171,19 +3165,16 @@ export class RiftEngine {
         hudSpellNames[i] = mc.names;
         hudSpellColors[i] = mc.color;
         hudSpellEvolved[i] = false;
-        hudCooldowns[i] = Math.min(1, this.cooldowns[i] / (SPELLS[slot.merged[0]].cooldown * p.cdMult));
-        hudCooldownSeconds[i] = Math.max(0, this.cooldowns[i]);
-        has = true;
       } else {
         hudSpellIds[i] = "";
         hudSpellNames[i] = "—";
         hudSpellColors[i] = "#3a3352";
         hudSpellEvolved[i] = false;
       }
-      if (!has) {
-        hudCooldowns[i] = 0;
-        hudCooldownSeconds[i] = 0;
-      }
+      // Use the original cast duration, even if Surge expired or the slots moved.
+      const duration = this.cooldownDurations[i];
+      hudCooldownSeconds[i] = slot ? Math.max(0, this.cooldowns[i]) : 0;
+      hudCooldowns[i] = duration > 0 ? Math.min(1, hudCooldownSeconds[i] / duration) : 0;
     }
     const boss = this.enemies.boss;
     let bossSnap: { name: string; title: string; hp: number; hpMax: number; color: string } | null = null;
@@ -3214,6 +3205,7 @@ export class RiftEngine {
       spellNames: hudSpellNames,
       spellColors: hudSpellColors,
       selected: this.selected,
+      aetherShortfall,
       cooldowns: hudCooldowns,
       cooldownSeconds: hudCooldownSeconds,
       castWindow: this.lastCast ? Math.max(0, 1 - (this.time - this.lastCast.t) / RESONANCE_WINDOW) : 0,

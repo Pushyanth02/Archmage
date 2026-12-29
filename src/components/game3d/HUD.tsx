@@ -235,12 +235,15 @@ export function HUD({
         const cdTextEl = slot.querySelector("[data-slot-cd]") as HTMLElement | null;
         const hasSpell = !!s.spellIds[i];
         const secs = s.cooldownSeconds?.[i] ?? 0;
-        const txt = !hasSpell || secs <= 0.1 ? "" : secs >= 3 ? `${Math.ceil(secs)}` : secs.toFixed(1);
+        const missing = selected ? s.aetherShortfall : 0;
+        const txt = missing ? `+${missing} AE` : !hasSpell || secs <= 0 ? "" :
+          secs >= 3 ? String(Math.ceil(secs)) : (Math.ceil(secs * 10) / 10).toFixed(1);
         if (cdTextEl) {
+          cdTextEl.classList.toggle("need-aether", !!missing);
           if (cdTextEl.textContent !== txt) cdTextEl.textContent = txt;
           cdTextEl.style.visibility = txt ? "visible" : "hidden";
         }
-        const aria = !hasSpell ? `Spell slot ${i + 1}, empty` : secs > 0.1 ? `Spell slot ${i + 1}, ${s.spellNames[i]}, cooldown ${secs.toFixed(1)} seconds` : `Spell slot ${i + 1}, ${s.spellNames[i]}, ready`;
+        const aria = !hasSpell ? `Spell slot ${i + 1}, empty` : missing ? `${s.spellNames[i]} needs ${missing} more aether` : secs > 0 ? `Spell slot ${i + 1}, ${s.spellNames[i]}, cooldown ${txt} seconds` : `Spell slot ${i + 1}, ${s.spellNames[i]}, ready`;
         if (slot.getAttribute("aria-label") !== aria) slot.setAttribute("aria-label", aria);
         const evoEl = slot.querySelector("[data-slot-evo]") as HTMLElement | null;
         if (evoEl) evoEl.style.visibility = s.spellEvolved?.[i] ? "visible" : "hidden";
