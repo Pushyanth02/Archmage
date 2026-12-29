@@ -1,5 +1,18 @@
 # Archmage Riftbound roadmap
 
+## Landscape and party playtest
+
+The current candidate builds on Astral Citadel. The [release record](RELEASE-CHECKS.md) tracks hardware checks and the [encounter sheet](ENCOUNTERS.md) lists all enemy and boss drills.
+
+| Area | Available in this branch | Still to verify or finish |
+|---|---|---|
+| Controls and co-op | Guest movement stick, direction buttons, handedness, personal spell icons, shared health and boss warnings. Host confirmation protects live rooms. | Physical devices, controller reconnect, network latency, four players for 30 minutes and forced relay connections |
+| Combat | Visual hitstop, cast duration and resource indicators, initial fire, frost and lightning effects, and boss counterplay prompts | Side-by-side impact review across evolutions, merged spells, noisy waves and muted sessions |
+| Progression | Shared level math, mage form guidance, discovery shortcuts and Settings access to key bindings | Controller focus, all menus at larger text sizes and further art review |
+| World | New v3 routes, spaced enemy roles, boss cues and layered slam warning | Review attack overlaps and exits in both phases. Keep unversioned and v2 replay fixtures |
+| Performance and language | Smaller preload list, local timing report, expanded Spanish trial instructions and controls | Low-end GPU measurements, remaining text extraction and human translation review |
+| Online services | Optional signaling and relay integration, on-demand stream details, local JSON export | Production relay provisioning, restricted-network and outage testing |
+
 ## Astral Citadel branch
 
 This is the development branch checklist. The [combat plan](COMBAT-PLAN.md) covers the original eight phases, from persistence to online rooms. The [art inventory](ASSETS.md) records the 35 standard monsters and five bosses. The checks below distinguish features in the branch from physical-device release work.
@@ -25,7 +38,7 @@ This is the development branch checklist. The [combat plan](COMBAT-PLAN.md) cove
 - **Save portability.** Backup format 2 adds a checksum for accidental damage. Version 1 remains readable. Imports use validation, preview, an inactive slot and a recovery copy. Preferences and challenge bests are local to the browser.
 - **Offline.** The Pages build offers opt-in cached solo play, versioned assets and connection and installation status. Party play still requires connectivity.
 - **Local packs.** Load [sample JSON](data-pack.json) in Trials → Data pack. The limit is 2,048 bytes. Version 1 requires exactly three numeric multipliers for health, speed and damage in the inclusive range 0.5–2. Packs never execute code or load URLs.
-- **Accessibility.** Color palettes, text scale, optional speech intervals and a reduced-sensory preset are available. The trial navigation has English and Spanish catalogs. Full-game translation remains open.
+- **Accessibility.** Color palettes, text scale, optional speech intervals and a reduced-sensory preset are available. Trial navigation, mode descriptions, inputs and practice guidance have English and Spanish catalogs. Full-game translation remains open.
 - **Performance.** The [test guide](../scripts/README.md) covers deterministic crowd simulation, WebGL context recovery and measured frame intervals. Physical mobile devices, controller hardware, low-end graphics and a half-hour four-player stream across networks still need release checks.
 - **Community.** The [contribution kit](../CONTRIBUTING.md) includes issue templates, a spell design brief, art licensing checks and seed fixtures.
 
