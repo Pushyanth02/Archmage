@@ -17,6 +17,7 @@ interface BatteryLike extends EventTarget {
   level: number;
 }
 import { buildArena } from "./arena";
+import { RunTimings } from "./diagnostics";
 import { routeForAct } from "./content";
 import { routeNames, type RoutePlan } from "./routes";
 import { ARENA_RADIUS, PLAYER_MARGIN } from "./arena-config";
@@ -730,6 +731,7 @@ export class RiftEngine {
   /* perf overlay (settings.perfOverlay) — engine-owned element, 2 Hz writes */
   perfEl;
   perfLines;
+  timings?: RunTimings;
   perfMsEma;
   perfTimer;
   /* compatibility (context loss / visibility / reduced motion) */
@@ -1155,6 +1157,7 @@ export class RiftEngine {
   /* ------------------------------ run control ---------------------------- */
   startRun(seed, runOpts) {
     this.trial=runOpts.trial ?? trialDefaults();
+    if (process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off") this.timings = new RunTimings(this.trial.mode);
     this.timeline=[]; this.activeLink="";this.lastNarration=-100;this.nextImpact=0;this.lastPhase=0;
     this.castDenyT=0;this.volleyTimer=0;this.accumulator=0;
     this.hitStopT=0;this.trauma=0;this.slowmoT=0;this.slowmoF=1;
@@ -1597,6 +1600,7 @@ export class RiftEngine {
        * ticking cheaply so a phase change resumes rendering instantly. */
       if ((this.phase === "menu" || this.phase === "gameover" || this.phase === "credits") && now > this.coverGraceUntil) return;
       const rawMs = now - this.lastFrame;
+      this.timings?.frame(rawMs, this.phase === "playing" && !document.hidden);
       let dt = rawMs / 1000;
       this.lastFrame = now;
       dt = Math.min(dt, 0.05);

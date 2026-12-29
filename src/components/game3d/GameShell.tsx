@@ -9,6 +9,7 @@ import { prefs, mapKey, modes, trialDefaults, recordBest, scoreKey, type Trial, 
 import { RiftEngine } from "@/game3d/engine";
 import { sfx } from "@/game3d/audio";
 import { useRiftStore, currentBonuses } from "@/game3d/store";
+import { reportPreview } from "@/game3d/diagnostics";
 import { randomSeedString } from "@/game3d/content";
 import type { HudSnapshot, InputState } from "@/game3d/types";
 import type { ElementId } from "@/game3d/content";
@@ -289,6 +290,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     engine.setSettings(store.meta.settings);
     engineRef.current = engine;
     document.documentElement.style.fontSize=engine.preferences.scale+"%";
+    ui.diagnosticPreview = () => reportPreview(engineRef.current?.timings);
     ui.trials = entry => setHall({ engine, entry });
     setBindings(engine.preferences.keys);
     setEngineInput(engine.input);

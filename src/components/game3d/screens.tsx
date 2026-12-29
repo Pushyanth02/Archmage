@@ -18,6 +18,7 @@ import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/component
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
 import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
 import { Offline } from "./Offline";
+import { Diagnostics } from "./Diagnostics";
 import { Backups } from "./Backups";
 import { dailySeed } from "@/game3d/backup";
 import { useRiftStore, peekSlots } from "@/game3d/store";
@@ -42,6 +43,7 @@ export
 /*  the ui bridge — GameShell assigns real handlers at mount           */
 /* ------------------------------------------------------------------ */
 const ui = {
+  diagnosticPreview: () => "",
   trials: (_entry?: TrialEntry) => {},
   onTutorial: (_seed: string) => {},
   onStartRun: (_seed: string) => {},
@@ -1724,6 +1726,7 @@ function SaveSlots() {
     <div className="flex flex-col gap-4">
       <p className="text-[11px] leading-relaxed text-white/45">Three mages may live on this device. Switch loads a slot's whole story: relics, records and discoveries; Overwrite copies your current mage onto a slot. Both work from the hub only — a live trial keeps its own slot.</p>
       {notice && <p role="status" aria-live="polite" className="rounded-lg border border-[#58D6C2]/30 bg-[#58D6C2]/[0.08] px-3 py-2 text-[11px] leading-relaxed text-[#58D6C2]">{notice}</p>}
+      {process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off" && <Diagnostics preview={ui.diagnosticPreview} />}
       {process.env.NEXT_PUBLIC_BACKUPS !== "off" && <Backups key={activeSlot} changed={done}/>}
       {peeks.map((peek, i) => {
         const active = i === activeSlot;
