@@ -24,14 +24,39 @@ function SeatPortrait({ seat }: { seat: number }) {
   const form = ["stormcaller", "cryomancer", "pyromancer", "aethermancer"][seat - 1];
   return <img alt="" className="seat-portrait" width={32} height={32} src={PORTRAIT.class(form)} />;
 }
-function Roster({ room, seat }: { room: RoomView; seat: number }) {
-  return <details className="party-roster pointer-events-auto">
+function Roster({ room, seat, connection }: {
+  room: RoomView;
+  seat: number;
+  connection: RefObject<PartyRoom | null>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [metrics, setMetrics] = useState<Record<number, string>>({});
+  useEffect(() => {
+    if (!open || process.env.NEXT_PUBLIC_DIAGNOSTICS === "off") return;
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout>;
+    async function refresh() {
+      const current = connection.current;
+      if (!current) return;
+      const values = await current.videoStats();
+      if (disposed || current !== connection.current) return;
+      setMetrics(values);
+      timer = setTimeout(refresh, 3000);
+    }
+    void refresh();
+    return () => { disposed = true; clearTimeout(timer); };
+  }, [open, connection]);
+  return <details className="party-roster pointer-events-auto" onToggle={e => {
+    setOpen(e.currentTarget.open);
+    if (!e.currentTarget.open) setMetrics({});
+  }}>
     <summary>P{seat} · {seat === 1 ? "Host" : "You"} · Party {room.members.length}/{room.limit}</summary>
     <div className="party-strip p-2">
-      {room.members.map(m => <div className="flex items-center gap-2 py-1" key={m.seat}>
+      {room.members.map(m => <div className="flex flex-wrap items-center gap-x-2 py-1" key={m.seat}>
         <SeatPortrait seat={m.seat} />
         <b>P{m.seat}</b><span className="flex-1 truncate">{m.name}</span>
         {m.seat === seat && <b>You</b>}{m.seat === 1 && <b>Host</b>}
+        {metrics[m.seat] && <small className="basis-full text-[11px] leading-4 text-[#b9e8ff]" data-link-stats>{metrics[m.seat]}</small>}
       </div>)}
     </div>
   </details>;
@@ -385,7 +410,7 @@ export default function PartyPanel({
         className="party-strip safe-x safe-b fixed bottom-2 right-2 z-50 flex items-center text-xs"
         data-party-host
       >
-        <Roster room={view!} seat={seat} />
+        <Roster room={view!} seat={seat} connection={room} />
         {view!.notice && <small className="party-notice" role="status">{view!.notice}</small>}
         <button className="min-h-11 px-2 underline" onClick={leave}>
           End room
@@ -425,7 +450,7 @@ export default function PartyPanel({
         )}
         <div className="party-header safe-t safe-x pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-2 text-xs">
           <div className="party-strip min-w-0 px-3 py-2">
-            <Roster room={view!} seat={seat} />
+            <Roster room={view!} seat={seat} connection={room} />
             {view!.notice && <small role="status">{view!.notice} · </small>}
             <div className="guest-health">
               Party HP {field?.hp ?? "…"} / {field?.max ?? "…"}

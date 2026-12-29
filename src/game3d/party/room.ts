@@ -1,3 +1,4 @@
+import { readStream } from "./stats";
 import Peer, {
   type DataConnection,
   type MediaConnection,
@@ -346,6 +347,15 @@ export class PartyRoom {
     for (const l of this.links.values()) this.callGuest(l,stream);
     return this.view.members;
   }
+  async videoStats(): Promise<Record<number, string>> {
+    if (this.closed) return {};
+    if (!this.host) return { 1: await readStream(this.guestCall?.peerConnection) };
+    const links = [...this.links.values()];
+    const rows = await Promise.all(links.map(async link =>
+      [link.member.seat, await readStream(link.call?.peerConnection)] as const));
+    return Object.fromEntries(rows);
+  }
+
   private callGuest(link: Link, stream: MediaStream) {
     link.calledAt = performance.now();
     link.call?.close();

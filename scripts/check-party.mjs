@@ -120,6 +120,12 @@ async function exercise(capacity) {
         if (process.env.SHOT_DIR) await guest.screenshot({path: process.env.SHOT_DIR + "/guest.jpg"});
         await guest.locator(".party-roster summary").click();
         await guest.locator(".party-roster").getByText("Host", { exact: true }).waitFor();
+        if (process.env.NEXT_PUBLIC_DIAGNOSTICS !== "off") {
+          await guest.locator("[data-link-stats]").waitFor();
+          await host.locator(".party-roster summary").click();
+          await host.locator("[data-link-stats]").waitFor();
+          await host.locator(".party-roster summary").click();
+        }
         await guest.locator(".party-roster summary").click();
         // Interrupt only the media path. Data and room seats must survive.
         await guest.locator("video").evaluate(v => { v.srcObject = null; });

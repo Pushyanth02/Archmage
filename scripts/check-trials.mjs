@@ -41,6 +41,12 @@ const screenshot = async (name) => {
     await page.screenshot({ path: process.env.SHOT_DIR + "/" + name + ".jpg" });
 };
 try {
+  // Isolated browser profile with one discovery to check the Codex shortcut.
+  await page.addInitScript(() => {
+    localStorage.setItem("archmage-rift3d-slot-v3:0", JSON.stringify({
+      version: 3, seenEnemies: ["goblin"], seenBosses: [],
+    }));
+  });
   await page.goto(url);
   await button("Trials").waitFor();
   await page
@@ -48,8 +54,17 @@ try {
     .waitFor({ state: "hidden" });
   const bootMs = await page.evaluate(() => Math.round(performance.now()));
   const before = await progress();
-  await button("Trials").click();
   const mode = page.getByLabel("Trial mode", { exact: true });
+  await button("Codex").click();
+  const section = page.getByLabel("Codex section", { exact: true });
+  await section.selectOption("bestiary");
+  await page.locator(".practice-link").first().click();
+  assert.equal(await mode.inputValue(), "training");
+  assert.equal(await page.getByLabel("Practice target", { exact: true }).inputValue(), "goblin");
+  await button("Done").click();
+  assert.equal(await section.inputValue(), "bestiary");
+  await button("Back to the gate").click();
+  await button("Trials").click();
   await button("Controls").click();
   await page.getByLabel("Trial hall language").selectOption("es");
   await button("Expedición").click();

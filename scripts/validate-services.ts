@@ -1,3 +1,4 @@
+import { readStream, streamSummary, type Metric } from "../src/game3d/party/stats";
 import { RunTimings } from "../src/game3d/diagnostics";
 import assert from "node:assert/strict";
 import { relayServer, fetchRelay, invite } from "../src/game3d/party/services";
@@ -76,3 +77,20 @@ assert.deepEqual(Object.keys(snapshot).sort(), [
   "input", "medianMs", "mode", "p95Ms", "samples", "version", "viewport", "worstMs",
 ]);
 console.log("PASS bounded local diagnostics and field allowlist");
+
+const candidate = { type: "local-candidate", address: "sensitive", candidateType: "host" };
+const metrics = new Map<string, Metric>([
+  ["transport", { type: "transport", selectedCandidatePairId: "pair" }],
+  ["pair", { type: "candidate-pair", localCandidateId: "local", remoteCandidateId: "remote", currentRoundTripTime: 0.025 }],
+  ["local", candidate],
+  ["remote", { type: "remote-candidate", candidateType: "srflx" }],
+  ["other", { type: "local-candidate", candidateType: "relay" }],
+  ["video", { type: "inbound-rtp", kind: "video", framesDropped: 0, framesPerSecond: 29.99 }],
+] as const);
+assert.equal(streamSummary(metrics), "Direct · 25 ms RTT · 30 fps · 0 dropped");
+candidate.candidateType = "relay";
+assert.equal(streamSummary(metrics), "Relay · 25 ms RTT · 30 fps · 0 dropped");
+assert.equal(streamSummary(new Map()), "Stats unavailable");
+assert.equal(await readStream(), "Waiting for video");
+assert.equal(await readStream({ getStats: async () => { throw Error("denied"); } } as unknown as RTCPeerConnection), "Stats unavailable");
+console.log("PASS stream diagnostics, selected pair and unavailable stats");
