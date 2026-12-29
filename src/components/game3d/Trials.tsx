@@ -38,6 +38,8 @@ import {
   trialDefaults,
   weeklySeed,
   type Mode,
+  practiceTarget,
+  type TrialEntry,
   type Trial,
   type Slot,
 } from "@/game3d/trials";
@@ -77,11 +79,13 @@ const catalog = {
   },
 };
 export function Trials({
+  entry,
   engine,
   close,
   start,
   onBindings,
 }: {
+  entry?: TrialEntry;
   engine: RiftEngine;
   onBindings: (keys: typeof prefs.keys) => void;
   close: () => void;
@@ -90,13 +94,17 @@ export function Trials({
   const meta = useRiftStore((s) => s.meta);
   const slot = useRiftStore((s) => s.activeSlot);
   const paused = engine.phase === "paused";
-  const [tab, setTab] = useState(paused ? "history" : "run");
+  const initialTab = entry && "tab" in entry ? entry.tab : undefined;
+  const initialTarget = entry && "target" in entry
+    ? practiceTarget(entry.target, meta.seenBosses, ENEMY_ORDER, BOSS_DEFS.map(b => b.id)) : null;
+  const [tab, setTab] = useState<string>(initialTab ?? (paused ? "history" : "run"));
   const [seed, setSeed] = useState(useRiftStore.getState().seed);
   const [trial, setTrial] = useState<Trial>(() =>
     paused
       ? engine.trial
       : {
           ...trialDefaults(),
+          ...(initialTarget && { mode: "training" as const, target: initialTarget }),
           slot,
           bosses: BOSS_DEFS.filter((b) => meta.seenBosses.includes(b.id)).map(
             (b) => b.id,
@@ -373,7 +381,7 @@ export function Trials({
                       {v.parts.map((id) => SPELLS[id].name).join(" + ") ||
                         "Empty"}
                       <br />
-                      {v.mana.toFixed(1)} MP ·{" "}
+                      {v.mana.toFixed(1)} Aether ·{" "}
                       {(v.cd * (paused ? engine.player.cdMult : 1)).toFixed(2)}s
                     </button>
                   );
@@ -417,7 +425,7 @@ export function Trials({
                       />
                       {SPELLS[el].name}
                       <br />
-                      {SPELLS[el].manaCost} MP · {SPELLS[el].cooldown}s
+                      {SPELLS[el].manaCost} Aether · {SPELLS[el].cooldown}s
                     </button>
                   ))}
                 </div>
@@ -569,7 +577,7 @@ export function Trials({
         {message && <p role="status">{message}</p>}
         <div className="trial-row justify-end">
           <button onClick={close}>{t.close}</button>
-          {!paused && (
+          {!paused && tab !== "inputs" && (
             <button
               className="trial-launch"
               disabled={unavailable}

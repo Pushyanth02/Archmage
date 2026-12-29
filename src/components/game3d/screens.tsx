@@ -16,11 +16,13 @@ import { Smartphone, Check, Settings, Volume2, VolumeX, BookOpen, Copy, Dices, D
 import { PxPanel, PxDiamond, PxHeader } from "@/components/game3d/pixel";
 import { ScreenShell, TabStrip, CurrencyCluster, type TabDef } from "@/components/game3d/RiftScreen";
 import { PixelArenaBackdrop } from "@/components/game3d/PixelArenaBackdrop";
-import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, CLASS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
+import { PALETTE, ICON, PORTRAIT, RELIC, RELIQUARY_ICON, PREVIEW,  ENEMY_PREVIEW, BOSS_PREVIEW, RARITY, elementIcon, bossPortrait, PIXELATED, type RarityKey } from "@/game3d/palette";
 import { Offline } from "./Offline";
 import { Backups } from "./Backups";
 import { dailySeed } from "@/game3d/backup";
 import { useRiftStore, peekSlots } from "@/game3d/store";
+import { levelProgress } from "@/game3d/progression";
+import { loadPrefs, type TrialEntry } from "@/game3d/trials";
 import { sfx } from "@/game3d/audio";
 import { FALLBACK_PACKS, fetchPackCredits } from "@/game3d/assets";
 import { profile } from "@/game3d/bestiary";
@@ -40,7 +42,7 @@ export
 /*  the ui bridge — GameShell assigns real handlers at mount           */
 /* ------------------------------------------------------------------ */
 const ui = {
-  trials:()=>{},
+  trials: (_entry?: TrialEntry) => {},
   onTutorial: (_seed: string) => {},
   onStartRun: (_seed: string) => {},
   onGameOverRetry: (_seed: string) => {},
@@ -312,14 +314,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
     window.setTimeout(() => setSeedCopied(false), 1400);
   };
   /* the rift level — lifetime progress from real meta */
-  const xp =
-    meta.totalKills * 2 +
-    meta.bestWave * 30 +
-    meta.combosFound.length * 120 +
-    meta.victories * 800 +
-    meta.runs * 40;
-  const level = Math.floor(xp / 1000) + 1;
-  const xpPct = Math.min(100, (xp % 1000) / 10);
+  const { level, percent: xpPct, remaining } = levelProgress(meta);
   const hover = () => sfx.hover();
   const startRun = () => {
     sfx.resume();
@@ -359,7 +354,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
         ))}
       </div>
       <header className="citadel-top">
-        <div className="profile">
+        <div className="profile" title={`${remaining} XP to level ${level + 1}`}>
           <div className="profile-icon">
             <img src={PORTRAIT.player()} alt="" />
           </div>
@@ -369,7 +364,7 @@ function MenuContent({ onParty }: { onParty: () => void }) {
               Level {level}
               <small>{Math.floor(xpPct)}% XP</small>
             </span>
-            <progress value={xpPct} max="100" aria-label="Level progress" />
+            <progress value={xpPct} max="100" aria-label="Level progress" aria-valuetext={`${remaining} XP to level ${level + 1}`} />
           </div>
         </div>
         <div className="tools">
@@ -908,7 +903,7 @@ function ArcanumContent() {
 /*  THE CODEX — structured reference: search + tabs + previews         */
 /* ================================================================== */
 const CODEX_TABS: TabDef[] = [
-  { id: "classes", label: "Classes" },
+  { id: "classes", label: "Mage Forms" },
   { id: "spells", label: "Spells" },
   { id: "resonances", label: "Resonances" },
   { id: "bestiary", label: "Bestiary" },
@@ -918,9 +913,9 @@ const CODEX_TABS: TabDef[] = [
   { id: "changelog", label: "Changelog" },
   { id: "credits", label: "Credits" },
 ];
-/** The six playable classes — name, element voice and epithet. */
+/** Visual forms selected by the dominant equipped element. */
 const CLASSES = [
-  { id: "stormcaller", name: "Stormcaller", epithet: "Voice of the Rift", el: "lightning", bio: "You start each run as a Stormcaller. Chain lightning between nearby foes." },
+  { id: "stormcaller", name: "Stormcaller", epithet: "Voice of the Rift", el: "lightning", bio: "The default form. Bolt jumps between nearby foes." },
   { id: "pyromancer", name: "Pyromancer", epithet: "Keeper of the Pyre", el: "fire", bio: "Fire given focus — ember volleys that bloom into falling stars." },
   { id: "cryomancer", name: "Cryomancer", epithet: "Warden of Frost", el: "ice", bio: "The frozen archive — shards that slow everything they touch." },
   { id: "voidweaver", name: "Voidweaver", epithet: "the Null Choir", el: "void", bio: "Stitches the rift's silence into lances of unlight." },
@@ -999,8 +994,12 @@ function CodexContent() {
 
       {tab === "classes" && (
         <div className="rn-scroll codex-list">
+          <div className="codex-guide">
+            <p>Your most common equipped school below sets your appearance. A tie gives you Stormcaller. Merged spells count their first element. Forms grant no extra stats.</p>
+            <button onClick={() => ui.trials({ tab: "kit" })}>Edit loadout</button>
+          </div>
           <div className="codex-grid">
-            {!matchedClasses.length && <p>No classes match your search.</p>}
+            {!matchedClasses.length && <p>No mage forms match your search.</p>}
             {matchedClasses.map(c => (
               <div key={c.id} className="rn-tile" style={{ cursor: "default" }}>
                 <div className="flex items-center gap-3">
@@ -1141,7 +1140,10 @@ function CodexContent() {
                     </div>
                     <span className="shrink-0 font-mono text-[11px] uppercase tabular-nums tracking-wider text-[#acbdd5]">W{d.unlockWave}</span>
                   </div>
-                  {seen && <p className="text-xs text-teal-100">{profile(type)?.hint ?? tactics[d.brain]}</p>}
+                  {seen ? <>
+                    <p className="text-xs text-teal-100">{profile(type)?.hint ?? tactics[d.brain]}</p>
+                    <button className="practice-link" onClick={() => ui.trials({ target: type })}>Practice against {d.name}</button>
+                  </> : <p>Encounter this foe in Adventure from wave {d.unlockWave} to reveal its tactics.</p>}
                   {seen && (
                     <div className="grid grid-cols-3 gap-2 border-t border-[#3D3152]/50 pt-2 text-center">
                       <div><div className="text-[11px] uppercase tracking-wider text-[#acbdd5]">HP</div><div className="font-mono text-sm font-bold tabular-nums text-[#E96578]">{d.hp}</div></div>
@@ -1178,6 +1180,7 @@ function CodexContent() {
                   {seen && (
                     <>
                       <p className="text-sm leading-relaxed text-[#cbd8eb]">{boss.mechanics}</p>
+                      <button className="practice-link" onClick={() => ui.trials({ target: boss.id })}>Practice against {boss.name}</button>
                       <div className="mt-1 flex gap-4 border-t border-[#3D3152]/50 pt-2 font-mono text-xs tabular-nums">
                         <span className="text-[#E96578]">HP {boss.hp}</span>
                         <span className="text-[#E96578]">DMG {boss.damage}</span>
@@ -1241,7 +1244,7 @@ function CodexContent() {
             <ControlsPane title="Gamepad">
               <KeyRow keys={["LS"]} label="Move the Archmage" />
               <KeyRow keys={["RS"]} label="Aim the spell" />
-              <KeyRow keys={["RT"]} label="Cast — hold to keep casting" />
+              <KeyRow keys={["RT"]} label={prefs.toggle ? "Toggle casting" : "Hold to keep casting"} />
               <KeyRow keys={["LT"]} label="Volley — hold for bolts" />
               <KeyRow keys={["A"]} label="Blink step — brief immunity" />
               <KeyRow keys={["Y"]} label="Unleash the Surge when full" />
@@ -1334,16 +1337,21 @@ function ControlsPane({ title, now = false, children }: { title: string; now?: b
 }
 /** Keyboard & mouse rite — mirrors GameShell's actual mappings. */
 function KbmRows() {
+  const [prefs] = useState(loadPrefs);
+  const keys = (...actions: string[]) => actions.map(action => {
+    const key = prefs.keys[action];
+    return key === " " ? "SPACE" : key.toUpperCase();
+  });
   return (
     <>
-      <KeyRow keys={["W", "A", "S", "D"]} label="Move — arrow keys work too" />
-      <KeyRow keys={["LMB"]} label="Cast — hold to keep casting" />
-      <KeyRow keys={["RMB"]} label="Volley — bolts seek on their own" />
-      <KeyRow keys={["SPACE"]} label="Blink step — brief immunity" />
-      <KeyRow keys={["F"]} label="Unleash the Surge when full" />
-      <KeyRow keys={["P"]} label="Pause the trial" />
-      <KeyRow keys={["Q", "E"]} label="Cycle spells both ways" />
-      <KeyRow keys={["1", "2", "3"]} label="Pick a spell slot" />
+      <KeyRow keys={keys("w", "a", "s", "d")} label="Move — arrow keys work too" />
+      <KeyRow keys={["LMB", ...keys("c")]} label={prefs.toggle ? "Toggle casting" : "Hold to keep casting"} />
+      <KeyRow keys={["RMB", ...keys("v")]} label="Volley — bolts seek on their own" />
+      <KeyRow keys={keys(" ")} label="Blink step — brief immunity" />
+      <KeyRow keys={keys("f")} label="Unleash the Surge when full" />
+      <KeyRow keys={keys("p")} label="Pause the trial" />
+      <KeyRow keys={keys("q", "e")} label="Cycle spells both ways" />
+      <KeyRow keys={keys("1", "2", "3")} label="Pick a spell slot" />
       <KeyRow keys={["WHEEL"]} label="Cycle spells during a run" />
       <KeyRow keys={["F3"]} label="Telemetry overlay" />
       <KeyRow keys={["M"]} label="Mute all audio" />
@@ -1648,12 +1656,11 @@ export function SettingsModal() {
             {nav === "controls" && (
               <div className="flex flex-col gap-4">
                 <PxHeader>Controls & Keybindings</PxHeader>
-                <p className="text-[11px] leading-relaxed text-[#9E93B5]">The rite this device actually uses — keyboard and mouse below; touch controls follow. Bindings are fixed in this build.</p>
+                <button type="button" className="px-btn min-h-11" onClick={() => {
+                  closeSettings();
+                  ui.trials({ tab: "inputs" });
+                }}>Remap keys and tune controls</button>
                 <div className="rounded-lg border border-[#3D3152] bg-[#140E1D]/80 px-4 py-3">
-                  <div className="mb-1 flex items-center gap-2">
-                    <span className="px-keycap">Default</span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9E93B5]">preset · fixed bindings in this build</span>
-                  </div>
                   <KbmRows />
                 </div>
                 <div className="rounded-lg border border-[#3D3152] bg-[#140E1D]/80 px-4 py-3">

@@ -1,6 +1,7 @@
 "use client";
 
 
+import { levelProgress } from "@/game3d/progression";
 import { useRef, useLayoutEffect } from "react";
 import type { HudSnapshot } from "@/game3d/types";
 import { ARENA_RADIUS } from "@/game3d/arena-config";
@@ -62,7 +63,7 @@ export function HUD({
   /* the nameplate level — a lifetime metric, read once per meta change */
   const keyLabel=(action:string)=>bindings[action]===' '?'Space':bindings[action].toUpperCase();
   const meta = useRiftStore(s => s.meta);
-  const level = Math.floor((meta.totalKills * 2 + meta.bestWave * 30 + meta.combosFound.length * 120 + meta.victories * 800 + meta.runs * 40) / 1000) + 1;
+  const { level } = levelProgress(meta);
 
   const portrait = useRef<HTMLImageElement>(null);
   const hpFill = useRef<HTMLDivElement>(null);

@@ -26,7 +26,7 @@ export const modes: Record<Mode, string> = {
 export const descriptions: Record<Mode, string> = {
   standard: "Start with three discovered elements. Earn normal rewards.",
   training:
-    "Practice against a chosen enemy or discovered tyrant. Health and mana refill. No progression.",
+    "Practice against a chosen enemy or discovered tyrant. Health and aether refill. No progression.",
   rush: "Fight discovered tyrants in succession with a fresh heal between fights.",
   glass: "Half health, double spell damage. Survive with movement.",
   grounded: "Blink is disabled. Plan an escape route before you cast.",
@@ -162,6 +162,12 @@ export function weeklySeed(date = new Date()) {
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return "v2-week-" + d.toISOString().slice(0, 10);
 }
+export type TrialEntry = { target: string } | { tab: "inputs" | "kit" };
+
+export function practiceTarget(target: string, seenBosses: string[], enemies: readonly string[], bosses: readonly string[]) {
+  return enemies.includes(target) || (bosses.includes(target) && seenBosses.includes(target)) ? target : null;
+}
+
 export interface Trial {
   mode: Mode;
   loadout: ElementId[];

@@ -1306,3 +1306,27 @@ img[src$="/icons/crystal.png"] { filter: hue-rotate(93deg) saturate(1.65); }
   font: 750 12px/1 system-ui, sans-serif;
   padding: 0;
 }
+.codex-guide {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #10243d;
+  border-left: 3px solid #70daca;
+  color: #d4e1f2;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.codex-guide p { flex: 1 1 320px; }
+.codex-guide button, .practice-link {
+  padding: 6px 14px;
+  border: 1px solid #78d4ce88;
+  border-radius: 6px;
+  min-height: 44px;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  background: #133049;
+  color: #a1fff1;
+  cursor: pointer;
+}
+.codex-guide button:hover, .practice-link:hover { background: #1b4660; }

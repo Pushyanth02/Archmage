@@ -5,7 +5,7 @@ import { useRef, useState, useCallback, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import { Trials } from "./Trials";
-import { prefs, mapKey, modes, trialDefaults, recordBest, scoreKey, type Trial } from "@/game3d/trials";
+import { prefs, mapKey, modes, trialDefaults, recordBest, scoreKey, type Trial, type TrialEntry } from "@/game3d/trials";
 import { RiftEngine } from "@/game3d/engine";
 import { sfx } from "@/game3d/audio";
 import { useRiftStore, currentBonuses } from "@/game3d/store";
@@ -79,7 +79,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [bindings,setBindings]=useState(prefs.keys);
   const keyLabel=(action:string)=>bindings[action]===' '?'Space':bindings[action].toUpperCase();
-  const [hall,setHall]=useState<RiftEngine|null>(null);
+  const [hall, setHall] = useState<{ engine: RiftEngine; entry?: TrialEntry } | null>(null);
   const [special,setSpecial]=useState<Trial|null>(null);
   const [result,setResult]=useState<{score:number;wave:number}|null>(null);
   const pendingTrial=useRef<Trial|null>(null);
@@ -289,7 +289,7 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     engine.setSettings(store.meta.settings);
     engineRef.current = engine;
     document.documentElement.style.fontSize=engine.preferences.scale+"%";
-    ui.trials=()=>setHall(engine);
+    ui.trials = entry => setHall({ engine, entry });
     setBindings(engine.preferences.keys);
     setEngineInput(engine.input);
     if (damageLayerRef.current) engine.attachDamageLayer(damageLayerRef.current);
@@ -724,7 +724,18 @@ export default function GameShell({ autoStartSeed, bootHandle }: GameShellProps)
     already gated in globals.css. */
     <MotionConfig reducedMotion="user">
     <div data-touch-mode={touchMode ? "on" : "off"} data-hud-density={hudDensity} className="fixed inset-0 overflow-hidden bg-[#171321] text-white" tabIndex={0} data-archmage-game-root aria-label="ARCHMAGE: RIFTBOUND — game view — WASD move, mouse aim, left click cast, right click volley, Space blink, F surge, P pause">{<canvas ref={canvasRef} data-game-surface className="absolute inset-0 h-full w-full touch-none" />}{<div ref={damageLayerRef} className="pointer-events-none absolute inset-0" />}{inRun && <HUD bindings={bindings} trial={special} register={registerHud} vignetteScale={vignette} />}{<Banner />}{gateOffer && <TributeGateOverlay choices={gateOffer.choices} wave={gateOffer.wave} onPick={id => engineRef.current?.resolveGate(id)} />}{spellOffer && <SpellOfferOverlay pool={spellOffer.pool} equipped={spellOffer.equipped} onPick={(el, slot) => engineRef.current?.resolveSpellOffer(el as ElementId, slot)} onSkip={() => engineRef.current?.resolveSpellOffer(null, -1)} />}{mergeOffer && <MergeOverlay offer={mergeOffer} onMerge={(a, b) => engineRef.current?.resolveMerge(a, b)} />}{evolveOffer && <EvolveOverlay offer={evolveOffer} onPick={evoId => engineRef.current?.resolveEvolution(evoId)} />}{phase === "paused" && <PauseOverlay hud={hudTick ?? undefined} onResume={() => engineRef.current?.resume()} onAbandon={toMenu} onSettings={() => useRiftStore.getState().openSettings()} />}{touchMode && inRun && phase === "playing" && engineInput && <TouchControls onCastDown={()=>engineRef.current?.pressCast()} input={engineInput} visible mirrored={leftHanded} tapToCast={tapToCast} surge={hudTick?.surge ?? 0} castCd={hudTick ? 1 - (hudTick.cooldowns[hudTick.selected] ?? 0) : 0} blinkCd={hudTick?.blinkCd ?? 1} />}{lesson!==null&&phase==="playing"&&<FieldLesson step={lesson} touch={touchMode} gamepad={gamepadOn} finish={()=>ui.onStartRun(useRiftStore.getState().seed)}/>}{<MainMenu onParty={()=>setPartyOpen(true)} />}{partyOpen&&<PartyPanel engine={engineRef} initialCode={invite} start={()=>launchRun(useRiftStore.getState().seed)} exit={closeParty} endHost={toMenu}/>}{<ReliquaryScreen />}{<ArcanumScreen />}{!special&&<GameOverScreen />}{!special&&<VictoryCredits />}
-{hall&&(phase==="menu"||phase==="paused")&&<Trials engine={hall} onBindings={setBindings} close={()=>setHall(null)} start={(seed,trial)=>{pendingTrial.current=trial;setHall(null);startRun(seed)}}/>}
+{hall&&(phase==="menu"||phase==="paused")&&<Trials
+    engine={hall.engine}
+    entry={hall.entry}
+    onBindings={setBindings}
+    close={() => setHall(null)}
+    start={(seed, trial) => {
+      pendingTrial.current = trial;
+      setHall(null);
+      useRiftStore.getState().setScreen("menu");
+      startRun(seed);
+    }}
+  />}
 {special&&result&&(phase==="credits"||phase==="gameover")&&<div className="fixed inset-0 z-50 grid place-items-center bg-[#07132a]/95">
 <section className="grid gap-5 text-center text-[#ffe3ab]"><h2 className="font-display text-3xl">{modes[special.mode]} · {phase==="credits"?"Cleared":"Defeat"}</h2>
 <p>Wave {result.wave} · {result.score} points</p><p>No glyphs or discoveries awarded</p>

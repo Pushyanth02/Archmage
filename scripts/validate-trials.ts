@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { RiftEngine } from "../src/game3d/engine";
 import { BOSS_DEFS, SPELLS, STARTER_SPELLS } from "../src/game3d/content";
 import {
+  practiceTarget,
   allowedElements,
   readPack,
   trialDefaults,
@@ -207,3 +208,9 @@ assert.deepEqual(seen, STARTER_SPELLS);
 console.log(
   "PASS challenge setup, blocked inputs, discovery isolation and Adventure reset",
 );
+
+
+assert.equal(practiceTarget("vorrac", [], [], ["vorrac"]), null);
+assert.equal(practiceTarget("vorrac", ["vorrac"], [], ["vorrac"]), "vorrac");
+assert.equal(practiceTarget("goblin", [], ["goblin"], []), "goblin");
+assert.equal(practiceTarget("unknown", ["unknown"], [], []), null);

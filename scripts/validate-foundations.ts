@@ -89,3 +89,9 @@ assert.ok(store().switchSlot(0));
 assert.equal(store().meta.shards, 123);
 store().clearBanner();
 console.log("PASS terrain inlays, five crown silhouettes, stride, party suspension and save recovery");
+
+import { levelProgress } from "../src/game3d/progression";
+const fresh = { totalKills: 0, bestWave: 0, combosFound: [], victories: 0, runs: 0 };
+assert.deepEqual(levelProgress(fresh), { level: 1, percent: 0, remaining: 1000 });
+assert.deepEqual(levelProgress({ ...fresh, victories: 1, runs: 2, combosFound: ["fire+ice"] }),
+  { level: 2, percent: 0, remaining: 1000 });
